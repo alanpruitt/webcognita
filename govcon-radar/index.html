@@ -1338,6 +1338,7 @@
 
             <div class="chip-row" aria-label="Quick Example Queries">
               <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Instant Queries:</span>
+              <button type="button" class="btn-secondary preset-q" data-q="FAR Part 13 Simplified Acquisition 350000 15000 Micro-Purchase Small Business Set-Aside">SAP &amp; Micro-Purchase (FAR 13)</button>
               <button type="button" class="btn-secondary preset-q" data-q="EO 14434 Super Intelligence 15 U.S.C. 9401">EO 14434 Super Intelligence (SI)</button>
               <button type="button" class="btn-secondary preset-q" data-q="TEN 07-25 DOL ETA AI Literacy Framework WIOA">U.S. DOL TEN 07-25</button>
               <button type="button" class="btn-secondary preset-q" data-q="PIEE CMMC 52.204-21 NIST 800-171">DoD PIEE &amp; CMMC L1</button>
@@ -1348,6 +1349,7 @@
             <div class="chip-row" role="group" aria-label="Filter by Jurisdiction Category">
               <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Scope Filter:</span>
               <button type="button" class="btn-secondary cat-btn" data-cat="ALL" aria-pressed="true">All Benchmark Portals (12)</button>
+              <button type="button" class="btn-secondary cat-btn" data-cat="SAP_FAST_QUOTE" aria-pressed="false">SAP &amp; Fast-Quote (&le;$350K)</button>
               <button type="button" class="btn-secondary cat-btn" id="saved-filter-btn" data-cat="SAVED" aria-pressed="false">Saved (0)</button>
               <button type="button" class="btn-secondary cat-btn" data-cat="FEDERAL_OSINT" aria-pressed="false">Federal Market OSINT</button>
               <button type="button" class="btn-secondary cat-btn" data-cat="DOD_CYBER_FAR" aria-pressed="false">DoD, FAR &amp; Cyber</button>
@@ -1466,13 +1468,36 @@
             <strong>Opt-In Zero-Egress:</strong> Queries the public U.S. Treasury endpoint (<code>api.usaspending.gov/api/v2/</code>) only when submitted below.
           </p>
           <search class="control-well" style="margin-bottom: 0.9rem;">
-            <form id="pub-usa-form" class="search-box">
-              <div>
-                <label for="pub-usa-kw" class="field-label">Keyword or NAICS Filter (USAspending.gov FY2024&ndash;FY2026):</label>
-                <input id="pub-usa-kw" class="search-input" type="search" value="Section 508 accessibility WCAG" placeholder="e.g., Section 508, curriculum, artificial intelligence...">
-              </div>
-              <div style="display: flex; align-items: flex-end;">
-                <button type="submit" id="pub-usa-submit" class="btn-primary">Query USAspending.gov</button>
+            <form id="pub-usa-form" aria-labelledby="usa-panel-heading" action="https://www.usaspending.gov/search" method="GET">
+              <fieldset class="usa-stream-fieldset">
+                <legend>1. Procedure &amp; Dollar Band Filter (FAR Part 13 SAP / GPC Across 10 NAICS Codes)</legend>
+                <div class="usa-radio-grid">
+                  <div class="usa-radio-row">
+                    <input type="radio" id="pub-band-sap" name="pub_usa_band" value="SAP_SAT" checked>
+                    <label for="pub-band-sap"><strong>SAP Small-Business Reserve ($15,001&ndash;$350,000 &bull; FAR Part 13 / 19.502-2):</strong> Streamlined Simplified Acquisition Threshold quotes reserved for small businesses.</label>
+                  </div>
+                  <div class="usa-radio-row">
+                    <input type="radio" id="pub-band-gpc" name="pub_usa_band" value="GPC_MPT">
+                    <label for="pub-band-gpc"><strong>GPC Micro-Purchase (&le; $15,000 &bull; FAR 13.2):</strong> Single-quote federal purchase-card orders below the micro-purchase ceiling.</label>
+                  </div>
+                  <div class="usa-radio-row">
+                    <input type="radio" id="pub-band-comm" name="pub_usa_band" value="SAP_13_5">
+                    <label for="pub-band-comm"><strong>Commercial SAP ($350,001&ndash;$9,000,000 &bull; FAR Subpart 13.5):</strong> Mid-tier commercial item &amp; IT/AI acquisitions using simplified procedures.</label>
+                  </div>
+                  <div class="usa-radio-row">
+                    <input type="radio" id="pub-band-all" name="pub_usa_band" value="ALL">
+                    <label for="pub-band-all"><strong>All Award Sizes (Unfiltered):</strong> Full FY2024&ndash;FY2026 obligated contract range across all 10 Webcognita NAICS codes.</label>
+                  </div>
+                </div>
+              </fieldset>
+              <div class="search-box">
+                <div>
+                  <label for="pub-usa-kw" class="field-label">2. Keyword Filter (USAspending.gov FY2024&ndash;FY2026):</label>
+                  <input id="pub-usa-kw" name="kw" class="search-input" type="search" value="Section 508 accessibility WCAG" placeholder="e.g., Section 508, curriculum, artificial intelligence..." autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                  <button type="submit" id="pub-usa-submit" class="btn-primary">Query USAspending.gov</button>
+                </div>
               </div>
             </form>
           </search>
@@ -1705,11 +1730,23 @@
           </article>`;
       }
 
+      const SAP_NODE_RE = /(far\s*(?:part\s*)?13|2\.101|simplified\s+acquisition|350,000|\$350k|15,000|micro-purchase|sam\.gov|piee|41-2535|100,000|\$100k|app\.az\.gov)/i;
+
+      function isPublicSapNode(n) {
+        return SAP_NODE_RE.test(`${n.id} ${n.title} ${n.thresholds} ${n.summary} ${(n.tags || []).join(' ')}`);
+      }
+
       function runHybridSearch() {
         const t0 = performance.now();
         const rawQ = (document.getElementById('rag-query')?.value || '').trim();
         const base = !rawQ && activeCategory === 'ALL' ? indexedNodes.filter((d) => Boolean(d.raw.isPortal)) : indexedNodes;
-        const pool = activeCategory === 'ALL' ? base : (activeCategory === 'SAVED' ? indexedNodes.filter((d) => savedSet.has(d.raw.id)) : base.filter((d) => d.raw.category === activeCategory));
+        const pool = activeCategory === 'ALL'
+          ? base
+          : (activeCategory === 'SAVED'
+              ? indexedNodes.filter((d) => savedSet.has(d.raw.id))
+              : (activeCategory === 'SAP_FAST_QUOTE'
+                  ? indexedNodes.filter((d) => isPublicSapNode(d.raw))
+                  : base.filter((d) => d.raw.category === activeCategory)));
         const grid = document.getElementById('rag-results');
         const tel = document.getElementById('rag-telemetry');
         if (!grid || !tel) return;
@@ -1866,6 +1903,14 @@
       document.getElementById('pub-usa-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const kw = (document.getElementById('pub-usa-kw')?.value || '').trim();
+        const band = document.querySelector('input[name="pub_usa_band"]:checked')?.value || 'SAP_SAT';
+        const amountBounds = band === 'SAP_SAT'
+          ? [{ lower_bound: 15001, upper_bound: 350000 }]
+          : (band === 'GPC_MPT'
+              ? [{ lower_bound: 100, upper_bound: 15000 }]
+              : (band === 'SAP_13_5'
+                  ? [{ lower_bound: 350001, upper_bound: 9000000 }]
+                  : null));
         const tel = document.getElementById('usa-telemetry');
         const grid = document.getElementById('usa-results');
         const btn = document.getElementById('pub-usa-submit');
@@ -1882,7 +1927,8 @@
               filters: {
                 award_type_codes: ['A', 'B', 'C', 'D'],
                 time_period: [{ start_date: '2024-10-01', end_date: '2026-12-31' }],
-                naics_codes: { require: ['541511', '541512', '561410', '541690', '541715', '611710'] },
+                naics_codes: { require: ['541511', '541512', '541519', '541611', '541690', '541715', '561410', '611420', '611430', '611710'] },
+                ...(amountBounds ? { award_amounts: amountBounds } : {}),
                 ...(kw ? { keywords: [kw] } : {})
               },
               limit: 12,
@@ -1893,17 +1939,28 @@
           });
           const data = resp.ok ? await resp.json() : { results: [] };
           const rows = data.results || [];
-          tel.innerHTML = `<span>Returned ${rows.length} public award records</span><span>Source: api.usaspending.gov/api/v2</span>`;
-          grid.innerHTML = rows.map((r) => `
+          tel.innerHTML = `<span>Returned ${rows.length} public award records (${escapeHtml(band)})</span><span>Source: api.usaspending.gov/api/v2</span>`;
+          grid.innerHTML = rows.map((r) => {
+            const amt = Number(r['Award Amount'] || 0);
+            const tierBadge = amt <= 15000
+              ? 'GPC <= $15K (FAR 13.2)'
+              : (amt <= 350000
+                  ? 'SAP $15K-$350K (FAR Part 13)'
+                  : (amt <= 9000000 ? 'Commercial SAP <= $9M (FAR 13.5)' : 'Formal > $9M (FAR 15)'));
+            return `
             <article class="node-card">
               <div>
-                <span class="score-chip" style="color:#0B1D3A;background-color:#F4F7FB;">${escapeHtml(r['Award ID'] || 'AWARD')}</span>
+                <div class="meta-row">
+                  <span class="score-chip" style="color:#0B1D3A;background-color:#F4F7FB;">${escapeHtml(r['Award ID'] || 'AWARD')}</span>
+                  <span class="cat-chip">${escapeHtml(tierBadge)}</span>
+                </div>
                 <h3>${escapeHtml(r['Recipient Name'] || 'Federal Awardee')}</h3>
                 <p class="kv-line"><strong>Agency:</strong> ${escapeHtml(r['Awarding Agency'] || 'U.S. Government')}</p>
-                <p class="kv-line"><strong>Obligated:</strong> $${Number(r['Award Amount'] || 0).toLocaleString('en-US')} &bull; <strong>End:</strong> ${escapeHtml(r['End Date'] || 'N/A')}</p>
+                <p class="kv-line"><strong>Obligated:</strong> $${amt.toLocaleString('en-US')} &bull; <strong>End:</strong> ${escapeHtml(r['End Date'] || 'N/A')}</p>
                 <p style="font-size:0.86rem;margin-top:0.4rem;">${escapeHtml(String(r['Description'] || '').slice(0, 220))}</p>
               </div>
-            </article>`).join('');
+            </article>`;
+          }).join('');
         } catch (err) {
           tel.innerHTML = `<span>USAspending API request failed (${escapeHtml(err.message)}).</span><span>api.usaspending.gov</span>`;
         } finally {
