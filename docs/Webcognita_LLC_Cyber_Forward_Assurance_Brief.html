@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ihIh4l2ot/2wDtfOrYxxwlWAfDpCMAYhKStoIBjyug4='; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>Cyber-Forward Defense-in-Depth &amp; Zero-Data-Egress Assurance Brief (WCG-CYBER-FWD-2026-11) | Webcognita LLC</title>
+  <meta name="description" content="Webcognita LLC 1-Page Proactive Cyber-Forward Defense-in-Depth &amp; Zero-Data-Egress Assurance Brief for Federal Contracting Officers, Agency CISOs, HECVAT Reviewers, and Commercial General Counsel.">
+  <link rel="canonical" href="https://www.webcognita.com/docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.html">
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.22in 0.28in;
+    }
+
+    * { box-sizing: border-box; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 999;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid #7A061C;
+      outline-offset: 3px;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      line-height: 1.38;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding: 8px 12px;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .toolbar-link:hover {
+      background-color: #E8EEF5;
+    }
+
+    .print-btn {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding: 8px 14px;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #1A365D;
+    }
+
+    main.sheet {
+      max-width: 8.5in;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2.5px solid #0B1D3A;
+      border-radius: 6px;
+      box-shadow: 0 10px 28px rgba(11, 29, 58, 0.16);
+      overflow: hidden;
+    }
+
+    .cert-header {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 13px 20px 11px;
+      border-bottom: 4px solid #FFA000;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cert-header-left {
+      flex: 1 1 420px;
+    }
+
+    .specimen-pill {
+      display: inline-block;
+      background-color: #FFA000;
+      color: #000000;
+      font-size: 0.67rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 5px 0 3px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      background-color: #0B1D3A;
+      line-height: 1.2;
+    }
+
+    .cert-sub {
+      margin: 0;
+      font-size: 0.74rem;
+      color: #FFFFFF;
+      background-color: #0B1D3A;
+      font-weight: 600;
+    }
+
+    .verdict-box {
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2px solid #FFA000;
+      border-radius: 6px;
+      padding: 6px 10px;
+      text-align: center;
+      min-width: 212px;
+    }
+
+    .verdict-top {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    .verdict-main {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #7A061C;
+      background-color: #FFFFFF;
+      letter-spacing: 0.02em;
+      margin: 2px 0;
+    }
+
+    .verdict-sub {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    .sheet-body {
+      padding: 11px 20px 12px;
+    }
+
+    .mfr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 14px;
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+      border-inline-start: 6px solid #7A061C;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 0 0 8px;
+      font-size: 0.75rem;
+    }
+
+    .mfr-item {
+      margin: 0;
+    }
+
+    .mfr-label {
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+      color: #7A061C;
+      background-color: #FAF7F2;
+      display: block;
+    }
+
+    .mfr-val {
+      margin: 1px 0 0;
+      font-weight: 700;
+      color: #0B1D3A;
+      background-color: #FAF7F2;
+    }
+
+    h2 {
+      margin: 8px 0 4px;
+      font-size: 0.79rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      border-bottom: 2px solid #0B1D3A;
+      padding-bottom: 2px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.71rem;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      --label-2: "Regulatory / Risk Anchor";
+      --label-3: "Architectural Control (Proactive Default)";
+      --label-4: "Client Assurance Outcome";
+      --label-5: "Posture";
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.71rem;
+      padding: 5px 9px;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    thead th {
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      font-weight: 900;
+      text-align: left;
+      padding: 5px 7px;
+      border-bottom: 2px solid #0B1D3A;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 4.5px 7px;
+      vertical-align: top;
+      border-bottom: 1px solid #CBD5E1;
+      text-align: left;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      font-weight: 800;
+      width: 21%;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+    }
+
+    @media screen {
+      @container (width < 600px) {
+        table, thead, tbody, tr, th, td {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          margin-block-end: 0.75rem;
+          border-bottom: 2px solid #0B1D3A;
+        }
+        tbody th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          width: 100%;
+          background-color: #FAF7F2;
+          color: #0B1D3A;
+        }
+        td:nth-child(2)::before {
+          content: var(--label-2) ": ";
+          font-weight: 800;
+        }
+        td:nth-child(3)::before {
+          content: var(--label-3) ": ";
+          font-weight: 800;
+        }
+        td:nth-child(4)::before {
+          content: var(--label-4) ": ";
+          font-weight: 800;
+        }
+        td:nth-child(5)::before {
+          content: var(--label-5) ": ";
+          font-weight: 800;
+        }
+      }
+    }
+
+    .gate-pass {
+      display: inline-block;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.90em;
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .prov-box {
+      background-color: #F8FAFC;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+      font-size: 0.70rem;
+    }
+
+    .prov-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 3px 10px;
+      padding: 2px 0;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+
+    .prov-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .prov-key {
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #F8FAFC;
+    }
+
+    .prov-hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #0B1D3A;
+      background-color: #F8FAFC;
+      word-break: break-all;
+    }
+
+    .scope-disclaimer {
+      margin: 4px 0 7px;
+      font-size: 0.69rem;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 2px solid #0B1D3A;
+      padding-top: 7px;
+    }
+
+    .sig-card {
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.71rem;
+    }
+
+    .sig-role {
+      font-size: 0.64rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7A061C;
+      background-color: #FAF7F2;
+      margin: 0 0 2px;
+    }
+
+    .sig-script {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0B1D3A;
+      background-color: #FAF7F2;
+      border-bottom: 1.5px solid #0B1D3A;
+      padding-bottom: 2px;
+      margin: 0 0 3px;
+    }
+
+    .sig-meta {
+      margin: 0;
+      font-size: 0.68rem;
+      color: #0B1D3A;
+      background-color: #FAF7F2;
+    }
+
+    .sheet-footer {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 6px 20px;
+      font-size: 0.66rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .mfr-grid, .sig-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+        line-height: 1.22;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      main.sheet {
+        box-shadow: none;
+        border-width: 2px;
+        max-width: 100%;
+      }
+      .cert-header {
+        padding: 7px 14px 6px;
+      }
+      h1 {
+        font-size: 0.98rem;
+        margin: 3px 0 2px;
+      }
+      .cert-sub {
+        font-size: 0.65rem;
+      }
+      .sheet-body {
+        padding: 6px 14px 7px;
+      }
+      .mfr-grid {
+        padding: 4px 8px;
+        margin-bottom: 4px;
+        gap: 2.5px 10px;
+        font-size: 0.65rem;
+      }
+      h2 {
+        margin: 4px 0 2.5px;
+        font-size: 0.69rem;
+      }
+      .table-wrap {
+        overflow: visible;
+        container-type: normal;
+        margin-bottom: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 0.62rem;
+      }
+      thead, tbody th {
+        position: static;
+      }
+      caption, thead th, tbody th, tbody td {
+        padding: 2.4px 4.5px;
+      }
+      .prov-box {
+        padding: 3.5px 7px;
+        margin-bottom: 3.5px;
+        font-size: 0.62rem;
+      }
+      .prov-hash {
+        font-size: 0.59rem;
+      }
+      .scope-disclaimer {
+        margin: 2.5px 0 4px;
+        font-size: 0.61rem;
+      }
+      .sig-grid {
+        padding-top: 4px;
+        gap: 8px;
+      }
+      .sig-card {
+        padding: 4px 7px;
+        font-size: 0.62rem;
+      }
+      .sheet-footer {
+        padding: 3.5px 14px;
+        font-size: 0.60rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <a href="#cert-title" class="skip-link visually-hidden">Skip to Cyber-Forward Assurance Brief</a>
+    <a class="toolbar-link" href="../index.html#cyber-forward">&larr; Back to Webcognita Cyber-Forward Posture</a>
+    <div class="toolbar-actions">
+      <a class="toolbar-link" href="Webcognita_LLC_Cyber_Forward_Assurance_Brief.pdf">Download 106/106 PDF/UA-1 Brief (.pdf)</a>
+      <a class="toolbar-link" href="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf">2-Page CMMC L1 MFR (.pdf)</a>
+      <button type="button" id="print-sheet-btn" class="print-btn">Print 1-Page Sheet</button>
+    </div>
+  </header>
+
+  <main class="sheet" aria-labelledby="cert-title">
+    <div class="cert-header">
+      <div class="cert-header-left">
+        <span class="specimen-pill">Executive Cyber Assurance Brief &bull; Federal / DoD / SLED / Commercial &bull; PSC DJ01</span>
+        <h1 id="cert-title" tabindex="-1">Proactive Cyber-Forward Defense-in-Depth &amp; Zero-Data-Egress Posture</h1>
+        <p class="cert-sub">Architectural Risk Elimination Across Mixed Public-Sector &amp; Private-Sector Client Engagements &bull; Data Minimization by Design</p>
+      </div>
+      <div class="verdict-box" role="region" aria-label="Cyber Posture Summary Stamp">
+        <span class="verdict-top">Supply-Chain &amp; AI Breach Surface</span>
+        <span class="verdict-main">0 SERVER PII / CUI</span>
+        <span class="verdict-sub">15/15 FAR 52.204-21 &bull; SEC. 889</span>
+      </div>
+    </div>
+
+    <div class="sheet-body">
+      <dl class="mfr-grid">
+        <div class="mfr-item">
+          <dt class="mfr-label">Assurance Brief For (Procurement &amp; Security Review)</dt>
+          <dd class="mfr-val">Contracting Officers (<code>CO</code>/<code>KO</code>), Agency CISOs, Higher-Ed <code>HECVAT</code> Teams &amp; General Counsel</dd>
+        </div>
+        <div class="mfr-item">
+          <dt class="mfr-label">Issuing Technology Firm &amp; Identifiers</dt>
+          <dd class="mfr-val">Webcognita LLC (100% VOSB &bull; SAM.gov UEI: <code>EZ34U9KNJA17</code> &bull; CAGE: <code>4ZCN6</code> &bull; E-Verify: <code>#3119395</code>)</dd>
+        </div>
+        <div class="mfr-item">
+          <dt class="mfr-label">Statutory &amp; Security Alignment</dt>
+          <dd class="mfr-val"><code>CMMC 2.0 L1</code> (<code>15/15 FAR 52.204-21</code>) &bull; <code>NDAA Sec. 889</code> (<code>FAR 52.204-25</code>) &bull; <code>FERPA</code> / <code>HIPAA</code> / <code>AZDOA</code></dd>
+        </div>
+        <div class="mfr-item">
+          <dt class="mfr-label">Brief ID, RFC 9116 Disclosure &amp; Companion MFR</dt>
+          <dd class="mfr-val"><code>WCG-CYBER-FWD-2026-11</code> &bull; <code>/.well-known/security.txt</code> &bull; Paired w/ <code>WCG-MFR-2026-11-19-CMMC-L1</code></dd>
+        </div>
+      </dl>
+
+      <h2>1. Six-Layer Proactive Defense-in-Depth Matrix (Mixed Government, Academic &amp; Commercial Space)</h2>
+      <div tabindex="0" role="region" aria-labelledby="cyber-matrix-caption" class="table-wrap">
+        <table>
+          <caption id="cyber-matrix-caption">Proactive Architectural Controls Eliminating Cloud SaaS Breach, AI Training Leakage &amp; Cross-Client Contamination</caption>
+          <thead>
+            <tr>
+              <th scope="col">Defense Layer</th>
+              <th scope="col">Regulatory / Risk Anchor</th>
+              <th scope="col">Architectural Control (Proactive Default)</th>
+              <th scope="col">Client Assurance Outcome</th>
+              <th scope="col">Posture</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. Zero Server-Side Retention</th>
+              <td><code>FAR 52.204-21</code>, OWASP, Cloud DB Breaches</td>
+              <td>Static TLS 1.3 edge delivery with <code>0</code> cloud SQL databases, <code>0</code> session cookies, and hash-enforced <code>Content-Security-Policy</code></td>
+              <td>Eliminates server-side credential stuffing, SQL injection, and multi-tenant database exfiltration</td>
+              <td><span class="gate-pass">0 SERVER DB</span></td>
+            </tr>
+            <tr>
+              <th scope="row">2. Sovereign Air-Gapped AI</th>
+              <td><code>FERPA</code>, <code>HIPAA</code>, <code>EO 14434</code>, AI Data Leaks</td>
+              <td>Client PDFs, M365 files, LMS <code>.imscc</code> shells &amp; RAG corpora execute on isolated local Apple Silicon (<code>127.0.0.1</code>)</td>
+              <td><code>0</code> client records transmitted to external LLM training APIs or unvetted SaaS wrappers</td>
+              <td><span class="gate-pass">0 AI EGRESS</span></td>
+            </tr>
+            <tr>
+              <th scope="row">3. Mixed-Client Compartments</th>
+              <td><code>NIST SP 800-171</code>, Legal Privilege, <code>HECVAT</code></td>
+              <td>Per-engagement isolated local workspaces separating Federal, State/SLED, Academic, and Commercial deliverables</td>
+              <td>Prevents cross-client vector contamination; <code>SHA-256</code> manifest verifies clean handoff &amp; purge</td>
+              <td><span class="gate-pass">ISOLATED</span></td>
+            </tr>
+            <tr>
+              <th scope="row">4. NIST Cryptographic Hygiene</th>
+              <td><code>FIPS 197</code>, <code>NIST SP 800-132</code>, Transit/At-Rest</td>
+              <td><code>FileVault XTS-AES-128</code> enclave storage + <code>NIST AES-256-GCM</code> (<code>PBKDF2 600K</code>) authenticated client vaults</td>
+              <td>Zero plaintext staging files; portable deliverables decrypt strictly in volatile client RAM</td>
+              <td><span class="gate-pass">AES-256-GCM</span></td>
+            </tr>
+            <tr>
+              <th scope="row">5. Supply-Chain &amp; Zero Telemetry</th>
+              <td><code>FAR 52.204-25</code> (Sec. 889), <code>Zero-FOCI</code></td>
+              <td><code>0</code> third-party ad-tech/analytics trackers; 100% U.S.-vetted Apple Silicon hardware; 100% U.S.-citizen sole member</td>
+              <td>Zero foreign ownership, control, or influence (<code>FOCI</code>) and zero third-party script supply-chain risk</td>
+              <td><span class="gate-pass">889 CLEAN</span></td>
+            </tr>
+            <tr>
+              <th scope="row">6. Counterintelligence Pedigree</th>
+              <td><code>FAR 9.104-1</code> Responsibility &amp; Insider Trust</td>
+              <td>Directed personally by USMC (<code>0211</code>) &amp; U.S. Army (<code>97B30</code>) Counterintelligence &amp; <code>TSCM</code> Team Chief veteran</td>
+              <td>Operational security (<code>OPSEC</code>) enforced as engineering doctrine—not outsourced to junior subcontractors</td>
+              <td><span class="gate-pass">CI / TSCM</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Deterministic Pre-Release Security, Privacy &amp; Accessibility CI/CD Gates</h2>
+      <div class="prov-box">
+        <div class="prov-row">
+          <span class="prov-key">Gate A &mdash; Vulnerability Disclosure &amp; Header Hygiene (CISA BOD 20-01 / RFC 9116):</span>
+          <span class="prov-hash">https://www.webcognita.com/.well-known/security.txt &bull; CSP + strict-origin-when-cross-origin</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-key">Gate B &mdash; Pre-Commit OPSEC, PII/FCI &amp; Third-Party Dependency Sentinel:</span>
+          <span class="prov-hash">0 external JS trackers &bull; 0 server-side secrets &bull; deterministic SHA-256 artifact provenance</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-key">Gate C &mdash; Dual-Gate Section 508 / WCAG 2.2 AA (9:1) + ISO 14289-1 (PDF/UA-1):</span>
+          <span class="prov-hash">pour_audit.py (0 HTML errors) + veraPDF 1.30.4 (106/106 PDF/UA-1 rules, 0 errors)</span>
+        </div>
+      </div>
+
+      <p class="scope-disclaimer"><strong>Proactive Fiduciary Principle (&ldquo;If We Do Not Hold It on a Server, It Cannot Be Breached&rdquo;):</strong> Webcognita LLC intentionally avoids multi-tenant SaaS databases and cloud prompt relays. Sensitive FCI, student FERPA records, clinical HIPAA datasets, and proprietary commercial documents remain under sovereign local control from intake through verified delivery.</p>
+
+      <div class="sig-grid">
+        <section class="sig-card" aria-label="Webcognita Certifying Principal Attestation">
+          <p class="sig-role">Certifying Principal &amp; Security Officer</p>
+          <p class="sig-script">/s/ Alan Pruitt, B.S.</p>
+          <p class="sig-meta"><strong>Alan Pruitt, B.S.</strong> &bull; Founder &amp; Managing Principal, Webcognita LLC<br>USMC &amp; U.S. Army Counterintelligence Veteran (Hon.) &bull; UEI: <code>EZ34U9KNJA17</code> &bull; CAGE: <code>4ZCN6</code></p>
+        </section>
+
+        <section class="sig-card" aria-label="Procurement and Security Due Diligence Cross-References">
+          <p class="sig-role">Procurement &amp; CISO Verification Packet (/docs/)</p>
+          <p class="sig-meta" style="line-height: 1.42;"><strong>1. CMMC 2.0 L1 MFR (2-Pg PDF/UA-1):</strong> <code>WCG-MFR-2026-11-19-CMMC-L1</code> (<code>15/15 FAR 52.204-21</code>)<br><strong>2. Capabilities &amp; Key Personnel:</strong> 1-Pg Capabilities Statement + 2-Pg <code>FAR 15.305</code> CV<br><strong>3. Direct Security &amp; Contracting POC:</strong> <code>alan@webcognita.com</code> &bull; <code>+1 (928) 421-1050</code> (Yuma, AZ)</p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Webcognita LLC &bull; 1906 S 6th Ave, Yuma, AZ 85364 &bull; alan@webcognita.com &bull; webcognita.com</span>
+      <span>WCG-CYBER-FWD-2026-11 &bull; ISO 14289-1 (PDF/UA-1 106/106) &amp; WCAG 2.2 AA (9:1) VERIFIED</span>
+    </footer>
+  </main>
+  <script>document.getElementById('print-sheet-btn')?.addEventListener('click', () => window.print());</script>
+</body>
+</html>
