@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specimen: Independent IV&amp;V Go-Live Certificate &amp; 28 CFR Part 35 / Security MFR (SKU: WCG-AI-IVV-T1) | Webcognita LLC</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.22in 0.28in;
+    }
+
+    * { box-sizing: border-box; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 999;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid #7A061C;
+      outline-offset: 3px;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      line-height: 1.4;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding: 8px 12px;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .toolbar-link:hover {
+      background-color: #E8EEF5;
+    }
+
+    .print-btn {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding: 8px 14px;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #1A365D;
+    }
+
+    /* Single-Page 8.5in x 11in Executive Certificate Sheet */
+    main.sheet {
+      max-width: 8.5in;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2.5px solid #0B1D3A;
+      border-radius: 6px;
+      box-shadow: 0 10px 28px rgba(11, 29, 58, 0.16);
+      overflow: hidden;
+    }
+
+    .cert-header {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 14px 20px 12px;
+      border-bottom: 4px solid #FFA000;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cert-header-left {
+      flex: 1 1 420px;
+    }
+
+    .specimen-pill {
+      display: inline-block;
+      background-color: #FFA000;
+      color: #000000;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 6px 0 3px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      background-color: #0B1D3A;
+      line-height: 1.2;
+    }
+
+    .cert-sub {
+      margin: 0;
+      font-size: 0.75rem;
+      color: #FFFFFF;
+      background-color: #0B1D3A;
+      font-weight: 600;
+    }
+
+    .verdict-box {
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2px solid #FFA000;
+      border-radius: 6px;
+      padding: 7px 11px;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .verdict-top {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    .verdict-main {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #7A061C;
+      background-color: #FFFFFF;
+      letter-spacing: 0.03em;
+      margin: 2px 0;
+    }
+
+    .verdict-sub {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    .sheet-body {
+      padding: 12px 20px 14px;
+    }
+
+    .mfr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 14px;
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+      border-inline-start: 6px solid #7A061C;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 0 0 10px;
+      font-size: 0.76rem;
+    }
+
+    .mfr-item {
+      margin: 0;
+    }
+
+    .mfr-label {
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      color: #7A061C;
+      background-color: #FAF7F2;
+      display: block;
+    }
+
+    .mfr-val {
+      margin: 1px 0 0;
+      font-weight: 700;
+      color: #0B1D3A;
+      background-color: #FAF7F2;
+    }
+
+    h2 {
+      margin: 9px 0 5px;
+      font-size: 0.80rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      border-bottom: 2px solid #0B1D3A;
+      padding-bottom: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      margin-bottom: 9px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 5px 9px;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+    }
+
+    thead th {
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      font-weight: 900;
+      text-align: left;
+      padding: 5px 8px;
+      border-bottom: 2px solid #0B1D3A;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 5px 8px;
+      vertical-align: top;
+      border-bottom: 1px solid #CBD5E1;
+      text-align: left;
+    }
+
+    tbody th {
+      font-weight: 800;
+      width: 24%;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+    }
+
+    .gate-pass {
+      display: inline-block;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.91em;
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .prov-box {
+      background-color: #F8FAFC;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+    }
+
+    .prov-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 3px 10px;
+      padding: 2px 0;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+
+    .prov-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .prov-key {
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #F8FAFC;
+    }
+
+    .prov-hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0B1D3A;
+      background-color: #F8FAFC;
+      word-break: break-all;
+    }
+
+    .scope-disclaimer {
+      margin: 5px 0 8px;
+      font-size: 0.70rem;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 2px solid #0B1D3A;
+      padding-top: 8px;
+    }
+
+    .sig-card {
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 0.72rem;
+    }
+
+    .sig-role {
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7A061C;
+      background-color: #FAF7F2;
+      margin: 0 0 3px;
+    }
+
+    .sig-script {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0B1D3A;
+      background-color: #FAF7F2;
+      border-bottom: 1.5px solid #0B1D3A;
+      padding-bottom: 2px;
+      margin: 0 0 3px;
+    }
+
+    .sig-blank {
+      height: 20px;
+      border-bottom: 1.5px solid #0B1D3A;
+      margin: 0 0 3px;
+    }
+
+    .sig-meta {
+      margin: 0;
+      font-size: 0.69rem;
+      color: #0B1D3A;
+      background-color: #FAF7F2;
+    }
+
+    .sheet-footer {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 6px 20px;
+      font-size: 0.67rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .mfr-grid, .sig-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+        line-height: 1.28;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      main.sheet {
+        box-shadow: none;
+        border-width: 2px;
+        max-width: 100%;
+      }
+      .cert-header {
+        padding: 9px 16px 8px;
+      }
+      h1 {
+        font-size: 1.05rem;
+        margin: 4px 0 2px;
+      }
+      .cert-sub {
+        font-size: 0.68rem;
+      }
+      .sheet-body {
+        padding: 8px 16px 9px;
+      }
+      .mfr-grid {
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        gap: 3px 12px;
+        font-size: 0.69rem;
+      }
+      h2 {
+        margin: 6px 0 4px;
+        font-size: 0.73rem;
+      }
+      .table-wrap {
+        margin-bottom: 6px;
+      }
+      table {
+        font-size: 0.67rem;
+      }
+      caption, thead th, tbody th, tbody td {
+        padding: 3.5px 6px;
+      }
+      .prov-box {
+        padding: 5px 9px;
+        margin-bottom: 5px;
+        font-size: 0.66rem;
+      }
+      .prov-hash {
+        font-size: 0.63rem;
+      }
+      .scope-disclaimer {
+        margin: 4px 0 6px;
+        font-size: 0.64rem;
+      }
+      .sig-grid {
+        padding-top: 6px;
+        gap: 10px;
+      }
+      .sig-card {
+        padding: 6px 9px;
+        font-size: 0.66rem;
+      }
+      .sig-blank {
+        height: 15px;
+      }
+      .sheet-footer {
+        padding: 4px 16px;
+        font-size: 0.63rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <a href="#cert-title" class="skip-link visually-hidden">Skip to Go-Live Certificate</a>
+    <a class="toolbar-link" href="../accessibility.html#commercial-price-schedule">&larr; Back to Price Schedule (SKU: WCG-AI-IVV-T1)</a>
+    <div class="toolbar-actions">
+      <a class="toolbar-link" href="Webcognita_LLC_AI_IVV_GoLive_Certificate_Specimen.pdf">Download 106/106 PDF/UA-1 Specimen (.pdf)</a>
+      <button type="button" class="print-btn" onclick="window.print()">Print 1-Page Sheet</button>
+    </div>
+  </header>
+
+  <main class="sheet" aria-labelledby="cert-title">
+    <div class="cert-header">
+      <div class="cert-header-left">
+        <span class="specimen-pill">Specimen Deliverable &bull; SKU: WCG-AI-IVV-T1 &bull; Independent Third-Party IV&amp;V</span>
+        <h1 id="cert-title" tabindex="-1">Independent IV&amp;V Go-Live Certificate &amp; Security / ADA MFR</h1>
+        <p class="cert-sub">Memorandum for Record &bull; 28 CFR Part 35 (ADA Title II WCAG 2.2 AA) &bull; Section 508 &bull; FERPA / HIPAA / FAR 52.204-21 Red-Team Sign-Off</p>
+      </div>
+      <div class="verdict-box" role="region" aria-label="Audit Verdict">
+        <span class="verdict-top">Independent IV&amp;V Determination</span>
+        <span class="verdict-main">RED TEAM TEST: PASS</span>
+        <span class="verdict-sub">GO-LIVE AUTHORIZED &bull; 0 DEFECTS</span>
+      </div>
+    </div>
+
+    <div class="sheet-body">
+      <dl class="mfr-grid">
+        <div class="mfr-item">
+          <dt class="mfr-label">Memorandum For (Authorizing Officials)</dt>
+          <dd class="mfr-val">Chief Information Officer (CIO), Office of the Provost &amp; Board Risk Committee &mdash; [Sample Client: Desert Foothills Community College District]</dd>
+        </div>
+        <div class="mfr-item">
+          <dt class="mfr-label">Independent Verifying Entity</dt>
+          <dd class="mfr-val">Webcognita LLC (100% VOSB &bull; SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; NAICS: 541690 / 541512)</dd>
+        </div>
+        <div class="mfr-item">
+          <dt class="mfr-label">AI System Under Test (SUT &bull; &le; 25 Views)</dt>
+          <dd class="mfr-val">Student Financial-Aid &amp; Bilingual Advising Triage App (v1.4.2 &bull; 18 Views / Claude Code + FastAPI PWA)</dd>
+        </div>
+        <div class="mfr-item">
+          <dt class="mfr-label">Certificate ID, Turnaround &amp; Effective Date</dt>
+          <dd class="mfr-val">WCG-IVV-2026-0118-SPECIMEN &bull; Completed Day 4 of 5-Day SLA &bull; November 2026</dd>
+        </div>
+      </dl>
+
+      <h2>1. Adversarial Red-Team, Statutory Accessibility &amp; Zero-Egress Verification Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Four-Gate Independent Verification &amp; Hardening Summary (Initial Intake vs. Post-Remediation Sign-Off)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Verification Gate</th>
+              <th scope="col">Statutory / Engineering Standard</th>
+              <th scope="col">Intake Defects</th>
+              <th scope="col">Hardened Evidence Verified</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Gate 1: Accessibility &amp; Bilingual UX</th>
+              <td><code>28 CFR &sect; 35.200</code>, <code>WCAG 2.2 AA</code> (&ge; 9:1), <code>Section 508</code></td>
+              <td>14 errors (4.1:1 contrast, missing labels, untagged Spanish)</td>
+              <td>18/18 views &ge; <code>9.4:1</code> contrast; keyboard skip-link &amp; focus rings; <code>400%</code> zoom reflow; <code>lang="es-MX"</code> <code>WCAG 3.1.2</code> tags</td>
+              <td><span class="gate-pass">PASS (0/18)</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Gate 2: AI &amp; Data-Privacy Red Team</th>
+              <td><code>FERPA</code> (20 USC 1232g), <code>HIPAA</code>, <code>FAR 52.204-21</code>, <code>CMMC L1</code></td>
+              <td>3 critical (client API key in JS bundle, PII prompt leak)</td>
+              <td><code>0</code> client secrets; server proxy w/ PII redaction; <code>24/24</code> indirect prompt-injection &amp; jailbreak payloads blocked</td>
+              <td><span class="gate-pass">PASS (24/24)</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Gate 3: Fresh-Context Code Roast Gate</th>
+              <td><code>OWASP LLM Top 10</code>, Carbon4 Deterministic Gate</td>
+              <td>5 medium (unbounded HTTP calls, bare <code>except</code>, lax CSP)</td>
+              <td>Strict <code>timeout=</code> bounds, read-only DB role (<code>0</code> destructive SQL), locked <code>CSP</code> + <code>HttpOnly; Secure</code> cookies</td>
+              <td><span class="gate-pass">PASS (0 CRIT)</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Gate 4: Archival Record Integrity</th>
+              <td><code>ISO 14289-1:2014</code> (<code>PDF/UA-1</code>)</td>
+              <td>N/A (Generated by Webcognita Enclave)</td>
+              <td><code>veraPDF 1.26</code>: <code>106/106</code> specification rules passed (<code>0</code> failed checks), full <code>StructTreeRoot</code> &amp; <code>XMP</code> metadata</td>
+              <td><span class="gate-pass">106/106 PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. W3C PROV-O Cryptographic Provenance &amp; Immutable Audit Hashes</h2>
+      <div class="prov-box">
+        <div class="prov-row">
+          <span class="prov-key">prov:Entity (Hardened Production Release Tree &bull; commit a94f21c):</span>
+          <span class="prov-hash">sha256:8f4e2c91b7d03a65e18294c0f76d3b11a59e4028c7d16b4f903e12a8d54c7b09</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-key">prov:Activity (POUR + Adversarial Red-Team + veraPDF 1.26 Log Bundle):</span>
+          <span class="prov-hash">sha256:3d91a07c4e82f5106b39d4c81e72a905f4b68c1209e37d5a61c84b20f9e314a2</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-key">prov:Agent (Independent Sovereign Enclave Verifier &bull; Zero Cloud Retention):</span>
+          <span class="prov-hash">urn:webcognita:sam-uei:EZ34U9KNJA17:cage:4ZCN6:ivv-engine-v2026.11</span>
+        </div>
+      </div>
+
+      <p class="scope-disclaimer"><strong>Attestation Scope &amp; Change Control:</strong> Webcognita LLC certifies that as of the effective timestamp above, the audited release tree identified by <code>sha256:8f4e2c91...7b09</code> satisfies all four verification gates above with zero open Critical, High, or statutory <code>WCAG 2.2 Level AA</code> defects. Subsequent post-sign-off modifications to DOM templates, system prompts, third-party scripts, or API routes outside commit <code>a94f21c</code> require delta re-verification.</p>
+
+      <div class="sig-grid">
+        <section class="sig-card" aria-label="Independent IV and V Certifying Principal Signature">
+          <p class="sig-role">Independent IV&amp;V Certifying Principal</p>
+          <p class="sig-script">/s/ Alan Pruitt, B.S. &mdash; SPECIMEN</p>
+          <p class="sig-meta"><strong>Alan Pruitt, B.S.</strong> &bull; Founder &amp; Managing Principal, Webcognita LLC<br>100% Veteran-Owned Small Business (VOSB) &bull; UEI: <code>EZ34U9KNJA17</code> &bull; CAGE: <code>4ZCN6</code></p>
+        </section>
+
+        <section class="sig-card" aria-label="Institutional Authorizing Official Counter-Signature">
+          <p class="sig-role">Institutional Go-Live Authorization (CIO / Provost / Board)</p>
+          <div class="sig-blank" aria-hidden="true"></div>
+          <p class="sig-meta"><strong>Authorizing Official Name, Title &amp; Date</strong><br>[ &#x2611; ] Approved for Campus / Municipal Production Deployment &amp; Audit File</p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Webcognita LLC &bull; Yuma, Arizona &bull; alan@webcognita.com &bull; webcognita.com/accessibility.html</span>
+      <span>SPECIMEN FOR EXECUTIVE PREVIEW &bull; ISO 14289-1 (PDF/UA-1 106/106) TEMPLATE v2026.11</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Live Dual-Gate Accessibility & Section 508 Conformance Ledger for Webcognita LLC (Alan Pruitt): WCAG 2.2 AA (9:1 Double-Contrast Guard via pour_audit.py) + strict ISO 14289-1:2014 (PDF/UA-1 via veraPDF 106/106, 0 errors).">
+    <meta name="author" content="Alan Pruitt">
+    <link rel="canonical" href="https://www.webcognita.com/accessibility.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230B192C'/></svg>">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="alternate" type="text/plain" title="Webcognita LLC | LLMs.txt Capabilities Index" href="https://www.webcognita.com/llms.txt">
+    <meta property="og:title" content="Dual-Gate Accessibility &amp; ISO 14289-1 (PDF/UA-1) Conformance | Webcognita LLC">
+    <meta property="og:description" content="Live Dual-Gate CI Verification Ledger: WCAG 2.2 AA (9:1 Double-Contrast Guard) + strict ISO 14289-1:2014 (PDF/UA-1 • veraPDF 106/106 rules, 0 errors).">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.webcognita.com/accessibility.html">
+    <meta property="og:site_name" content="Webcognita LLC — AI Consulting &amp; EdTech Architecture">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://www.webcognita.com/assets/og-preview.png">
+    <meta property="og:image:secure_url" content="https://www.webcognita.com/assets/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Webcognita LLC (100% Veteran-Owned) — Dual-Gate WCAG 2.2 AA (9:1) and ISO 14289-1 (PDF/UA-1) Accessibility Verification">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dual-Gate Accessibility &amp; ISO 14289-1 (PDF/UA-1) Conformance | Webcognita LLC">
+    <meta name="twitter:description" content="Live Dual-Gate CI Verification Ledger: WCAG 2.2 AA (9:1 Double-Contrast Guard) + strict ISO 14289-1:2014 (PDF/UA-1 • veraPDF 106/106 rules, 0 errors).">
+    <meta name="twitter:image" content="https://www.webcognita.com/assets/og-preview.png">
+    <meta name="twitter:image:alt" content="Webcognita LLC (100% Veteran-Owned) — Dual-Gate WCAG 2.2 AA (9:1) and ISO 14289-1 (PDF/UA-1) Accessibility Verification">
+    <title>Accessibility &amp; ISO 14289-1 (PDF/UA-1) Conformance | Webcognita LLC — Alan Pruitt</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --bg-box: #E8EEF5;
+            --text-main: #0B1D3A;
+            --text-sub: #1A365D;
+            --accent-navy: #0B1D3A;
+            --accent-blue: #1A365D;
+            --border-color: #CBD5E1;
+            --max-width: 880px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        html[lang="en"] :is([lang="es"], [lang="he"]):not(.lang-btn) { display: none !important; }
+        html[lang="es"] :is([lang="en"], [lang="he"]):not(.lang-btn) { display: none !important; }
+        html[lang="he"] :is([lang="en"], [lang="es"]):not(.lang-btn, .en-scope-trigger, .en-statutory-modal, .en-statutory-modal *) { display: none !important; }
+
+        html[dir="rtl"] ul {
+            padding-left: 0;
+            padding-inline-start: 20px;
+        }
+        html[dir="rtl"] table.ledger-table caption,
+        html[dir="rtl"] table.ledger-table th,
+        html[dir="rtl"] table.ledger-table td {
+            text-align: start;
+        }
+        html[dir="rtl"] .note-callout {
+            border-radius: 8px 0 0 8px;
+        }
+        html[dir="rtl"] :where(code, .ci-pill, .pass-badge) {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            inset-inline-start: -9999px;
+            inset-block-start: 0.5rem;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-weight: 800;
+            z-index: 1000;
+        }
+        .skip-link:focus {
+            inset-inline-start: 0.5rem;
+        }
+
+        :where(a:any-link, button, [tabindex="0"]):focus-visible {
+            outline: 3px solid #940925;
+            outline-offset: 2px;
+        }
+
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .lang-btn {
+            background-color: var(--bg-card);
+            color: var(--accent-navy);
+            border: 2px solid var(--accent-navy);
+            padding: 6px 14px;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent-navy);
+            color: #FFFFFF;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--accent-navy);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(11, 29, 58, 0.06);
+        }
+
+        .ci-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+        }
+
+        .ci-pill {
+            display: inline-flex;
+            align-items: center;
+            background-color: #FFFFFF;
+            color: #0B1D3A;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        h2 {
+            color: var(--accent-navy);
+            font-size: 1.25rem;
+            border-bottom: 2px solid var(--accent-navy);
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--accent-navy);
+            font-size: 1.05rem;
+            margin: 18px 0 8px 0;
+        }
+
+        p, ul {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.85em;
+            background-color: #F1F5F9;
+            color: #0B1D3A;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        /* Responsive Dual-Gate Ledger Table (`responsive-table` container-query pattern) */
+        .table-wrapper {
+            overflow: auto;
+            max-inline-size: 100%;
+            container-type: inline-size;
+            margin: 12px 0 16px 0;
+            border: 1.5px solid #0B1D3A;
+            border-radius: 8px;
+            background-color: #FFFFFF;
+        }
+
+        table.ledger-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.86rem;
+            background-color: #FFFFFF;
+            color: #0B1D3A;
+        }
+
+        table.ledger-table caption {
+            text-align: left;
+            font-weight: 800;
+            font-size: 0.88rem;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            padding: 10px 12px;
+        }
+
+        table.ledger-table thead {
+            position: sticky;
+            inset-block-start: 0;
+            z-index: 1;
+        }
+
+        table.ledger-table th,
+        table.ledger-table td {
+            padding: 9px 11px;
+            text-align: left;
+            vertical-align: top;
+            border-block-end: 1px solid #CBD5E1;
+            line-height: 1.4;
+        }
+
+        table.ledger-table thead th {
+            background-color: #E8EEF5;
+            color: #0B1D3A;
+            font-weight: 800;
+            border-block-end: 2px solid #0B1D3A;
+        }
+
+        table.ledger-table tbody th {
+            position: sticky;
+            inset-inline-start: 0;
+            background-color: #FFFFFF;
+            color: #0B1D3A;
+            font-weight: 800;
+        }
+
+        .pass-badge {
+            display: inline-block;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .dl-link {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            padding: 4px 8px;
+            color: #0B1D3A;
+            background-color: #F8FAFC;
+            border: 1.5px solid #0B1D3A;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .dl-link:hover {
+            background-color: #E8EEF5;
+        }
+
+        @container (width < 600px) {
+            table.ledger-table,
+            table.ledger-table thead,
+            table.ledger-table tbody,
+            table.ledger-table tr,
+            table.ledger-table th,
+            table.ledger-table td {
+                display: block;
+            }
+            table.ledger-table thead {
+                display: none;
+            }
+            table.ledger-table tr {
+                margin-block-end: 0.75rem;
+                border-block-end: 2px solid #0B1D3A;
+            }
+            table.ledger-table tbody th {
+                position: sticky;
+                inset-block-start: 0;
+                z-index: 2;
+                background-color: #E8EEF5;
+            }
+            table.ledger-table td:nth-child(2)::before {
+                content: var(--label-2) ": ";
+                font-weight: 800;
+            }
+            table.ledger-table td:nth-child(3)::before {
+                content: var(--label-3) ": ";
+                font-weight: 800;
+            }
+            table.ledger-table td:nth-child(4)::before {
+                content: var(--label-4) ": ";
+                font-weight: 800;
+            }
+        }
+
+        .note-callout {
+            background-color: #F8FAFC;
+            color: #0B1D3A;
+            border-inline-start: 5px solid #0B1D3A;
+            border-top: 1px solid #CBD5E1;
+            border-right: 1px solid #CBD5E1;
+            border-bottom: 1px solid #CBD5E1;
+            border-radius: 0 8px 8px 0;
+            padding: 12px 14px;
+            margin: 14px 0;
+            font-size: 0.88rem;
+        }
+
+        /* Hides content visually while keeping it in the accessibility tree */
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        .acc-top-cta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: safe center;
+            justify-content: space-between;
+            gap: 10px;
+            background-color: #FAF7F2;
+            border: 2px solid #0B1D3A;
+            border-inline-start: 6px solid #940925;
+            border-radius: 8px;
+            padding-block: 11px;
+            padding-inline: 14px;
+            margin-block: 0 14px;
+        }
+
+        .acc-top-cta-text {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #0B1D3A;
+            line-height: 1.38;
+        }
+
+        .acc-top-cta-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .acc-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            padding-block: 8px;
+            padding-inline: 14px;
+            background-color: #940925;
+            color: #FFFFFF;
+            border: 2px solid #940925;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .acc-btn-primary:hover {
+            background-color: #7A061D;
+            border-color: #7A061D;
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .acc-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            padding-block: 8px;
+            padding-inline: 14px;
+            background-color: #FFFFFF;
+            color: #0B1D3A;
+            border: 2px solid #0B1D3A;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .acc-btn-secondary:hover {
+            background-color: #E8EEF5;
+            text-decoration: underline;
+        }
+
+        .acc-btn-primary:focus-visible,
+        .acc-btn-secondary:focus-visible {
+            outline: 3px solid #0B1D3A;
+            outline-offset: 2px;
+        }
+
+        .benchmark-section {
+            margin-block-start: 1.5rem;
+            padding: 1.25rem;
+            background-color: #F8FAFC;
+            border: 2px solid #0B1D3A;
+            border-radius: 10px;
+        }
+
+        .benchmark-kicker {
+            display: inline-block;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-block-end: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .bm-field {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+            margin-block-end: 1.15rem;
+        }
+
+        .bm-field label {
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: #0B1D3A;
+            padding: 6px 0;
+            margin: -6px 0;
+        }
+
+        .bm-hint {
+            display: block;
+            color: #1A365D;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            margin-block-end: 0.15rem;
+        }
+
+        .bm-input {
+            font: inherit;
+            font-size: max(1rem, 1em);
+            line-height: 1.4;
+            inline-size: 100%;
+            min-block-size: 48px;
+            padding: 0.65rem 0.8rem;
+            border: 2px solid #0B1D3A;
+            border-radius: 6px;
+            background-color: #FFFFFF;
+            color: #0B1D3A;
+        }
+
+        @media (pointer: coarse) {
+            .bm-input {
+                min-block-size: 52px;
+            }
+        }
+
+        .bm-input:focus-visible {
+            outline: 3px solid #940925;
+            outline-offset: 2px;
+        }
+
+        .bm-input:is(:user-valid, .user-valid-fallback) {
+            border-color: #0D5156;
+        }
+
+        .bm-input:is(:user-invalid, .user-invalid-fallback) {
+            border-color: #7A061C;
+            background-color: #FFFFFF;
+        }
+
+        .bm-error-msg {
+            display: none;
+            color: #7A061C;
+            background-color: #FFFFFF;
+            border-inline-start: 4px solid #7A061C;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-block-start: 0.25rem;
+        }
+
+        .bm-input:is(:user-invalid, .user-invalid-fallback) + .bm-error-msg {
+            display: block;
+        }
+
+        .bm-check-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-block-end: 1.15rem;
+        }
+
+        .bm-check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            min-block-size: 48px;
+            padding: 0.5rem 0.65rem;
+            background-color: #FFFFFF;
+            border: 1.5px solid #0B1D3A;
+            border-radius: 6px;
+        }
+
+        .bm-checkbox {
+            inline-size: 1.25rem;
+            block-size: 1.25rem;
+            margin-block-start: 0.2rem;
+            flex-shrink: 0;
+            accent-color: #0B1D3A;
+        }
+
+        .bm-checkbox:focus-visible {
+            outline: 3px solid #940925;
+            outline-offset: 2px;
+        }
+
+        .bm-check-row label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #0B1D3A;
+            line-height: 1.45;
+            cursor: pointer;
+        }
+
+        .bm-check-wrap:has(.bm-checkbox:is(:user-invalid, .user-invalid-fallback)) .bm-error-msg {
+            display: block;
+        }
+
+        .bm-submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            min-block-size: 48px;
+            min-inline-size: 48px;
+            padding: 0.75rem 1.25rem;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .bm-submit-btn:hover {
+            background-color: #1A365D;
+        }
+
+        .bm-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .bm-secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font: inherit;
+            font-size: 0.88rem;
+            font-weight: 800;
+            min-block-size: 48px;
+            min-inline-size: 48px;
+            padding: 0.6rem 1rem;
+            background-color: #FFFFFF;
+            color: #0B1D3A;
+            border: 2px solid #0B1D3A;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .bm-secondary-btn:hover {
+            background-color: #E8EEF5;
+        }
+
+        .bm-step2-card {
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 8px;
+            padding: 1.15rem;
+            margin-block-start: 0.75rem;
+        }
+
+        .bm-action-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-block-start: 0.85rem;
+        }
+
+        /* Published Commercial Price Schedule (`FAR 12.209` / `FAR 13.106-3`) — `card` + `subgrid` */
+        .sku-schedule-section {
+            margin-block: 1.5rem;
+            padding: 1.35rem;
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 10px;
+        }
+
+        .sku-kicker {
+            display: inline-block;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-block-end: 6px;
+        }
+
+        .sku-category-heading {
+            margin: 1.1rem 0 0.25rem 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0B1D3A;
+            border-inline-start: 4px solid #0B1D3A;
+            padding-inline-start: 0.6rem;
+        }
+
+        .sku-grid {
+            display: grid;
+            inline-size: 100%;
+            grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+            gap: 1rem;
+            margin-block-start: 0.75rem;
+        }
+
+        article.sku-card {
+            container-type: inline-size;
+            grid-row: span 3;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            grid-template-rows: subgrid;
+            gap: 0.65rem;
+            background-color: #F8FAFC;
+            color: #0B1D3A;
+            border: 2px solid #0B1D3A;
+            border-radius: 8px;
+            padding: 1.05rem;
+        }
+
+        article.sku-card.sku-featured {
+            background-color: #FAF7F2;
+            border-color: #940925;
+        }
+
+        article.sku-card > header :is(h3, h4) {
+            margin: 0.25rem 0 0.2rem 0;
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: #0B1D3A;
+            line-height: 1.3;
+        }
+
+        .sku-code-pill {
+            display: inline-block;
+            background-color: #E8EEF5;
+            color: #0B1D3A;
+            border: 1px solid #0B1D3A;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        article.sku-card.sku-featured .sku-code-pill {
+            background-color: #940925;
+            color: #FFFFFF;
+            border-color: #940925;
+        }
+
+        .sku-price-line {
+            margin: 0.25rem 0 0 0;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #0B1D3A;
+        }
+
+        .sku-price-sub {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1E293B;
+            margin-block-start: 2px;
+        }
+
+        .sku-redteam-tag {
+            display: block;
+            font-size: 0.80rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #7A061C;
+            background-color: #F8FAFC;
+            margin-block-start: 4px;
+        }
+
+        article.sku-card > ul,
+        .sku-content ul {
+            margin: 0.35rem 0 0 0;
+            padding-inline-start: 1.15rem;
+            font-size: 0.86rem;
+            color: #0B1D3A;
+        }
+
+        article.sku-card > ul > li,
+        .sku-content li {
+            margin-block-end: 0.4rem;
+            line-height: 1.42;
+        }
+
+        article.sku-card > footer {
+            padding-block-start: 0.35rem;
+        }
+
+        .sku-cta-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            inline-size: 100%;
+            min-block-size: 48px;
+            padding: 0.65rem 0.9rem;
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            line-height: 1.3;
+        }
+
+        article.sku-card.sku-featured .sku-cta-link {
+            background-color: #940925;
+            border-color: #940925;
+        }
+
+        .sku-cta-link:hover {
+            background-color: #1A365D;
+            border-color: #1A365D;
+            text-decoration: underline;
+        }
+
+        .sku-cta-link:focus-visible,
+        .sku-specimen-link:focus-visible,
+        .bm-submit-btn:focus-visible,
+        .bm-secondary-btn:focus-visible {
+            outline: 3px solid #0B1D3A;
+            outline-offset: 3px;
+        }
+
+        .sku-specimen-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            inline-size: 100%;
+            min-block-size: 44px;
+            margin-block-start: 0.45rem;
+            padding: 0.5rem 0.75rem;
+            background-color: #FFFFFF;
+            color: #0B1D3A;
+            border: 1.5px solid #0B1D3A;
+            border-radius: 6px;
+            font-size: 0.80rem;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            line-height: 1.3;
+        }
+
+        .sku-specimen-link:hover {
+            background-color: #E8EEF5;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            margin-top: 10px;
+            color: var(--accent-navy);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .site-footer {
+            margin-top: 2rem;
+            border-top: 1px solid #D1D5DB;
+            background-color: #FFFFFF;
+            color: #0C2340;
+            border-radius: 10px;
+        }
+        .site-footer .footer-container {
+            max-width: 80rem;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #0C2340;
+        }
+        .site-footer .footer-copyright { text-align: center; }
+        .site-footer .footer-copyright p,
+        .site-footer .footer-tagline p { margin: 0; color: #0C2340; font-size: 0.82rem; }
+        .site-footer .footer-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            column-gap: 1.25rem;
+            row-gap: 0.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-weight: 600;
+        }
+        .site-footer a {
+            color: #0C2340;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-weight: 600;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+        .site-footer a:hover { color: #940925; }
+        .site-footer .footer-tagline {
+            font-size: 0.75rem;
+            line-height: 1.45;
+            color: #0C2340;
+            text-align: center;
+            max-width: 24rem;
+        }
+        @media (min-width: 768px) {
+            .site-footer .footer-container { flex-direction: row; padding-inline: 1.5rem; }
+            .site-footer .footer-copyright { text-align: left; }
+            .site-footer .footer-tagline { text-align: right; }
+        }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://www.webcognita.com/#organization",
+      "name": "Webcognita LLC",
+      "url": "https://www.webcognita.com/",
+      "logo": "https://www.webcognita.com/assets/og-preview.png",
+      "foundingDate": "2011-08-23",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://alanpruitt.com/#person",
+        "name": "Alan Pruitt",
+        "url": "https://alanpruitt.com/"
+      },
+      "taxID": "81-0809739",
+      "naics": "541511",
+      "identifier": [
+        { "@type": "PropertyValue", "propertyID": "SAM.gov UEI", "value": "EZ34U9KNJA17" },
+        { "@type": "PropertyValue", "propertyID": "CAGE/NCAGE", "value": "4ZCN6" },
+        { "@type": "PropertyValue", "propertyID": "EIN", "value": "81-0809739" },
+        { "@type": "PropertyValue", "propertyID": "AZ ACC Business ID", "value": "L17046120" }
+      ],
+      "knowsAbout": [
+        "DOJ ADA Title II (28 CFR Part 35) Compliance",
+        "Revised Federal Section 508 Conformance",
+        "WCAG 2.2 Level AA (9:1 Double-Contrast Guard)",
+        "ISO 14289-1:2014 (PDF/UA-1) Universal Accessibility via veraPDF CI",
+        "Microsoft 365 / OpenXML (.docx, .pptx, .xlsx) WCAG 2.2 AA & Section 508 E205.4 Remediation",
+        "iiRDS v1.3 (W3C RDF / SKOS) & DoD eOMSI Accessible Technical Packages",
+        "WCAG 3.0 APCA & Cognitive Accessibility",
+        "Curriculum-as-Code (S-A-R Standard v2.2)"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.webcognita.com/accessibility.html#webpage",
+      "url": "https://www.webcognita.com/accessibility.html",
+      "name": "Webcognita LLC — Dual-Gate Accessibility & ISO 14289-1 (PDF/UA-1) Conformance Ledger",
+      "dateModified": "2026-11-29",
+      "accessibilitySummary": "Dual-Gate CI verified prior to every push: Gate 1 (pour_audit.py) enforces WCAG 2.2 Level AA with a 9:1 Double-Contrast Guard across all HTML/PWA views; Gate 2 (pdfua_audit.py + veraPDF 1.30.4) enforces strict ISO 14289-1:2014 (PDF/UA-1) across 100% of Webcognita-authored PDFs at 106/106 rules passed and 0 failed checks."
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main-accessibility" class="skip-link">Skip to main content</a>
+    <div class="container">
+        <div class="lang-switch" dir="ltr" role="group" aria-label="Language selection">
+            <button type="button" class="lang-btn active" id="btn-en">English</button>
+            <button type="button" class="lang-btn" id="btn-es" lang="es">Español</button>
+            <button type="button" class="lang-btn" id="btn-he" lang="he" dir="rtl">עברית</button>
+        </div>
+
+        <main id="main-accessibility" class="card">
+            <div lang="en">
+                <h1 id="page-h1-en" tabindex="-1" style="font-size: 1.45rem; color: var(--accent-navy); margin-bottom: 12px;">Accessibility &amp; ISO 14289-1 (PDF/UA-1) Conformance Statement</h1>
+
+                <div class="ci-banner">
+                    <div>
+                        <strong style="font-size: 0.92rem;">Dual-Gate Pre-Push Accessibility CI: ACTIVE</strong><br>
+                        <span style="font-size: 0.8rem; color: #E2E8F0;">Gate 1: <code>pour_audit.py</code> (WCAG 2.2 AA &bull; 9:1) &nbsp;|&nbsp; Gate 2: <code>pdfua_audit.py</code> + <code>veraPDF 1.30.4</code> (ISO 14289-1 PDF/UA-1)</span>
+                    </div>
+                    <span class="ci-pill">PASS &bull; 106/106 RULES &bull; 0 ERRORS</span>
+                </div>
+
+                <div class="acc-top-cta-bar">
+                    <div class="acc-top-cta-text">Want Proof on Your Own Flagship PDF or Microsoft 365 File? (English, Spanish &amp; Bilingual <code>en-US</code> / Norte&ntilde;o-Spanish <code>es-MX</code> Eligible &bull; 1 Free Conversion per Organization)</div>
+                    <div class="acc-top-cta-btns">
+                        <a href="#free-pdfua-benchmark" class="acc-btn-primary">Claim 1 Free PDF / M365 Conversion &darr;</a>
+                        <a href="#commercial-price-schedule" class="acc-btn-secondary">Commercial Fee Schedule ($2,950&ndash;$8,950 GPC) &darr;</a>
+                    </div>
+                </div>
+
+                <p><strong>Webcognita LLC</strong> (100% Veteran-Owned Small Business, founded and led by Alan Pruitt, USMC Veteran &amp; Google Gemini Certified Faculty) engineers web applications, Canvas LMS course fleets, and procurement documentation to pass <strong>both</strong> web and document civil-rights standards automatically prior to deployment: <strong>DOJ ADA Title II (28 CFR Part 35)</strong>, <strong>Revised Section 508 (36 CFR Part 1194)</strong>, <strong>WCAG 2.2 Level AA (9:1 Double-Contrast Guard)</strong>, and strict <strong>ISO 14289-1:2014 (PDF/UA-1)</strong>.</p>
+
+                <h2 id="pdfua-ledger" style="margin-top: 18px;">Live Dual-Gate Verification Ledger (Don&rsquo;t Trust &mdash; Verify)</h2>
+                <p>Unlike conventional PDF exports that pass surface-level Adobe Acrobat checks while leaving hundreds of untagged shapes, broken <code>&lt;LI&gt;/&lt;LBody&gt;</code> lists, or unlabeled links, every Webcognita-authored PDF is compiled through our deterministic <code>pikepdf</code> + <strong>veraPDF 1.30.4</strong> (the exact validation engine inside <strong>PAC 2024</strong>) pre-push gate. Any single failed rule blocks <code>git push</code>.</p>
+
+                <div tabindex="0" role="region" aria-labelledby="pdfua-ledger-caption-en" class="table-wrapper">
+                    <table class="ledger-table" style="--label-2: 'Standard &amp; Gate'; --label-3: 'Audit Score &amp; SHA-256'; --label-4: 'Inspect / Download';">
+                        <caption id="pdfua-ledger-caption-en">Webcognita LLC Dual-Gate Accessibility &amp; ISO 14289-1 (PDF/UA-1) Verification Ledger (Verified 2026-11-29)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Asset / Deliverable</th>
+                                <th scope="col">Standard &amp; Gate</th>
+                                <th scope="col">Audit Score &amp; SHA-256</th>
+                                <th scope="col">Inspect / Download</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">HTML Service Pages &amp; 13 Edge PWAs<br><span style="font-weight: 600; font-size: 0.78rem;">(incl. <code>/govcon-radar/</code> &amp; <code>419</code> EXW Canvas HTML files)</span></th>
+                                <td><code>WCAG 2.2 AA</code> (<code>9:1</code> Guard)<br>Gate 1: <code>pour_audit.py</code> + Axe-core</td>
+                                <td><span class="pass-badge">PASS &bull; 0 VIOLATIONS</span><br><span style="font-size: 0.78rem;">Min contrast &ge; 9:1 &bull; 44&times;44px targets</span></td>
+                                <td><a href="https://www.webcognita.com/govcon-radar/" class="dl-link">Inspect Live GovCon Radar PWA</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">1-Page Federal &amp; SLED Capabilities Statement<br><span style="font-weight: 600; font-size: 0.78rem;">1 US Letter Page &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Gate 2: <code>veraPDF 1.30.4 (-f ua1)</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:3e528f89378b</code></td>
+                                <td><a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="dl-link">Download Capabilities PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">2-Page Principal Qualifications CV / Resume<br><span style="font-weight: 600; font-size: 0.78rem;">FAR 15.305 / SciENcv &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Gate 2: <code>veraPDF 1.30.4 (-f ua1)</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:226de360aeec</code></td>
+                                <td><a href="docs/Webcognita_LLC_Principal_Qualifications_CV.pdf" download="Webcognita_LLC_Principal_Qualifications_CV_PDFUA1.pdf" class="dl-link">Download Principal CV PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">2-Page CMMC 2.0 Level 1 Cyber Compliance MFR<br><span style="font-weight: 600; font-size: 0.78rem;">15/15 FAR 52.204-21 &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Gate 2: <code>veraPDF 1.30.4 (-f ua1)</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:2abe030bcc6f</code></td>
+                                <td><a href="docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" download="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR_PDFUA1.pdf" class="dl-link">Download CMMC L1 MFR PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">10 Research White Papers &amp; EXW Lab Manual<br><span style="font-weight: 600; font-size: 0.78rem;">Hosted on <code>alanpruitt.com/docs/</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Gate 2: <code>veraPDF 1.30.4 (-f ua1)</code></td>
+                                <td><span class="pass-badge">PASS &bull; 10/10 FILES (0 ERRORS)</span><br><code>106/106</code> rules per file</td>
+                                <td><a href="https://alanpruitt.com/accessibility/#pdfua-ledger" class="dl-link">View 10-Paper Ledger on alanpruitt.com</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note-callout">
+                    <strong>Forensic Chain-of-Custody Note on Government-Issued Certificates:</strong> Official third-party evidentiary scans in <code>/docs/</code> (IRS EIN Letter <code>147C</code>, IRS Form <code>W-9</code>, Arizona Corporation Commission Certificate of Good Standing <code>#L17046120</code>, AZ SOS Trade Name Certificate <code>#9260023</code>, and City of Yuma License <code>#SERV-051803</code>) are intentionally preserved as byte-for-byte unaltered agency originals for federal/DLA CAGE verification, with 100% of their key identifiers rendered in native <code>9:1</code> accessible HTML on our homepage (<a href="https://www.webcognita.com/" style="color: #0B1D3A; font-weight: 700;">28 CFR &sect; 35.200</a>).
+                </div>
+
+                <h3>Architectural Accessibility Measures</h3>
+                <ul>
+                    <li><strong>Semantic HTML &amp; Born-Accessible PDFs:</strong> Web templates reserve a single <code>&lt;h1&gt;</code> per view with sequential <code>&lt;h2&gt;&ndash;&lt;h4&gt;</code> headings; authored PDFs map all structure roles to ISO 32000-1, wrap list bodies in <code>&lt;LBody&gt;</code>, label every hyperlink&rsquo;s <code>/Contents</code> key, and isolate decorative vectors inside <code>/Artifact BMC ... EMC</code>.</li>
+                    <li><strong>9:1 Double-Contrast Guard:</strong> Doubling the 4.5:1 WCAG 2.2 AA minimum, primary text and controls enforce a <strong>&ge; 9:1 contrast ratio</strong> and zero decorative Unicode emojis.</li>
+                    <li><strong>Touch Targets &amp; Bilingual Parity:</strong> Interactive controls provide minimum <code>44 &times; 44px</code> hit areas with high-contrast <code>:focus-visible</code> outlines and English / Norte&ntilde;o-Spanish parity.</li>
+                </ul>
+            </div>
+
+            <div lang="es">
+                <h1 id="page-h1-es" tabindex="-1" style="font-size: 1.45rem; color: var(--accent-navy); margin-bottom: 12px;">Declaración de Conformidad de Accesibilidad e ISO 14289-1 (PDF/UA-1)</h1>
+
+                <div class="ci-banner">
+                    <div>
+                        <strong style="font-size: 0.92rem;">Integración Continua de Doble Compuerta (Pre-Push CI): ACTIVA</strong><br>
+                        <span style="font-size: 0.8rem; color: #E2E8F0;">Compuerta 1: <code>pour_audit.py</code> (WCAG 2.2 AA &bull; 9:1) &nbsp;|&nbsp; Compuerta 2: <code>pdfua_audit.py</code> + <code>veraPDF 1.30.4</code> (ISO 14289-1 PDF/UA-1)</span>
+                    </div>
+                    <span class="ci-pill">APROBADO &bull; 106/106 REGLAS &bull; 0 ERRORES</span>
+                </div>
+
+                <div class="acc-top-cta-bar">
+                    <div class="acc-top-cta-text">¿Quiere Prueba en su Propio PDF o Archivo Microsoft 365? (Elegible en Inglés, Español o Bilingüe <code>en-US</code> / Español Norteño <code>es-MX</code> &bull; 1 Conversión Gratis por Institución)</div>
+                    <div class="acc-top-cta-btns">
+                        <a href="#free-pdfua-benchmark" class="acc-btn-primary">Solicitar 1 Conversión PDF / M365 Gratis &darr;</a>
+                        <a href="#commercial-price-schedule" class="acc-btn-secondary">Lista Comercial ($2,950&ndash;$8,950 GPC) &darr;</a>
+                    </div>
+                </div>
+
+                <p><strong>Webcognita LLC</strong> (Pequeña Empresa 100% Propiedad de Veteranos, fundada y dirigida por Alan Pruitt, Veterano del USMC y Docente Certificado en Google Gemini) diseña aplicaciones web, flotas de cursos en Canvas LMS y documentación institucional verificadas automáticamente bajo <strong>Título II de la ADA (28 CFR Parte 35)</strong>, <strong>Sección 508 Federal</strong>, <strong>WCAG 2.2 Nivel AA (Contraste 9:1)</strong> y el estándar internacional <strong>ISO 14289-1:2014 (PDF/UA-1)</strong>.</p>
+
+                <h2 style="margin-top: 18px;">Registro Público de Verificación en Vivo (veraPDF 106/106)</h2>
+                <p>Cada documento PDF propio de Webcognita pasa por nuestra compuerta determinista <code>pikepdf</code> + <strong>veraPDF 1.30.4</strong> (el motor exacto dentro de <strong>PAC 2024</strong>) con <strong>0 reglas fallidas y 0 errores</strong> antes de publicarse.</p>
+
+                <div tabindex="0" role="region" aria-labelledby="pdfua-ledger-caption-es" class="table-wrapper">
+                    <table class="ledger-table" style="--label-2: 'Estándar y Compuerta'; --label-3: 'Puntaje y SHA-256'; --label-4: 'Inspeccionar / Descargar';">
+                        <caption id="pdfua-ledger-caption-es">Registro de Verificación Dual WCAG 2.2 AA (9:1) e ISO 14289-1 (PDF/UA-1) — Webcognita LLC (2026-11-29)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Recurso / Entregable</th>
+                                <th scope="col">Estándar y Compuerta</th>
+                                <th scope="col">Puntaje y SHA-256</th>
+                                <th scope="col">Inspeccionar / Descargar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Páginas HTML y 13 Aplicaciones PWA<br><span style="font-weight: 600; font-size: 0.78rem;">(incl. <code>/govcon-radar/</code> y <code>419</code> archivos HTML EXW)</span></th>
+                                <td><code>WCAG 2.2 AA</code> (Contraste <code>9:1</code>)<br>Compuerta 1: <code>pour_audit.py</code></td>
+                                <td><span class="pass-badge">APROBADO &bull; 0 ERRORES</span><br><span style="font-size: 0.78rem;">Contraste &ge; 9:1 &bull; 44&times;44px</span></td>
+                                <td><a href="https://www.webcognita.com/govcon-radar/" class="dl-link">Abrir Radar GovCon PWA</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Declaración de Capacidades (1 Página)<br><span style="font-weight: 600; font-size: 0.78rem;">Carta US &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Compuerta 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">APROBADO &bull; 106/106 &bull; 0 ERRORES</span><br><code>sha256:3e528f89378b</code></td>
+                                <td><a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="dl-link">Descargar Capacidades PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Currículum Ejecutivo del Director (2 Págs)<br><span style="font-weight: 600; font-size: 0.78rem;">FAR 15.305 / SciENcv &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Compuerta 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">APROBADO &bull; 106/106 &bull; 0 ERRORES</span><br><code>sha256:226de360aeec</code></td>
+                                <td><a href="docs/Webcognita_LLC_Principal_Qualifications_CV.pdf" download="Webcognita_LLC_Principal_Qualifications_CV_PDFUA1.pdf" class="dl-link">Descargar CV Principal PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Memorando Ciberseguridad CMMC Nivel 1<br><span style="font-weight: 600; font-size: 0.78rem;">15/15 FAR 52.204-21 &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Compuerta 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">APROBADO &bull; 106/106 &bull; 0 ERRORES</span><br><code>sha256:2abe030bcc6f</code></td>
+                                <td><a href="docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" download="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR_PDFUA1.pdf" class="dl-link">Descargar MFR CMMC L1 PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">10 White Papers y Manual de Laboratorio EXW<br><span style="font-weight: 600; font-size: 0.78rem;">Publicados en <code>alanpruitt.com/docs/</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Compuerta 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">APROBADO &bull; 10/10 (0 ERRORES)</span><br><code>106/106</code> reglas por archivo</td>
+                                <td><a href="https://alanpruitt.com/es/accessibility/#pdfua-ledger" class="dl-link">Ver Registro de 10 PDFs en alanpruitt.com</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note-callout">
+                    <strong>Nota de Cadena de Custodia sobre Certificados Gubernamentales:</strong> Las constancias oficiales emitidas por terceros en <code>/docs/</code> (Carta IRS <code>147C</code>, Formulario <code>W-9</code>, Vigencia AZ ACC <code>#L17046120</code>, Marca AZ SOS <code>#9260023</code> y Licencia de Yuma <code>#SERV-051803</code>) se conservan íntegras sin alteración binaria para verificación federal/DLA CAGE, acompañadas de su transcripción completa en HTML accesible <code>9:1</code> en la página principal.
+                </div>
+            </div>
+
+            <div lang="he" dir="rtl">
+                <h1 id="page-h1-he" tabindex="-1" style="font-size: 1.45rem; color: var(--accent-navy); margin-bottom: 12px;">הצהרת תאימות נגישות ותקן ISO 14289-1 (PDF/UA-1)</h1>
+
+                <style>
+                    .he-scope-hover-zone { position: relative; cursor: pointer; transition: box-shadow 0.15s ease; }
+                    .he-scope-hover-zone:hover, .he-scope-hover-zone:focus-within { box-shadow: 0 0 0 2px #940925; }
+                    .en-scope-trigger { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 4px 10px; margin-inline-start: 6px; margin-block-start: 4px; border-radius: 6px; border: 1.5px solid #0B1D3A; background-color: #FFFFFF; color: #0B1D3A; font-size: 0.75rem; font-weight: 800; cursor: pointer; text-decoration: underline; }
+                    .en-scope-trigger:hover, .en-scope-trigger:focus-visible { background-color: #0B1D3A; color: #FFFFFF; }
+                    .en-statutory-modal { position: fixed; inset: auto; margin: 0; width: min(38rem, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; background-color: #FFFFFF; color: #0B1D3A; border: 2.5px solid #0B1D3A; border-inline-start: 6px solid #940925; border-radius: 12px; padding: 18px 20px; box-shadow: 0 18px 42px rgba(11, 29, 58, 0.3); text-align: start; z-index: 9999; }
+                    .en-statutory-modal::backdrop { display: none !important; background: transparent !important; pointer-events: none !important; }
+                    @supports not selector(:popover-open) { .en-statutory-modal:not(.is-fallback-open) { display: none; } }
+                    .en-statutory-close { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 6px 14px; border-radius: 6px; border: 1.5px solid #0B1D3A; background-color: #0B1D3A; color: #FFFFFF; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+                    .en-statutory-close:hover, .en-statutory-close:focus-visible { background-color: #940925; border-color: #940925; color: #FFFFFF; }
+                </style>
+                <div id="acc-he-banner" class="note-callout he-scope-hover-zone" style="margin-top: 0; margin-bottom: 14px; background-color: #E8EEF5;">
+                    <strong>ברוכים הבאים לבאי כנס <a href="https://machinelearning.co.il/lp-events/genml-2026/" target="_blank" rel="noopener noreferrer" style="color: #0B1D3A; font-weight: 800; text-decoration: underline;">GenML 2026 (15 בדצמבר)</a> — הבהרת תחולה רגולטורית (<span dir="ltr">15 CFR &sect; 734.7 &bull; Zero-FOCI</span>):</strong>
+                    Webcognita LLC היא חברה אמריקאית רשומה בבעלות 100% של יוצא צבא ארה"ב (<code>SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6</code>). שיתופי פעולה מחקריים ומסחריים בינלאומיים מתבצעים אך ורק על בסיס מתודולוגיות מדע פתוח שפורסמו לציבור (<code>15 CFR &sect; 734.7</code>) וצינורות נגישות מסחריים (<code>COTS / EAR99</code>) — ללא מידע מבוקר יצוא (<code>ITAR/EAR</code>), ללא <code>FCI/CUI</code>, וללא בעלות זרה או קבלנות משנה זרה בחוזי ממשל אמריקאיים.
+                    <button type="button" id="acc-en-notice-btn" class="en-scope-trigger" lang="en" dir="ltr" popovertarget="acc-en-statutory-modal" popovertargetaction="show" aria-expanded="false">Hover / View in English (15 CFR &sect; 734.7)</button>
+                </div>
+                <div id="acc-en-statutory-modal" role="region" class="en-statutory-modal" popover="auto" lang="en" dir="ltr" aria-labelledby="acc-en-statutory-title">
+                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; border-bottom: 1.5px solid #D1D5DB; padding-bottom: 8px;">
+                        <p id="acc-en-statutory-title" style="margin: 0; font-size: 0.96rem; font-weight: 800; color: #0B1D3A; background-color: #FFFFFF;">
+                            U.S. Statutory, FAR &amp; Export-Control Scope Notice (15 CFR &sect; 734.7 &bull; Zero-FOCI)
+                        </p>
+                        <button type="button" id="acc-en-statutory-close" class="en-statutory-close" popovertarget="acc-en-statutory-modal" popovertargetaction="hide">Close (Esc)</button>
+                    </div>
+                    <p style="margin: 0 0 8px 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
+                        <strong>1. 100% U.S.-Domiciled VOSB (Zero-FOCI):</strong> <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; <code>1906 S 6th Ave, Yuma, AZ 85364, USA</code>) is wholly owned and controlled by a U.S. citizen and USMC / U.S. Army Counterintelligence veteran, with zero foreign ownership, control, or subcontracting on U.S. federal or SLED contracts.
+                    </p>
+                    <p style="margin: 0 0 8px 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
+                        <strong>2. Published Open-Science &amp; COTS Boundary (GenML 2026 — Dec. 15):</strong> International collaborations and PDF/UA-1 accessibility services are strictly limited to published <strong>Open-Science methodologies (<code>15 CFR &sect; 734.7</code>)</strong> and <strong>commercial off-the-shelf (<code>COTS / EAR99</code>)</strong> standards (<code>WCAG 2.2 AA</code>, <code>ISO 14289-1 PDF/UA-1</code>, <code>Apache 2.0 Gemma 4</code>).
+                    </p>
+                    <p style="margin: 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
+                        <strong>3. CMMC 2.0 Level 1 Enclave Separation:</strong> Zero <code>ITAR</code> technical data, zero non-public <code>EAR</code> technology, and zero <code>FCI/CUI</code> (<code>FAR 52.204-21</code>) exist on this public web property or cross U.S. borders.
+                    </p>
+                </div>
+                <script>
+                    (function() {
+                        const zone = document.getElementById('acc-he-banner');
+                        const modal = document.getElementById('acc-en-statutory-modal');
+                        const trigger = document.getElementById('acc-en-notice-btn');
+                        const closeBtn = document.getElementById('acc-en-statutory-close');
+                        if (!zone || !modal || !trigger) return;
+                        let openTimer = null, closeTimer = null, pinnedByClick = false, touchTs = 0;
+                        const isOpen = () => { try { if (modal.matches(':popover-open')) return true; } catch (e) {} return modal.classList.contains('is-fallback-open'); };
+                        const placeBelowZone = () => {
+                            const r = zone.getBoundingClientRect();
+                            const w = Math.min(608, window.innerWidth - 24);
+                            modal.style.width = w + 'px';
+                            modal.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, Math.round(r.left + (r.width - w) / 2))) + 'px';
+                            modal.style.top = Math.max(12, Math.min(window.innerHeight - 240, Math.round(r.bottom + 6))) + 'px';
+                        };
+                        const openModal = () => { clearTimeout(closeTimer); placeBelowZone(); if (!isOpen()) { if (typeof modal.showPopover === 'function') modal.showPopover(); else modal.classList.add('is-fallback-open'); trigger.setAttribute('aria-expanded', 'true'); } };
+                        const hideModal = () => { if (isOpen()) { if (typeof modal.hidePopover === 'function') modal.hidePopover(); else modal.classList.remove('is-fallback-open'); trigger.setAttribute('aria-expanded', 'false'); } };
+                        const scheduleClose = () => { if (pinnedByClick) return; clearTimeout(openTimer); clearTimeout(closeTimer); closeTimer = setTimeout(() => { if (!pinnedByClick) hideModal(); }, 260); };
+                        zone.addEventListener('touchstart', () => { touchTs = Date.now(); }, { passive: true });
+                        zone.addEventListener('mouseenter', () => { if (Date.now() - touchTs < 600) return; clearTimeout(closeTimer); openTimer = setTimeout(openModal, 60); });
+                        zone.addEventListener('mouseleave', () => { if (Date.now() - touchTs < 600) return; scheduleClose(); });
+                        modal.addEventListener('mouseenter', () => { clearTimeout(closeTimer); });
+                        modal.addEventListener('mouseleave', () => { if (Date.now() - touchTs < 600) return; scheduleClose(); });
+                        modal.addEventListener('beforetoggle', (ev) => { if (ev.newState === 'open') placeBelowZone(); });
+                        trigger.addEventListener('click', () => { pinnedByClick = true; openModal(); });
+                        modal.addEventListener('toggle', (ev) => { const nowOpen = ev.newState === 'open'; trigger.setAttribute('aria-expanded', String(nowOpen)); if (!nowOpen) pinnedByClick = false; });
+                        if (closeBtn) closeBtn.addEventListener('click', () => { pinnedByClick = false; hideModal(); trigger.focus(); });
+                    })();
+                </script>
+
+                <div class="ci-banner">
+                    <div>
+                        <strong style="font-size: 0.92rem;">אינטגרציה רציפה דו-שערית לפני פרסום (Pre-Push CI): פעילה</strong><br>
+                        <span style="font-size: 0.8rem; color: #E2E8F0;">שער 1: <code>pour_audit.py</code> (WCAG 2.2 AA &bull; 9:1) &nbsp;|&nbsp; שער 2: <code>pdfua_audit.py</code> + <code>veraPDF 1.30.4</code> (ISO 14289-1 PDF/UA-1)</span>
+                    </div>
+                    <span class="ci-pill">PASS &bull; 106/106 RULES &bull; 0 ERRORS</span>
+                </div>
+
+                <div class="acc-top-cta-bar">
+                    <div class="acc-top-cta-text">רוצים הוכחה על קובץ ה-PDF או Microsoft 365 שלכם? (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code> &mdash; המרה אחת חינם לכל ארגון)</div>
+                    <div class="acc-top-cta-btns">
+                        <a href="#free-pdfua-benchmark" class="acc-btn-primary">בקשת המרת PDF / M365 חינם &darr;</a>
+                        <a href="#commercial-price-schedule" class="acc-btn-secondary">מחירון מסחרי ($2,950&ndash;$8,950) &darr;</a>
+                    </div>
+                </div>
+
+                <p><strong>Webcognita LLC</strong> (חברה אמריקאית בבעלות 100% של יוצא צבא ארה"ב, בראשות אלן פרואיט — יוצא USMC ו-Google Gemini Certified Faculty) מתכננת יישומי ווב, ציי קורסים ב-Canvas LMS ותיעוד מוסדי העוברים אימות אוטומטי כפול: <strong>ADA Title II (28 CFR Part 35)</strong>, <strong>Section 508</strong>, <strong>WCAG 2.2 AA (ניגודיות 9:1 — מקביל לת"י 5568 / EN 301 549)</strong> והתקן המחמיר <strong>ISO 14289-1:2014 (PDF/UA-1)</strong>.</p>
+
+                <h2 style="margin-top: 18px;">יומן אימות חי דו-שערי (veraPDF 106/106 — 0 שגיאות)</h2>
+                <p>כל מסמך PDF של Webcognita עובר הידור ואימות דטרמיניסטי באמצעות <code>pikepdf</code> + <strong>veraPDF 1.30.4</strong> (מנוע האימות של <strong>PAC 2024</strong>) בציון מושלם של <strong>106/106 חוקים ו-0 שגיאות</strong> בטרם הפרסום.</p>
+
+                <div tabindex="0" role="region" aria-labelledby="pdfua-ledger-caption-he" class="table-wrapper">
+                    <table class="ledger-table" style="--label-2: 'תקן ושער'; --label-3: 'ציון ו-SHA-256'; --label-4: 'בדיקה / הורדה';">
+                        <caption id="pdfua-ledger-caption-he">יומן אימות כפול WCAG 2.2 AA (9:1) ו-ISO 14289-1 (PDF/UA-1) — Webcognita LLC (2026-11-29)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">נכס / תוצר הנדסי</th>
+                                <th scope="col">תקן ושער CI</th>
+                                <th scope="col">ציון ביקורת ו-SHA-256</th>
+                                <th scope="col">בדיקה / הורדה</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">דפי HTML ו-13 יישומי PWA<br><span style="font-weight: 600; font-size: 0.78rem;">(כולל <code>/govcon-radar/</code> ו-<code>419</code> דפי קורסים)</span></th>
+                                <td><code>WCAG 2.2 AA</code> (ניגודיות <code>9:1</code>)<br>שער 1: <code>pour_audit.py</code></td>
+                                <td><span class="pass-badge">PASS &bull; 0 VIOLATIONS</span><br><span style="font-size: 0.78rem;">ניגודיות &ge; 9:1 &bull; 44&times;44px</span></td>
+                                <td><a href="https://www.webcognita.com/govcon-radar/" class="dl-link">פתיחת GovCon Radar PWA</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">הצהרת יכולות פדרלית ומוסדית (עמוד 1)<br><span style="font-weight: 600; font-size: 0.78rem;">US Letter &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>שער 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:3e528f89378b</code></td>
+                                <td><a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="dl-link">הורדת הצהרת יכולות PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">קורות חיים מקצועיים של המייסד (2 עמ')<br><span style="font-weight: 600; font-size: 0.78rem;">FAR 15.305 / SciENcv &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>שער 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:226de360aeec</code></td>
+                                <td><a href="docs/Webcognita_LLC_Principal_Qualifications_CV.pdf" download="Webcognita_LLC_Principal_Qualifications_CV_PDFUA1.pdf" class="dl-link">הורדת קורות חיים PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">מזכר תאימות סייבר CMMC רמה 1 (2 עמ')<br><span style="font-weight: 600; font-size: 0.78rem;">15/15 FAR 52.204-21 &bull; XMP <code>pdfuaid:part=1</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>שער 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:2abe030bcc6f</code></td>
+                                <td><a href="docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" download="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR_PDFUA1.pdf" class="dl-link">הורדת מזכר CMMC L1 PDF/UA-1</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">10 מאמרי מחקר ומדריך מעבדה EXW<br><span style="font-weight: 600; font-size: 0.78rem;">מתארחים ב-<code>alanpruitt.com/docs/</code></span></th>
+                                <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>שער 2: <code>veraPDF 1.30.4</code></td>
+                                <td><span class="pass-badge">PASS &bull; 10/10 (0 ERRORS)</span><br><code>106/106</code> חוקים לכל קובץ</td>
+                                <td><a href="https://alanpruitt.com/he/accessibility/#pdfua-ledger" class="dl-link">צפייה ביומן 10 המאמרים ב-alanpruitt.com</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note-callout">
+                    <strong>הערת שרשרת משמורת על תעודות ממשלתיות מקוריות:</strong> סריקות רשמיות שהונפקו על ידי רשויות המס והמדינה בתיקיית <code>/docs/</code> (מכתב IRS <code>147C</code>, טופס <code>W-9</code>, תעודת התאגדות אריזונה <code>#L17046120</code> ורישיון עסק יומה <code>#SERV-051803</code>) נשמרות ללא שינוי בינארי לצורכי אימות רשמי, כאשר כל פרטיהן מוצגים גם ב-HTML נגיש בניגודיות <code>9:1</code> בדף הבית.
+                </div>
+            </div>
+
+            <!-- Zero-Egress CMMC L1 Institutional 1-Document PDF/UA-1 & Microsoft 365 Proof-of-Value CTA -->
+            <section id="free-pdfua-benchmark" class="benchmark-section" aria-labelledby="benchmark-heading">
+                <span class="benchmark-kicker">
+                    <span lang="en">Complimentary Proof-of-Value &bull; English, Spanish &amp; Bilingual (en-US / Norte&ntilde;o-Spanish es-MX) &bull; Limit 1 Doc (&le; 10 Pages/Slides)</span>
+                    <span lang="es">Prueba Ejecutiva Sin Costo &bull; Inglés, Español o Bilingüe (en-US / Español Norteño es-MX) &bull; Límite 1 Doc (&le; 10 Págs./Diapositivas)</span>
+                    <span lang="he">בדיקת היתכנות ללא עלות &bull; אנגלית, ספרדית או דו-לשוני (<span dir="ltr">en-US / es-MX</span>) &bull; עד מסמך 1 לארגון</span>
+                </span>
+                <h2 id="benchmark-heading" style="margin-top: 4px;">
+                    <span lang="en">Want Proof on Your Own Flagship PDF or Microsoft 365 File? (1 Free ISO 14289-1 / Section 508 Conversion)</span>
+                    <span lang="es">¿Quiere Prueba en su Propio PDF o Archivo Microsoft 365? (1 Conversión ISO 14289-1 / Sección 508 Gratis)</span>
+                    <span lang="he">רוצים הוכחה על קובץ ה-PDF או Microsoft 365 שלכם? (המרת ISO 14289-1 / Section 508 אחת חינם)</span>
+                </h2>
+                <p style="font-size: 0.92rem;">
+                    <span lang="en">Most agency and campus files&mdash;especially <strong>bilingual English / Norte&ntilde;o-Spanish</strong> forms, syllabi, and public notices&mdash;fail <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2 (Language of Parts)</code>, or <code>Anthology Ally</code> / <code>Section 508 E205.4</code> checks, causing screen readers to read Spanish paragraphs in an unintelligible English voice. Submit <strong>1 publicly posted English, Spanish, or Bilingual URL (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code>, or <code>.xlsx</code> &mdash; &le; 10 pages/slides, non-scanned)</strong>: we return a signed <strong>Before/After veraPDF / OpenXML Scorecard</strong> plus your remediated <code>0</code>-error file with automatic <code>en-US</code> &harr; <code>es-MX</code> voice-switch tagging within 1 business day (net-new translation available as a paid add-on).</span>
+                    <span lang="es">La mayoría de los archivos públicos&mdash;en especial avisos, sílabos y formularios <strong>bilingües inglés / español norteño</strong>&mdash;fallan <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2 (Idioma de las Partes)</code> o controles M365 de <code>Anthology Ally</code> / <code>Sección 508 E205.4</code>, provocando que JAWS/NVDA lean el español con fonética inglesa ininteligible. Envíe <strong>1 enlace público en inglés, español o bilingüe (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code> &mdash; &le; 10 págs./diapositivas, no escaneado)</strong>: entregamos su <strong>Reporte Forense Antes/Después</strong> + archivo remediado con cambio automático de voz <code>en-US</code> &harr; <code>es-MX</code> en 1 día hábil (traducción nueva disponible como servicio pagado).</span>
+                    <span lang="he">רוב המסמכים הציבוריים — ובמיוחד קבצים דו-לשוניים (<code>en-US</code> / ספרדית <code>es-MX</code>) — נכשלים בחוקי <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2</code> או <code>Section 508 E205.4</code>. שלחו קישור ציבורי אחד לקובץ באנגלית, ספרדית או דו-לשוני (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code>, עד 10 עמודים/שקופיות): נחזיר תוך יום עסקים <strong>דוח אימות לפני/אחרי</strong> וקובץ מתוקן עם <code>0</code> שגיאות ותיוג החלפת קול אוטומטי (תרגום חדש זמין כתוספת בתשלום).</span>
+                </p>
+                <p style="font-size: 0.82rem; color: #1A365D; margin-bottom: 1rem;">
+                    <span lang="en"><strong>CMMC 2.0 Level 1 Boundary (<code>AC.L1-3.1.1</code> &bull; Zero Cloud Form Database):</strong> No third-party form SaaS, cookies, or raw file uploads are used. Only a salted <code>SHA-256</code> domain digest is stored locally in your browser to enforce the 1-per-organization limit, and your request dispatches directly over TLS email to <code>contracts@webcognita.com</code>.</span>
+                    <span lang="es"><strong>Frontera CMMC 2.0 Nivel 1 (<code>AC.L1-3.1.1</code> &bull; Cero Base de Datos Externa):</strong> No usamos formularios SaaS de terceros ni carga directa de archivos. Solo se guarda un hash local <code>SHA-256</code> para aplicar el límite de 1 por institución, enviando su solicitud directo por correo TLS a <code>contracts@webcognita.com</code>.</span>
+                    <span lang="he"><strong>גבול אבטחה CMMC 2.0 Level 1 (ללא מסד נתונים חיצוני בענן):</strong> ללא שירותי טפסים חיצוניים, עוגיות או העלאת קבצים גולמיים. רק גיבוב <code>SHA-256</code> מקומי נשמר בדפדפן לאכיפת מגבלת מסמך 1 לארגון, והפנייה נשלחת ישירות ב-TLS אל <code>contracts@webcognita.com</code>.</span>
+                </p>
+
+                <div id="bm-step1-wrap">
+                    <form id="pdfua-benchmark-form" action="mailto:contracts@webcognita.com" method="POST" aria-labelledby="benchmark-heading">
+                        <!-- Accessible Honeypot (CMMC / Anti-Bot) -->
+                        <div class="visually-hidden" aria-hidden="true">
+                            <label for="bm-website-trap">Leave this field blank</label>
+                            <input type="text" id="bm-website-trap" name="website_trap" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="bm-field">
+                            <label for="bm-name">
+                                <span lang="en">Full Name &amp; Title <span aria-hidden="true">*</span></span>
+                                <span lang="es">Nombre Completo y Cargo <span aria-hidden="true">*</span></span>
+                                <span lang="he">שם מלא ותפקיד <span aria-hidden="true">*</span></span>
+                            </label>
+                            <span id="bm-name-hint" class="bm-hint">
+                                <span lang="en">Example: Jane Doe, Director of Digital Accessibility or Procurement Officer</span>
+                                <span lang="es">Ejemplo: María López, Directora Académica o Jefa de Adquisiciones</span>
+                                <span lang="he">לדוגמה: דניאל כהן, סמנכ"ל טכנולוגיות / מנהל נגישות דיגיטלית</span>
+                            </span>
+                            <input
+                                type="text"
+                                id="bm-name"
+                                name="full_name"
+                                class="bm-input"
+                                required
+                                maxlength="120"
+                                autocomplete="name"
+                                enterkeyhint="next"
+                                aria-describedby="bm-name-hint"
+                                data-error="bm-name-error"
+                            >
+                            <div id="bm-name-error" class="bm-error-msg">
+                                <span lang="en">Error: Please enter your full name and institutional role.</span>
+                                <span lang="es">Error: Ingrese su nombre completo y cargo institucional.</span>
+                                <span lang="he">שגיאה: נא להזין שם מלא ותפקיד בארגון.</span>
+                            </div>
+                        </div>
+
+                        <div class="bm-field">
+                            <label for="bm-email">
+                                <span lang="en">Institutional or Work Email <span aria-hidden="true">*</span></span>
+                                <span lang="es">Correo Electrónico Institucional o Corporativo <span aria-hidden="true">*</span></span>
+                                <span lang="he">דוא"ל מוסדי או ארגוני <span aria-hidden="true">*</span></span>
+                            </label>
+                            <span id="bm-email-hint" class="bm-hint">
+                                <span lang="en">Use your official <code>.gov</code>, <code>.edu</code>, <code>.mil</code>, <code>.org</code>, or corporate domain (free webmail providers are excluded; 1 complimentary conversion per organization).</span>
+                                <span lang="es">Use su dominio oficial <code>.gob</code>, <code>.gov</code>, <code>.edu</code>, <code>.org</code> o corporativo (correos personales gratuitos excluidos; 1 conversión sin costo por institución).</span>
+                                <span lang="he">הזינו כתובת דוא"ל ארגונית רשמית (כגון <code>.ac.il</code>, <code>.gov.il</code>, <code>.edu</code>, <code>.gov</code> או דומיין חברה; ספקי דוא"ל חינמיים מוחרגים).</span>
+                            </span>
+                            <input
+                                type="email"
+                                id="bm-email"
+                                name="work_email"
+                                class="bm-input"
+                                dir="ltr"
+                                required
+                                maxlength="140"
+                                autocomplete="email"
+                                autocorrect="off"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                enterkeyhint="next"
+                                aria-describedby="bm-email-hint"
+                                data-error="bm-email-error"
+                            >
+                            <div id="bm-email-error" class="bm-error-msg">
+                                <span id="bm-email-error-en" lang="en">Error: Enter an institutional or corporate work email (e.g., name@agency.gov or name@college.edu).</span>
+                                <span id="bm-email-error-es" lang="es">Error: Ingrese un correo institucional o corporativo válido (no Gmail/Yahoo/Outlook gratuito).</span>
+                                <span id="bm-email-error-he" lang="he">שגיאה: נא להזין כתובת דוא"ל ארגונית/מוסדית תקפה (לא Gmail/Yahoo/Outlook פרטי).</span>
+                            </div>
+                        </div>
+
+                        <div class="bm-field">
+                            <label for="bm-org">
+                                <span lang="en">Agency, College, or Prime Contractor <span aria-hidden="true">*</span></span>
+                                <span lang="es">Agencia, Universidad o Empresa <span aria-hidden="true">*</span></span>
+                                <span lang="he">אוניברסיטה, רשות או חברה <span aria-hidden="true">*</span></span>
+                            </label>
+                            <span id="bm-org-hint" class="bm-hint">
+                                <span lang="en">Legal entity or campus name for your veraPDF Before/After Conformance Scorecard.</span>
+                                <span lang="es">Nombre oficial de su institución para el Reporte de Conformidad veraPDF.</span>
+                                <span lang="he">שם הארגון או המוסד שיופיע בדוח האימות של veraPDF.</span>
+                            </span>
+                            <input
+                                type="text"
+                                id="bm-org"
+                                name="organization"
+                                class="bm-input"
+                                required
+                                maxlength="160"
+                                autocomplete="organization"
+                                enterkeyhint="next"
+                                aria-describedby="bm-org-hint"
+                                data-error="bm-org-error"
+                            >
+                            <div id="bm-org-error" class="bm-error-msg">
+                                <span lang="en">Error: Please enter your agency, college, or company name.</span>
+                                <span lang="es">Error: Ingrese el nombre de su agencia, institución o empresa.</span>
+                                <span lang="he">שגיאה: נא להזין את שם המוסד, הרשות או החברה.</span>
+                            </div>
+                        </div>
+
+                        <div class="bm-field">
+                            <label for="bm-pdf-url">
+                                <span lang="en">Public HTTPS Link to 1 PDF or Microsoft 365 File (&le; 10 Pages/Slides) <span aria-hidden="true">*</span></span>
+                                <span lang="es">Enlace Público HTTPS a 1 Archivo PDF o Microsoft 365 (&le; 10 Págs./Diapositivas) <span aria-hidden="true">*</span></span>
+                                <span lang="he">קישור ציבורי HTTPS לקובץ PDF או Microsoft 365 אחד (&le; 10 עמודים/שקופיות) <span aria-hidden="true">*</span></span>
+                            </label>
+                            <span id="bm-pdf-url-hint" class="bm-hint">
+                                <span lang="en">Paste an <code>https://</code> link to 1 publicly posted English, Spanish, or Bilingual (<code>en-US</code> / Norte&ntilde;o-Spanish <code>es-MX</code>) syllabus, lecture deck, rubric, form, or notice (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code>, or <code>.xlsx</code>, &le; 10 pages/slides; no scanned image-only archives, CUI, or FERPA PII).</span>
+                                <span lang="es">Pegue un enlace <code>https://</code> a un archivo público en inglés, español o bilingüe <code>en-US</code> / español norteño <code>es-MX</code> (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code>, &le; 10 págs./diapositivas; sin escaneos como imagen, CUI ni PII).</span>
+                                <span lang="he">הדביקו קישור <code>https://</code> לקובץ ציבורי באנגלית, ספרדית או דו-לשוני (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code>, עד 10 עמודים/שקופיות; ללא סריקות תמונה, CUI או מידע אישי חסוי).</span>
+                            </span>
+                            <input
+                                type="url"
+                                id="bm-pdf-url"
+                                name="public_pdf_url"
+                                class="bm-input"
+                                dir="ltr"
+                                required
+                                pattern="https://.+"
+                                maxlength="500"
+                                autocorrect="off"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                enterkeyhint="done"
+                                aria-describedby="bm-pdf-url-hint"
+                                data-error="bm-pdf-url-error"
+                            >
+                            <div id="bm-pdf-url-error" class="bm-error-msg">
+                                <span lang="en">Error: Enter a valid public https:// URL pointing to the PDF or Microsoft 365 (.docx, .pptx, .xlsx) file you want audited and remediated.</span>
+                                <span lang="es">Error: Ingrese un enlace público válido que comience con https:// hacia el archivo PDF o Microsoft 365 (.docx, .pptx, .xlsx).</span>
+                                <span lang="he">שגיאה: נא להזין קישור ציבורי תקין המתחיל ב-https:// לקובץ ה-PDF או Microsoft 365.</span>
+                            </div>
+                        </div>
+
+                        <div class="bm-check-wrap">
+                            <div class="bm-check-row">
+                                <input
+                                    type="checkbox"
+                                    id="bm-consent"
+                                    name="public_record_and_followup_consent"
+                                    value="confirmed"
+                                    class="bm-checkbox"
+                                    required
+                                    data-error="bm-consent-error"
+                                >
+                                <label for="bm-consent">
+                                    <span lang="en">I confirm this URL points to a publicly posted, non-confidential PDF or Microsoft 365 file (&le; 10 pages/slides, <code>0</code> CUI / <code>0</code> student PII) and authorize Webcognita LLC to email my <code>veraPDF</code> / <code>OpenXML</code> Scorecard, remediated <code>0</code>-error file, and a brief institutional consultation follow-up. <span aria-hidden="true">*</span></span>
+                                    <span lang="es">Confirmo que este enlace corresponde a un archivo público no confidencial (&le; 10 págs./diapositivas, <code>0</code> CUI / <code>0</code> PII estudiantil) y autorizo a Webcognita LLC a enviarme mi reporte <code>veraPDF</code> / <code>OpenXML</code>, el archivo remediado con <code>0</code> errores y seguimiento de consultoría institucional. <span aria-hidden="true">*</span></span>
+                                    <span lang="he">אני מאשר/ת כי הקישור מוביל לקובץ ציבורי שאינו חסוי (&le; 10 עמודים/שקופיות, ללא CUI או פרטים אישיים מוגנים) ומאשר/ת ל-Webcognita LLC לשלוח את דוח הביקורת, הקובץ המונגש עם <code>0</code> שגיאות ופניית המשך מקצועית קצרה. <span aria-hidden="true">*</span></span>
+                                </label>
+                            </div>
+                            <div id="bm-consent-error" class="bm-error-msg">
+                                <span lang="en">Error: Please confirm public non-confidential status and follow-up authorization to proceed.</span>
+                                <span lang="es">Error: Confirme que el archivo es público no confidencial y autorice el envío de resultados.</span>
+                                <span lang="he">שגיאה: יש לאשר שהמסמך ציבורי ולאשר קבלת תוצאות הביקורת כדי להמשיך.</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="bm-submit-btn" class="bm-submit-btn">
+                            <span lang="en">Claim 1 Free PDF / M365 Conversion &amp; Forensic Scorecard &rarr;</span>
+                            <span lang="es">Solicitar 1 Conversión PDF / M365 y Reporte Forense Gratis &rarr;</span>
+                            <span lang="he">בקשת המרת PDF / M365 ודוח אימות חינם &larr;</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Post-Claim Confirmation + Priority Google Meet / LinkedIn / Substack Nurture -->
+                <div id="bm-step2-wrap" class="bm-step2-card" hidden>
+                    <h3 id="bm-step2-heading" tabindex="-1" style="margin-top: 0; color: #0B1D3A;">
+                        <span lang="en">Step 2 of 2: Send Your Pre-Addressed Dispatch &amp; Unlock Priority Turnaround</span>
+                        <span lang="es">Paso 2 de 2: Envíe su Solicitud Prellenada y Active Entrega Prioritaria</span>
+                        <span lang="he">שלב 2 מתוך 2: שלחו את ההודעה המוכנה והפעילו עדיפות בטיפול</span>
+                    </h3>
+                    <p id="bm-step2-summary" style="font-size: 0.9rem; margin-bottom: 0.65rem;">
+                        <span lang="en">Your institutional claim token <code id="bm-token-en">WCG-UA1</code> is ready (limit 1 complimentary conversion per organization). Complete sending the pre-filled email to <code>alan@webcognita.com</code> (CC: <code>contracts@webcognita.com</code>)—or copy the dispatch text below if you use browser webmail—and choose any optional follow-up channel below:</span>
+                        <span lang="es">Su folio institucional <code id="bm-token-es">WCG-UA1</code> está listo (límite de 1 conversión sin costo por institución). Envíe el correo prellenado a <code>alan@webcognita.com</code> (CC: <code>contracts@webcognita.com</code>)—o copie el texto si usa correo web—y elija cualquiera de los canales opcionales:</span>
+                        <span lang="he">קוד הזכאות הארגוני שלכם <code id="bm-token-he">WCG-UA1</code> מוכן (עד המרה אחת ללא עלות לכל ארגון). השלימו את שליחת הדוא"ל המוכן אל <code>alan@webcognita.com</code> — או העתיקו את הטקסט שלהלן אם אתם עובדים בדוא"ל דפדפן — ובחרו בכל ערוץ המשך אופציונלי:</span>
+                    </p>
+                    <div class="bm-action-grid">
+                        <a id="bm-mailto-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com" class="bm-submit-btn" style="text-decoration: none;">
+                            <span lang="en">Open Pre-Filled Email to alan@webcognita.com</span>
+                            <span lang="es">Abrir Correo Prellenado a alan@webcognita.com</span>
+                            <span lang="he">פתיחת דוא"ל מוכן אל alan@webcognita.com</span>
+                        </a>
+                        <button type="button" id="bm-copy-dispatch-btn" class="bm-secondary-btn">
+                            <span lang="en">Copy Request Text (Webmail Fallback)</span>
+                            <span lang="es">Copiar Texto ( Alternativa Webmail )</span>
+                            <span lang="he">העתקת נוסח הבקשה (חלופת Webmail)</span>
+                        </button>
+                    </div>
+                    <hr style="border: 0; border-top: 1.5px solid #CBD5E1; margin: 1rem 0;">
+                    <p style="font-size: 0.88rem; font-weight: 700; color: #0B1D3A; margin-bottom: 0.35rem;">
+                        <span lang="en">Optional Fast-Track &amp; Executive Briefings (Recommended While We Audit Your PDF):</span>
+                        <span lang="es">Vía Rápida y Boletines Técnicos Opcionales (Recomendado Mientras Auditamos su PDF):</span>
+                        <span lang="he">מסלול מהיר ועדכונים מקצועיים (מומלץ בזמן שאנו מבקרים את הקובץ שלכם):</span>
+                    </p>
+                    <div class="bm-action-grid">
+                        <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" class="bm-secondary-btn">
+                            <span lang="en">Priority Same-Day Slot: 15-Min Google Meet Review &rarr;</span>
+                            <span lang="es">Prioridad el Mismo Día: Revisión 15 Min en Google Meet &rarr;</span>
+                            <span lang="he">עדיפות באותו יום: סקירת תוצאות 15 דק' ב-Google Meet &larr;</span>
+                        </a>
+                        <a href="https://www.linkedin.com/company/146998407/" target="_blank" rel="noopener noreferrer" class="bm-secondary-btn">
+                            <span lang="en">Follow Webcognita LLC on LinkedIn &rarr;</span>
+                            <span lang="es">Seguir a Webcognita LLC en LinkedIn &rarr;</span>
+                            <span lang="he">מעקב אחרי Webcognita LLC ב-LinkedIn &larr;</span>
+                        </a>
+                        <a href="https://substack.com/@alanpruitt/" target="_blank" rel="noopener noreferrer" class="bm-secondary-btn">
+                            <span lang="en">Subscribe on Substack (@alanpruitt) &rarr;</span>
+                            <span lang="es">Suscribirse en Substack (@alanpruitt) &rarr;</span>
+                            <span lang="he">הרשמה ל-Substack (@alanpruitt) &larr;</span>
+                        </a>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #1A365D; margin-top: 0.85rem; margin-bottom: 0;">
+                        <span lang="en">Need full-fleet coverage right away? Ask about our <strong>GPC / P-Card Micro-Purchase Diagnostic (&lt; $10,000 Fixed Price &bull; up to 250 PDFs &bull; NAICS 541690 / 541511 / 561410)</strong>.</span>
+                        <span lang="es">¿Requiere auditar toda su flota documental hoy mismo? Consulte nuestro <strong>Diagnóstico Institucional con Tarjeta P-Card (&lt; $10,000 USD Precio Fijo &bull; hasta 250 PDFs &bull; NAICS 541690 / 541511 / 561410)</strong>.</span>
+                        <span lang="he">זקוקים לביקורת מלאה לכל צי המסמכים? שאלו על <strong>אבחון צי מסמכים במחיר קבוע (&lt; $10,000 USD &bull; עד 250 קובצי PDF)</strong>.</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Published Commercial Price Schedule (FAR 12.209 / FAR 13.106-3 Fair & Reasonable Catalog) -->
+            <section id="commercial-price-schedule" class="sku-schedule-section" aria-labelledby="sku-schedule-heading">
+                <span class="sku-kicker">
+                    <span lang="en">Published Commercial Price Schedule (v2026.11) &bull; FAR 12.209 / FAR 13.2 GPC &amp; P-Card Ready</span>
+                    <span lang="es">Lista Comercial Publicada (v2026.11) &bull; Elegible para Tarjeta P-Card / GPC (FAR 13.2)</span>
+                    <span lang="he">מחירון מסחרי מפורסם (v2026.11) &bull; רכש מוסדי מהיר (P-Card / GPC / חשבונית Stripe)</span>
+                </span>
+                <h2 id="sku-schedule-heading" style="margin-top: 4px; color: #0B1D3A;">
+                    <span lang="en">Fixed-Price ISO 14289-1 (PDF/UA-1) &amp; WCAG 2.2 AA (9:1) Fleet Packages</span>
+                    <span lang="es">Paquetes a Precio Fijo ISO 14289-1 (PDF/UA-1) y WCAG 2.2 AA (Contraste 9:1)</span>
+                    <span lang="he">חבילות במחיר קבוע לביקורת והנגשת מסמכי PDF/UA-1, קורסי Canvas ואתרי WCAG 2.2 AA</span>
+                </h2>
+                <p style="font-size: 0.91rem; color: #0B1D3A; margin-bottom: 0.5rem;">
+                    <span lang="en">Published standard commercial catalog pricing for Contracting Officers, Purchasing Agents, Deans, and IT Directors establishing fair-and-reasonable single-quote pricing under <code>FAR 13.106-3(a)(2)(ii)</code> and state/municipal micro-purchase rules. <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code> &bull; <strong>AZ APP:</strong> <code>IV0000112720</code> &bull; <strong>AZ UTRACS:</strong> <code>#23545</code> &bull; <strong>NAICS:</strong> <code>541511</code>, <code>611710</code>, <code>541690</code>, <code>561410</code> &bull; <strong>Payment:</strong> GSA SmartPay 3 GPC, State/Campus P-Card (via itemized Stripe Invoice), or Net-15 ACH.</span>
+                    <span lang="es">Precios comerciales estándar publicados para Oficiales de Contratación, Directores de TI y Decanos bajo umbrales de compra directa con tarjeta institucional (<code>P-Card</code> / <code>GPC</code>) o transferencia <code>ACH</code>. <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code> &bull; <strong>NAICS:</strong> <code>541511</code>, <code>611710</code>, <code>541690</code>, <code>561410</code>.</span>
+                    <span lang="he">מחירון קטלוגי רשמי וקבוע מראש לרכש מוסדי, אוניברסיטאות, רשויות מקומיות וחברות טכנולוגיה (תשלום בכרטיס אשראי ארגוני דרך חשבונית Stripe מפורטת או העברה בנקאית). <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code>.</span>
+                </p>
+
+                <h3 class="sku-category-heading">
+                    <span lang="en">Part A &mdash; ISO 14289-1 (PDF/UA-1) &amp; Microsoft 365 (.docx / .pptx / .xlsx) Document Fleet Remediation</span>
+                    <span lang="es">Parte A &mdash; Auditoría y Remediación Documental ISO 14289-1 (PDF/UA-1) y Microsoft 365 (.docx / .pptx / .xlsx)</span>
+                    <span lang="he">חלק א' &mdash; ביקורת והנגשת ציי מסמכי PDF/UA-1 ו-Microsoft 365 (.docx / .pptx / .xlsx)</span>
+                </h3>
+                <div class="sku-grid">
+                    <!-- SKU T1: $2,950 Departmental Diagnostic + 25-Doc Remediation -->
+                    <article class="sku-card">
+                        <header>
+                            <span class="sku-code-pill">SKU: WCG-PDFUA-T1 &bull; NAICS 541690</span>
+                            <h4>
+                                <span lang="en">Tier 1: Departmental .zip / Canvas .imscc Diagnostic &amp; Quick-Win Pack</span>
+                                <span lang="es">Nivel 1: Diagnóstico Departamental (.zip / Canvas .imscc) + 25 Documentos</span>
+                                <span lang="he">רמה 1: אבחון מחלקתי (.zip / Canvas .imscc) והנגשת 25 מסמכים</span>
+                            </h4>
+                            <p class="sku-price-line">
+                                $2,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                <span class="sku-price-sub">
+                                    <span lang="en">Fits $3,000&ndash;$5,000 Single-Swipe Campus &amp; Municipal P-Card Limits</span>
+                                    <span lang="es">Ideal para límites de tarjeta institucional de $3,000&ndash;$5,000 USD</span>
+                                    <span lang="he">מותאם לתקרות רכש מהיר מחלקתיות ($3,000&ndash;$5,000) &bull; אספקה תוך 5 ימי עסקים</span>
+                                </span>
+                            </p>
+                        </header>
+                        <ul>
+                            <li>
+                                <span lang="en">Multi-core <code>veraPDF 1.30.4 (-f ua1)</code> &amp; <code>OpenXML</code> baseline audit of up to <strong>150 PDFs &amp; Microsoft 365 files (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> inside any <code>.zip</code> or Canvas <code>.imscc</code> export.</span>
+                                <span lang="es">Auditoría <code>veraPDF 1.30.4 (-f ua1)</code> y <code>OpenXML</code> de hasta <strong>150 archivos PDF y Microsoft 365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> en paquete <code>.zip</code> o Canvas <code>.imscc</code>.</span>
+                                <span lang="he">סריקת עומק <code>veraPDF 1.30.4 (-f ua1)</code> ו-<code>OpenXML</code> לעד <strong>150 קובצי PDF ו-Microsoft 365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> בארכיון <code>.zip</code> או קורס <code>.imscc</code>.</span>
+                            </li>
+                            <li>
+                                <span lang="en"><strong>Automated <code>106/106 PDF/UA-1</code> &amp; native <code>Section 508 E205.4</code> remediation of up to 25 documents</strong> (&le; 250 pages/slides, keeping editable Word forms &amp; Excel <code>&lt;f&gt;</code> formulas 100% intact).</span>
+                                <span lang="es"><strong>Remediación <code>106/106 PDF/UA-1</code> y <code>Sección 508 E205.4</code> nativa para hasta 25 documentos</strong> (&le; 250 págs./diapositivas, preservando formularios Word y fórmulas Excel).</span>
+                                <span lang="he"><strong>תיקון אוטומטי מלא לתקן <code>PDF/UA-1</code> ו-<code>Section 508 E205.4</code> לעד 25 מסמכים/מצגות</strong> (תוך שמירה על נוסחאות Excel וטפסי Word).</span>
+                            </li>
+                            <li>
+                                <span lang="en">Spreadsheet <code>CSV</code> Risk Register + signed 1-Page <code>PDF/UA-1</code> Executive Fleet Scorecard (5-business-day turnaround).</span>
+                                <span lang="es">Registro de riesgos en <code>CSV</code> + Reporte Ejecutivo de 1 página verificado en <code>PDF/UA-1</code> (entrega en 5 días hábiles).</span>
+                                <span lang="he">טבלת ניהול סיכונים (<code>CSV</code>) + דוח מנהלים חתום בן עמוד אחד בתקן <code>PDF/UA-1</code>.</span>
+                            </li>
+                        </ul>
+                        <footer>
+                            <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-PDFUA-T1%5D%20Request%20%242%2C950%20Tier%201%20Fleet%20Diagnostic%20SOW%20%2F%20P-Card%20Invoice&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20Statement%20of%20Work%20(SOW)%20and%20Stripe%20P-Card%20%2F%20GPC%20Invoice%20option%20for%3A%0A-%20SKU%3A%20WCG-PDFUA-T1%20(%242%2C950%20USD%20Fixed%20%E2%80%94%20Up%20to%20150%20PDF%20%26%20M365%20Files%20Audited%20%2B%2025%20Documents%20Remediated)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Estimated%20Document%20Count%3A%20%0A-%20Preferred%20Payment%20(P-Card%20%2F%20GPC%20%2F%20ACH%20PO)%3A%20">
+                                <span lang="en">Request $2,950 Tier 1 SOW / P-Card Invoice &rarr;</span>
+                                <span lang="es">Solicitar SOW / Factura Nivel 1 ($2,950) &rarr;</span>
+                                <span lang="he">בקשת הזמנת עבודה / חשבונית רמה 1 ($2,950) &larr;</span>
+                            </a>
+                            <a class="sku-specimen-link" href="docs/Webcognita_LLC_PDFUA1_M365_Fleet_Ledger_Specimen.html">
+                                <span lang="en">View 1-Page Specimen Fleet Scorecard (HTML &amp; PDF/UA-1)</span>
+                                <span lang="es">Ver Reporte Muestra de Flota de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he">צפייה בדוגמת דוח מנהלים בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            </a>
+                        </footer>
+                    </article>
+
+                    <!-- SKU T2: $8,950 Agency / Division Turnkey Remediation (< $10K State P-Card & < $15K Federal GPC) -->
+                    <article class="sku-card sku-featured">
+                        <header>
+                            <span class="sku-code-pill">SKU: WCG-PDFUA-T2 &bull; &lt;$10K P-CARD / &lt;$15K GPC</span>
+                            <h4>
+                                <span lang="en">Tier 2: Division / Agency Turnkey PDF/UA-1 &amp; M365 Fleet Remediation</span>
+                                <span lang="es">Nivel 2: Remediación Integral PDF/UA-1 y M365 (Agencia / División)</span>
+                                <span lang="he">רמה 2: הנגשה מלאה של צי מסמכי PDF/UA-1 ו-M365 ארגוני (Turnkey)</span>
+                            </h4>
+                            <p class="sku-price-line">
+                                $8,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                <span class="sku-price-sub">
+                                    <span lang="en">Clears Both $10,000 State/Campus P-Card &amp; $15,000 Federal FAR 2.101 GPC Caps</span>
+                                    <span lang="es">Por debajo de $10,000 P-Card Estatal/Universitaria y $15,000 GPC Federal (FAR 2.101)</span>
+                                    <span lang="he">מתחת לתקרות הרכש המהיר ($10K P-Card מדינתי ו-$15K GPC פדרלי) &bull; כולל שחזור טפסים סרוקים</span>
+                                </span>
+                            </p>
+                        </header>
+                        <ul>
+                            <li>
+                                <span lang="en">Full <code>veraPDF</code> + <code>OpenXML</code> inventory of up to <strong>500 PDFs &amp; M365 files (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong><code>106/106 PDF/UA-1</code> / <code>28 CFR &sect; 35.104</code> remediation of up to 100 documents</strong> (&le; 1,000 pages/slides).</span>
+                                <span lang="es">Inventario <code>veraPDF</code> + <code>OpenXML</code> de hasta <strong>500 archivos PDF y M365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong>remediación <code>106/106 PDF/UA-1</code> / <code>28 CFR &sect; 35.104</code> de hasta 100 documentos</strong>.</span>
+                                <span lang="he">מיפוי של עד <strong>500 קובצי PDF ו-M365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong>הנגשת <code>106/106 PDF/UA-1</code> ו-<code>WCAG 2.2 AA</code> לעד 100 מסמכים</strong>.</span>
+                            </li>
+                            <li>
+                                <span lang="en"><strong>Curriculum-as-Code Source Rebuild:</strong> Reconstruct up to <strong>15 untagged/scanned syllabi, handbooks, or public forms</strong> into clean Markdown/HTML, native accessible <code>.docx</code>, and born-accessible <code>PDF/UA-1</code>.</span>
+                                <span lang="es"><strong>Reconstrucción desde Código Fuente:</strong> Hasta <strong>15 documentos escaneados o sin etiquetas</strong> reconstruidos en Markdown/HTML, <code>.docx</code> accesible y <code>PDF/UA-1</code>.</span>
+                                <span lang="he"><strong>שחזור מקור (Curriculum-as-Code):</strong> בנייה מחדש של עד <strong>15 מסמכים סרוקים/ללא תגיות</strong> ל-HTML נגיש, <code>.docx</code> ו-<code>PDF/UA-1</code> תקני.</span>
+                            </li>
+                            <li>
+                                <span lang="en">Signed <code>28 CFR Part 35</code> (ADA Title II) &amp; <code>Revised Section 508</code> Conformance Ledger with SHA-256 verification hashes.</span>
+                                <span lang="es">Certificado de conformidad firmado para <code>28 CFR Parte 35</code> (ADA Título II) y <code>Sección 508</code> con hashes SHA-256.</span>
+                                <span lang="he">יומן תאימות חתום לתקני <code>ADA Title II</code> ו-<code>Section 508</code> כולל חתימות SHA-256 לאימות מבקרים.</span>
+                            </li>
+                        </ul>
+                        <footer>
+                            <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-PDFUA-T2%5D%20Request%20%248%2C950%20Tier%202%20Turnkey%20GPC%20Fleet%20Remediation%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20FAR%2013.2%20Micro-Purchase%20SOW%20(%248%2C950%20USD)%20for%3A%0A-%20SKU%3A%20WCG-PDFUA-T2%20(Up%20to%20500%20PDFs%20Audited%20%2B%20100%20Tagged%20Remediated%20%2B%2015%20Source%20Rebuilds)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Target%20Deadline%20(e.g.%2C%2028%20CFR%20Part%2035%20%2F%20Semester%20Start)%3A%20%0A-%20Preferred%20Payment%20(GPC%20%2F%20P-Card%20%2F%20ACH%20PO)%3A%20">
+                                <span lang="en">Request $8,950 Tier 2 GPC Fleet SOW &rarr;</span>
+                                <span lang="es">Solicitar SOW Nivel 2 ($8,950 GPC) &rarr;</span>
+                                <span lang="he">בקשת הזמנת עבודה רמה 2 ($8,950 Turnkey) &larr;</span>
+                            </a>
+                            <a class="sku-specimen-link" href="docs/Webcognita_LLC_PDFUA1_M365_Fleet_Ledger_Specimen.html">
+                                <span lang="en">View 1-Page Specimen Conformance Ledger (HTML &amp; PDF/UA-1)</span>
+                                <span lang="es">Ver Certificado Muestra de Flota de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he">צפייה בדוגמת יומן תאימות בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            </a>
+                        </footer>
+                    </article>
+
+                    <!-- SKU T3: $1,500 / Quarter Continuous Quarterly Shield -->
+                    <article class="sku-card">
+                        <header>
+                            <span class="sku-code-pill">SKU: WCG-PDFUA-T3 &bull; NAICS 541511</span>
+                            <h4>
+                                <span lang="en">Tier 3: Continuous Quarterly veraPDF Conformance Shield</span>
+                                <span lang="es">Nivel 3: Escudo Trimestral Continuo de Conformidad veraPDF</span>
+                                <span lang="he">רמה 3: מעטפת תחזוקת תאימות רבעונית מתמשכת (veraPDF Shield)</span>
+                            </h4>
+                            <p class="sku-price-line">
+                                $1,500 <span lang="en">/ Quarter</span><span lang="es">/ Trimestre</span><span lang="he">/ רבעון</span>
+                                <span class="sku-price-sub">
+                                    <span lang="en">($6,000 / Year Annual PO or Quarterly P-Card &bull; Cancel Anytime)</span>
+                                    <span lang="es">($6,000 / Año en orden anual o cargo trimestral P-Card)</span>
+                                    <span lang="he">($6,000 לשנה בהזמנת רכש שנתית או חיוב רבעוני &bull; ללא התחייבות קשיחה)</span>
+                                </span>
+                            </p>
+                        </header>
+                        <ul>
+                            <li>
+                                <span lang="en">Prevents compliance drift as staff upload new board packets, syllabi, grant notices, or public policies each quarter.</span>
+                                <span lang="es">Previene regresiones de accesibilidad al publicar nuevas actas de cabildo, sílabos o convocatorias cada trimestre.</span>
+                                <span lang="he">מונע שחיקת נגישות בעת העלאת פרוטוקולים, סילבוסים או טפסים חדשים לאתר מדי רבעון.</span>
+                            </li>
+                            <li>
+                                <span lang="en">Includes quarterly delta scan + <strong><code>106/106</code> <code>PDF/UA-1</code> remediation of up to 30 newly published PDFs per quarter</strong>.</span>
+                                <span lang="es">Incluye escaneo trimestral + <strong>remediación <code>106/106</code> <code>PDF/UA-1</code> de hasta 30 nuevos PDFs por trimestre</strong>.</span>
+                                <span lang="he">כולל סריקה רבעונית + <strong>הנגשת <code>106/106</code> <code>PDF/UA-1</code> לעד 30 קובצי PDF חדשים בכל רבעון</strong>.</span>
+                            </li>
+                            <li>
+                                <span lang="en">Updated quarterly Conformance MFR for DOJ <code>28 CFR Part 35</code> / OCR / Section 508 audit readiness.</span>
+                                <span lang="es">Reporte trimestral firmado listo para auditorías DOJ <code>28 CFR Parte 35</code> / OCR / Sección 508.</span>
+                                <span lang="he">תעודת תאימות רבעונית מעודכנת המוכנה לביקורות רגולטוריות.</span>
+                            </li>
+                        </ul>
+                        <footer>
+                            <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-PDFUA-T3%5D%20Request%20%241%2C500%2Fqtr%20Tier%203%20Quarterly%20Compliance%20Shield%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Statement%20of%20Work%20(SOW)%20for%3A%0A-%20SKU%3A%20WCG-PDFUA-T3%20(%241%2C500%2FQuarter%20Continuous%20veraPDF%20Conformance%20Shield)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Billing%20Preference%20(Quarterly%20P-Card%20%2F%20Annual%20%246%2C000%20PO)%3A%20">
+                                <span lang="en">Request $1,500/qtr Tier 3 Shield SOW &rarr;</span>
+                                <span lang="es">Solicitar SOW Nivel 3 ($1,500/trim) &rarr;</span>
+                                <span lang="he">בקשת הצעה לרמה 3 ($1,500 לרבעון) &larr;</span>
+                            </a>
+                            <a class="sku-specimen-link" href="docs/Webcognita_LLC_PDFUA1_M365_Fleet_Ledger_Specimen.html">
+                                <span lang="en">View 1-Page Specimen Quarterly Drift MFR (HTML &amp; PDF/UA-1)</span>
+                                <span lang="es">Ver MFR Trimestral Muestra de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he">צפייה בדוגמת תעודה רבעונית בת עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            </a>
+                        </footer>
+                    </article>
+                </div>
+
+                <h3 class="sku-category-heading" style="margin-top: 1.35rem;">
+                    <span lang="en">Part B &mdash; WCAG 2.2 Level AA (9:1) Canvas LMS (.imscc) &amp; Public Web HTML Packages</span>
+                    <span lang="es">Parte B &mdash; Paquetes HTML Web y Cursos Canvas LMS (.imscc) bajo WCAG 2.2 AA (9:1)</span>
+                    <span lang="he">חלק ב' &mdash; הנגשת קורסי Canvas LMS (.imscc) ואתרי HTML ציבוריים לתקן WCAG 2.2 AA (9:1)</span>
+                </h3>
+                <div class="sku-grid">
+                    <!-- SKU LMS-T1: $4,950 Departmental Canvas .imscc Fleet Audit & Remediation -->
+                    <article class="sku-card">
+                        <header>
+                            <span class="sku-code-pill">SKU: WCG-WCAG-LMS-T1 &bull; NAICS 611710 / 541511</span>
+                            <h4>
+                                <span lang="en">Canvas LMS (.imscc) Departmental Fleet Audit &amp; 0-Error Remediation</span>
+                                <span lang="es">Auditoría y Remediación Departamental de Cursos Canvas LMS (.imscc)</span>
+                                <span lang="he">ביקורת והנגשה מחלקתית לחבילות קורסים ב-Canvas LMS (.imscc)</span>
+                            </h4>
+                            <p class="sku-price-line">
+                                $4,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                <span class="sku-price-sub">
+                                    <span lang="en">Fits &le; $5,000 Campus P-Card Limits &bull; Zero IT API Keys or Student FERPA PII</span>
+                                    <span lang="es">Dentro del límite P-Card de $5,000 USD &bull; Sin llaves API de TI ni datos FERPA</span>
+                                    <span lang="he">ללא צורך במפתחות API או מידע אישי של סטודנטים &bull; מוכן לייבוא חוזר ל-Canvas</span>
+                                </span>
+                            </p>
+                        </header>
+                        <ul>
+                            <li>
+                                <span lang="en">Audit and automated remediation of up to <strong>5 Canvas Common Cartridge (<code>.imscc</code>) course exports</strong> (&le; 150 HTML pages / syllabi / assignments <strong>+ up to 35 embedded faculty Microsoft 365 files: <code>.pptx</code> lecture decks, <code>.docx</code> syllabi, &amp; <code>.xlsx</code> rubrics</strong>).</span>
+                                <span lang="es">Auditoría y remediación de hasta <strong>5 paquetes de cursos Canvas (<code>.imscc</code>)</strong> (&le; 150 páginas HTML <strong>+ hasta 35 archivos Microsoft 365 incrustados: presentaciones <code>.pptx</code>, sílabos <code>.docx</code> y rúbricas <code>.xlsx</code></strong>).</span>
+                                <span lang="he">סריקה והנגשה מלאה של עד <strong>5 חבילות קורסי Canvas (<code>.imscc</code>)</strong> (&le; 150 עמודי HTML <strong>+ עד 35 קובצי Microsoft 365 משובצים: מצגות <code>.pptx</code>, סילבוסים <code>.docx</code> וגיליונות <code>.xlsx</code></strong>).</span>
+                            </li>
+                            <li>
+                                <span lang="en"><strong>Verified <code>0</code> open violations</strong> across <code>WCAG 2.2 AA (9:1 contrast)</code>, Canvas Accessibility Checker, and <code>Anthology Ally</code> M365 checks (headings, slide titles &amp; Z-order reading sequence, inline contrast, <code>img[alt]</code>, table captions/headers, and intact Excel <code>&lt;f&gt;</code> formulas).</span>
+                                <span lang="es"><strong><code>0</code> errores abiertos verificados</strong> bajo <code>WCAG 2.2 AA (contraste 9:1)</code>, el Verificador de Canvas y controles M365 de <code>Anthology Ally</code> (encabezados, títulos y orden de lectura <code>.pptx</code>, contraste, <code>alt</code>, tablas y fórmulas Excel intactas).</span>
+                                <span lang="he"><strong>אימות ל-<code>0</code> שגיאות פתוחות</strong> בתקן <code>WCAG 2.2 AA (ניגודיות 9:1)</code> ובודק Canvas / <code>Anthology Ally</code> (כותרות שקופיות וסדר קריאה ב-<code>.pptx</code>, ניגודיות, <code>alt</code> וטבלאות).</span>
+                            </li>
+                            <li>
+                                <span lang="en"><strong>2027 Canvas UI-Drift &amp; <code>WCAG 1.4.5</code> Screenshot Audit Included:</strong> Flags pasted pre-2027 UI screenshots and hard-coded sidebar directions (<em>&ldquo;click Modules on the left&rdquo;</em>) so departments solve both <code>ADA Title II</code> (Apr. 2027) and the Mid-2027 Canvas UI cutover in one pass, with drop-in <code>*_Remediated_WCAG22AA.imscc</code> cartridges + <code>CSV</code> Register + signed 1-Page <code>106/106 PDF/UA-1</code> Scorecard (7 business days).</span>
+                                <span lang="es"><strong>Incluye Auditoría de Cambio de Interfaz Canvas 2027 (<code>WCAG 1.4.5</code>):</strong> Detecta capturas de pantalla obsoletas e instrucciones fijas de menú lateral junto con paquetes <code>*_Remediated_WCAG22AA.imscc</code> listos para importar + registro <code>CSV</code> + Reporte Ejecutivo <code>PDF/UA-1</code> (7 días hábiles).</span>
+                                <span lang="he"><strong>כולל בדיקת תאימות לממשק Canvas 2027 (<code>WCAG 1.4.5</code>):</strong> איתור צילומי מסך והנחיות ניווט קשיחות לצד קובצי <code>*_Remediated_WCAG22AA.imscc</code> מוכנים לייבוא + יומן <code>CSV</code> + דוח מנהלים בתקן <code>PDF/UA-1</code> (תוך 7 ימי עסקים).</span>
+                            </li>
+                        </ul>
+                        <footer>
+                            <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-WCAG-LMS-T1%5D%20Request%20%244%2C950%20Canvas%20.imscc%20WCAG%202.2%20AA%20Remediation%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20Statement%20of%20Work%20(SOW)%20and%20Stripe%20P-Card%20%2F%20GPC%20Invoice%20option%20for%3A%0A-%20SKU%3A%20WCG-WCAG-LMS-T1%20(%244%2C950%20USD%20Fixed%20%E2%80%94%20Up%20to%205%20Canvas%20.imscc%20Courses%20%2F%20150%20HTML%20Pages)%0A-%20Institution%20%2F%20Academic%20Division%3A%20%0A-%20Course%20Count%3A%20%0A-%20Preferred%20Payment%20(P-Card%20%2F%20GPC%20%2F%20ACH%20PO)%3A%20">
+                                <span lang="en">Request $4,950 Canvas .imscc SOW / Invoice &rarr;</span>
+                                <span lang="es">Solicitar SOW Canvas .imscc ($4,950) &rarr;</span>
+                                <span lang="he">בקשת הזמנת עבודה לקורסי Canvas ($4,950) &larr;</span>
+                            </a>
+                            <a class="sku-specimen-link" href="docs/Webcognita_LLC_Canvas_IMSCC_Remediation_Specimen.html">
+                                <span lang="en">View 1-Page Specimen Canvas &amp; Ally Scorecard (HTML &amp; PDF/UA-1)</span>
+                                <span lang="es">Ver Reporte Muestra Canvas y Ally de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he">צפייה בדוגמת דוח קורסי Canvas ו-Ally בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            </a>
+                        </footer>
+                    </article>
+
+                    <!-- SKU WEB-T2: $6,950 Public .gov / .edu Website HTML Audit & Remediation Sprint -->
+                    <article class="sku-card sku-featured">
+                        <header>
+                            <span class="sku-code-pill">SKU: WCG-WCAG-WEB-T2 &bull; &lt;$10K P-CARD / &lt;$15K GPC</span>
+                            <h4>
+                                <span lang="en">Public .gov / .edu Website HTML WCAG 2.2 AA (9:1) Remediation Sprint</span>
+                                <span lang="es">Sprint de Auditoría y Remediación Web HTML (.gov / .edu) WCAG 2.2 AA</span>
+                                <span lang="he">ספרינט ביקורת והנגשת אתרי HTML ציבוריים (.gov / .edu) לתקן WCAG 2.2 AA</span>
+                            </h4>
+                            <p class="sku-price-line">
+                                $6,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                <span class="sku-price-sub">
+                                    <span lang="en">Clears $10K State/Municipal P-Card &amp; $15K Federal FAR 2.101 GPC &bull; Apr 2027 ADA Ready</span>
+                                    <span lang="es">Debajo de $10K P-Card Estatal/Municipal y $15K GPC Federal (FAR 2.101) &bull; Plazo ADA Abr 2027</span>
+                                    <span lang="he">מתחת לתקרות $10K P-Card ו-$15K GPC פדרלי &bull; כולל אימות חוזר לאחר הטמעה</span>
+                                </span>
+                            </p>
+                        </header>
+                        <ul>
+                            <li>
+                                <span lang="en">Automated &amp; forensic <code>WCAG 2.2 Level AA (9:1)</code> &amp; <code>DOJ ADA Title II (28 CFR Part 35)</code> crawl across up to <strong>250 public <code>.gov</code> / <code>.edu</code> HTML URLs</strong>.</span>
+                                <span lang="es">Rastreo y auditoría forense <code>WCAG 2.2 AA (9:1)</code> y <code>ADA Título II (28 CFR Parte 35)</code> en hasta <strong>250 URLs públicas <code>.gov</code> / <code>.edu</code></strong>.</span>
+                                <span lang="he">סריקה הנדסית מעמיקה לפי <code>WCAG 2.2 AA (9:1)</code> ו-<code>ADA Title II</code> לעד <strong>250 כתובות URL ציבוריות</strong>.</span>
+                            </li>
+                            <li>
+                                <span lang="en"><strong>Production-ready HTML/CSS remediation patches or Git PRs</strong> resolving <code>&lt;html lang&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;main&gt;</code> landmarks, heading hierarchy, &ge; 9:1 contrast, <code>img[alt]</code>, table semantics, form <code>&lt;label&gt;</code>, and <code>&lt;iframe title&gt;</code>.</span>
+                                <span lang="es"><strong>Parches HTML/CSS o Pull Requests listos para producción</strong> corrigiendo idioma, hitos <code>&lt;main&gt;</code>, jerarquía de encabezados, contraste &ge; 9:1, tablas, formularios e <code>iframes</code>.</span>
+                                <span lang="he"><strong>תיקוני קוד HTML/CSS מוכנים לייצור (או Pull Requests)</strong> עבור שפת מסמך, <code>&lt;main&gt;</code>, היררכיית כותרות, ניגודיות, טפסים וטבלאות.</span>
+                            </li>
+                            <li>
+                                <span lang="en">Prioritized <code>CSV</code> URL Violation Register + post-deployment verification + signed 1-Page <code>106/106 PDF/UA-1</code> Scorecard &amp; <code>28 CFR Part 35</code> MFR (10 business days).</span>
+                                <span lang="es">Registro priorizado en <code>CSV</code> + re-verificación tras despliegue + Reporte Ejecutivo <code>PDF/UA-1</code> y MFR firmado (10 días hábiles).</span>
+                                <span lang="he">יומן הפרות מתועדף ב-<code>CSV</code> + סריקת אימות חוזרת + דוח מנהלים חתום בתקן <code>PDF/UA-1</code> (תוך 10 ימי עסקים).</span>
+                            </li>
+                        </ul>
+                        <footer>
+                            <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-WCAG-WEB-T2%5D%20Request%20%246%2C950%20Web%20WCAG%202.2%20AA%20GPC%20Remediation%20Sprint%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20FAR%2013.2%20Micro-Purchase%20SOW%20(%246%2C950%20USD)%20for%3A%0A-%20SKU%3A%20WCG-WCAG-WEB-T2%20(Public%20.gov%20%2F%20.edu%20Web%20HTML%20WCAG%202.2%20AA%20Sprint%20%E2%80%94%20Up%20to%20250%20URLs)%0A-%20Institution%20%2F%20Municipality%20%2F%20Agency%3A%20%0A-%20Primary%20Website%20Domain%3A%20%0A-%20Preferred%20Payment%20(GPC%20%2F%20P-Card%20%2F%20ACH%20PO)%3A%20">
+                                <span lang="en">Request $6,950 Web WCAG GPC Sprint SOW &rarr;</span>
+                                <span lang="es">Solicitar SOW Sprint Web WCAG ($6,950 GPC) &rarr;</span>
+                                <span lang="he">בקשת הזמנת עבודה לספרינט Web WCAG ($6,950) &larr;</span>
+                            </a>
+                            <a class="sku-specimen-link" href="docs/Webcognita_LLC_GovEdu_Web_WCAG22AA_Sprint_Specimen.html">
+                                <span lang="en">View 1-Page Specimen 250-URL Web Sprint MFR (HTML &amp; PDF/UA-1)</span>
+                                <span lang="es">Ver Certificado Muestra Sprint Web de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he">צפייה בדוגמת תעודת ספרינט אתרי Web בת עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            </a>
+                        </footer>
+                    </article>
+
+                    <!-- SKU AI-IVV-T1: $3,950 AI-Built Web App, Chatbot & Course IV&V Sign-Off ("Trust Is the Moat") -->
+                    <article class="sku-card">
+                        <header>
+                            <span class="sku-code-pill">SKU: WCG-AI-IVV-T1 &bull; NAICS 541690 / 541512</span>
+                            <h4>
+                                <span lang="en">AI-Built App, Chatbot &amp; Course IV&amp;V Sign-Off &amp; Hardening</span>
+                                <span lang="es">Certificación IV&amp;V y Blindaje para Apps, Chatbots y Cursos Creados con IA</span>
+                                <span lang="he">הסמכת IV&amp;V והקשחת אבטחה ונגישות ליישומי ווב וקורסים שנבנו עם AI</span>
+                            </h4>
+                            <p class="sku-price-line">
+                                $3,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                <span class="sku-price-sub">
+                                    <span lang="en">Fits &le; $5,000 Campus / Municipal P-Card &amp; FAR 13.2 GPC &bull; Independent Go-Live Sign-Off</span>
+                                    <span lang="es">Dentro de P-Card de $5,000 USD y GPC Federal &bull; Dictamen Independiente de Salida a Producción</span>
+                                    <span lang="he">מותאם לתקרות כרטיס רכש ($5,000) &bull; אישור חיצוני בלתי-תלוי לפני עלייה לאוויר</span>
+                                </span>
+                                <span class="sku-redteam-tag">
+                                    <span lang="en">RED TEAM TEST</span>
+                                    <span lang="es">PRUEBA RED TEAM</span>
+                                    <span lang="he">מבדק RED TEAM</span>
+                                </span>
+                            </p>
+                        </header>
+                        <ul>
+                            <li>
+                                <span lang="en"><strong>Independent Third-Party Verification for AI-Generated Tools:</strong> Audits and hardens <strong>1 faculty- or staff-built AI web app, PWA, chatbot UI, or interactive module</strong> (&le; 25 views/components built in Claude Code, Lovable, Cursor, or custom HTML/JS) to <code>0</code> <code>WCAG 2.2 AA (9:1)</code> &amp; <code>Section 508</code> errors.</span>
+                                <span lang="es"><strong>Verificación Independiente para Herramientas Generadas con IA:</strong> Audita y blinda <strong>1 aplicación web, PWA, interfaz de chatbot o módulo interactivo</strong> (&le; 25 vistas creadas en Claude Code, Lovable, Cursor o HTML/JS) a <code>0</code> errores <code>WCAG 2.2 AA (9:1)</code> y <code>Sección 508</code>.</span>
+                                <span lang="he"><strong>בדיקה והסמכה חיצונית לכלי AI פנים-ארגוניים:</strong> ביקורת והקשחה של <strong>יישום ווב, PWA, ממשק צ'אטבוט או מודול לימודי אחד</strong> (&le; 25 מסכים שנבנו ב-Claude Code, Lovable או HTML/JS) ל-<code>0</code> שגיאות <code>WCAG 2.2 AA (9:1)</code>.</span>
+                            </li>
+                            <li>
+                                <span lang="en"><strong>Zero-Egress <code>FERPA</code> / <code>HIPAA</code> / <code>FAR 52.204-21</code> Security Review:</strong> Eliminates exposed client API keys, unguarded cloud PII/FCI prompt leakage, indirect prompt injection, and destructive DB calls under <code>CMMC 2.0 Level 1</code> discipline.</span>
+                                <span lang="es"><strong>Revisión de Seguridad Cero-Egreso (<code>FERPA</code> / <code>HIPAA</code> / <code>FAR 52.204-21</code>):</strong> Elimina llaves API expuestas, fugas de PII/FCI hacia la nube, inyección indirecta de prompts y llamadas destructivas bajo disciplina <code>CMMC 2.0 Nivel 1</code>.</span>
+                                <span lang="he"><strong>בקרת אבטחת מידע ופרטיות (<code>FERPA</code> / <code>HIPAA</code> / <code>CMMC L1</code>):</strong> חסימת דליפת מידע רגיש או מפתחות API לענן, הזרקת הנחיות עקיפה ופקודות מסד נתונים הרסניות.</span>
+                            </li>
+                            <li>
+                                <span lang="en">Signed 1-Page <code>106/106 PDF/UA-1</code> Independent IV&amp;V Go-Live Certificate &amp; <code>28 CFR Part 35</code> / Security MFR with <code>W3C PROV-O</code> SHA-256 hashes for CIO, Provost, or Board approval (5 business days).</span>
+                                <span lang="es">Certificado Independiente IV&amp;V de 1 página en <code>106/106 PDF/UA-1</code> y MFR <code>28 CFR Parte 35</code> con hashes SHA-256 <code>W3C PROV-O</code> para aprobación de TI o Rectoría (5 días hábiles).</span>
+                                <span lang="he">תעודת הסמכת IV&amp;V חתומה בתקן <code>106/106 PDF/UA-1</code> עם חתימות SHA-256 לאישור מנמ"ר או הנהלה (תוך 5 ימי עסקים).</span>
+                            </li>
+                        </ul>
+                        <footer>
+                            <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-AI-IVV-T1%5D%20Request%20%243%2C950%20AI-Built%20App%20%2F%20Course%20IV%26V%20Sign-Off%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20Statement%20of%20Work%20(SOW)%20and%20Stripe%20P-Card%20%2F%20GPC%20Invoice%20option%3A%0A-%20SKU%3A%20WCG-AI-IVV-T1%20(%243%2C950%20USD%20Fixed%20%E2%80%94%20AI-Built%20App%2C%20Chatbot%20%26%20Course%20IV%26V%20Sign-Off%20%26%20Hardening)%0A-%20Institution%20%2F%20School%20%2F%20Agency%3A%20%0A-%20App%20or%20Module%20URL%20%2F%20Stack%3A%20%0A-%20Preferred%20Payment%20(P-Card%20%2F%20GPC%20%2F%20ACH%20PO)%3A%20">
+                                <span lang="en">Request $3,950 AI App IV&amp;V Sign-Off SOW &rarr;</span>
+                                <span lang="es">Solicitar SOW Certificación IV&amp;V IA ($3,950) &rarr;</span>
+                                <span lang="he">בקשת הצעה להסמכת IV&amp;V לכלי AI ($3,950) &larr;</span>
+                            </a>
+                            <a class="sku-specimen-link" href="docs/Webcognita_LLC_AI_IVV_GoLive_Certificate_Specimen.html">
+                                <span lang="en">View 1-Page Specimen Sign-Off Certificate (HTML &amp; PDF/UA-1)</span>
+                                <span lang="es">Ver Certificado Muestra de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he">צפייה בדוגמת תעודת הסמכה בת עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            </a>
+                        </footer>
+                    </article>
+                </div>
+
+                <p style="font-size: 0.83rem; color: #0B1D3A; margin-top: 0.9rem; margin-bottom: 0; border-top: 1px solid #CBD5E1; padding-top: 0.65rem;">
+                    <span lang="en"><strong>Catalog Governance (Schedule v2026.11):</strong> Webcognita LLC publishes firm-fixed commercial rates strictly for Dual-Gate production-verified capabilities (<code>WCAG 2.2 AA 9:1</code> + <code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> errors). Additional productized engineering packages are added to this public schedule as each capability completes rigorous sovereign enclave validation.</span>
+                    <span lang="es"><strong>Gobernanza del Catálogo (Versión 2026.11):</strong> Webcognita LLC publica tarifas comerciales fijas únicamente para paquetes verificados en producción bajo doble compuerta (<code>WCAG 2.2 AA 9:1</code> + <code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> errores). Nuevos paquetes productizados se incorporan tras completar validación determinista.</span>
+                    <span lang="he"><strong>מדיניות המחירון (גרסה 2026.11):</strong> Webcognita LLC מפרסמת תעריפים מסחריים קבועים אך ורק עבור חבילות הנדסיות שעברו אימות ייצור מלא בשני שערים (<code>WCAG 2.2 AA 9:1</code> ו-<code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> שגיאות), ומרחיבה את המחירון בהדרגה לאחר בדיקות איכות קפדניות.</span>
+                </p>
+            </section>
+
+            <div lang="en" style="margin-top: 1.25rem;">
+                <h3>Reporting Accessibility Barriers</h3>
+                <p>To report any accessibility barrier or request an independent <code>WCAG 2.2 AA / ISO 14289-1 (PDF/UA-1)</code> audit for your institution, contact:</p>
+                <p><strong>Webcognita LLC &mdash; Alan Pruitt</strong><br>Email: <a href="mailto:accessibility@webcognita.com?subject=Accessibility%20Conformance%20-%20Webcognita" style="color: #0B1D3A; font-weight: 700;">accessibility@webcognita.com</a> &bull; Phone: <a href="tel:+19284211050" style="color: #0B1D3A; font-weight: 700;">(928) 421-1050</a></p>
+
+                <a href="https://www.webcognita.com/" class="back-link">&larr; Return to Webcognita Home</a>
+            </div>
+
+            <div lang="es" style="margin-top: 1.25rem;">
+                <h3>Contacto de Accesibilidad</h3>
+                <p><strong>Webcognita LLC &mdash; Alan Pruitt</strong><br>Correo electrónico: <a href="mailto:accessibility@webcognita.com?subject=Accesibilidad%20Digital%20-%20Webcognita" style="color: #0B1D3A; font-weight: 700;">accessibility@webcognita.com</a> &bull; Teléfono: <a href="tel:+19284211050" style="color: #0B1D3A; font-weight: 700;">(928) 421-1050</a></p>
+
+                <a href="https://www.webcognita.com/" class="back-link">&larr; Volver al Inicio de Webcognita</a>
+            </div>
+
+            <div lang="he" dir="rtl" style="margin-top: 1.25rem;">
+                <h3>יצירת קשר בנושא נגישות</h3>
+                <p><strong>Webcognita LLC &mdash; Alan Pruitt</strong><br>דוא"ל: <a href="mailto:accessibility@webcognita.com?subject=Accessibility%20Conformance%20-%20Webcognita" dir="ltr" style="color: #0B1D3A; font-weight: 700;">accessibility@webcognita.com</a> &bull; טלפון: <a href="tel:+19284211050" dir="ltr" style="color: #0B1D3A; font-weight: 700;">+1 (928) 421-1050</a></p>
+
+                <a href="https://www.webcognita.com/" class="back-link">&rarr; חזרה לדף הבית של Webcognita</a>
+            </div>
+        </main>
+
+        <footer id="site-footer" class="site-footer" aria-label="Company Footer">
+            <div class="footer-container" lang="en">
+                <div class="footer-copyright">
+                    <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). All rights reserved.</p>
+                    <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">NAICS 541511, 541512, 541715, 611710, 541690</p>
+                </div>
+                <nav class="footer-nav" aria-label="Corporate Footer Navigation">
+                    <ul>
+                        <li><a href="https://www.webcognita.com/govcon-radar/">GovCon Radar</a></li>
+                        <li><a href="privacy/index.html">Privacy Policy</a></li>
+                        <li><a href="terms/index.html">Terms of Service</a></li>
+                        <li><a href="https://alanpruitt.com/dpa/" target="_blank" rel="noopener noreferrer">DPA</a></li>
+                        <li><a href="https://alanpruitt.com/ip-oer/" target="_blank" rel="noopener noreferrer">IP &amp; OER</a></li>
+                        <li><a href="accessibility.html" aria-current="page">Accessibility (PDF/UA-1)</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="sitemap.xml">Sitemap</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-tagline">
+                    <p>Powered by Curriculum-as-Code &bull; Dual-Gate WCAG 2.2 AA (9:1) &amp; ISO 14289-1 (PDF/UA-1) Verified.</p>
+                </div>
+            </div>
+
+            <div class="footer-container" lang="es">
+                <div class="footer-copyright">
+                    <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). Todos los derechos reservados.</p>
+                    <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">NAICS 541511, 541512, 541715, 611710, 541690</p>
+                </div>
+                <nav class="footer-nav" aria-label="Navegación corporativa del pie de página">
+                    <ul>
+                        <li><a href="https://www.webcognita.com/govcon-radar/">Radar GovCon</a></li>
+                        <li><a href="privacy/index.html">Política de Privacidad</a></li>
+                        <li><a href="terms/index.html">Términos de Servicio</a></li>
+                        <li><a href="https://alanpruitt.com/es/dpa/" target="_blank" rel="noopener noreferrer">DPA</a></li>
+                        <li><a href="https://alanpruitt.com/es/ip-oer/" target="_blank" rel="noopener noreferrer">IP y OER</a></li>
+                        <li><a href="accessibility.html" aria-current="page">Accesibilidad (PDF/UA-1)</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                        <li><a href="sitemap.xml">Sitemap</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-tagline">
+                    <p>Impulsado por Curriculum-as-Code &bull; Verificado bajo WCAG 2.2 AA (9:1) e ISO 14289-1 (PDF/UA-1).</p>
+                </div>
+            </div>
+
+            <div class="footer-container" lang="he" dir="rtl">
+                <div class="footer-copyright">
+                    <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (<span dir="ltr">UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739</span>). כל הזכויות שמורות.</p>
+                    <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;" dir="ltr">NAICS 541511, 541512, 541715, 611710, 541690 &bull; COTS / Open-Science Scope (15 CFR &sect; 734.7)</p>
+                </div>
+                <nav class="footer-nav" aria-label="ניווט תחתון תאגידי">
+                    <ul>
+                        <li><a href="https://www.webcognita.com/govcon-radar/">רדאר GovCon</a></li>
+                        <li><a href="privacy/index.html">מדיניות פרטיות</a></li>
+                        <li><a href="terms/index.html">תנאי שימוש</a></li>
+                        <li><a href="https://alanpruitt.com/dpa/" target="_blank" rel="noopener noreferrer">DPA</a></li>
+                        <li><a href="https://alanpruitt.com/ip-oer/" target="_blank" rel="noopener noreferrer">קניין רוחני ו-OER</a></li>
+                        <li><a href="accessibility.html" aria-current="page">נגישות (PDF/UA-1)</a></li>
+                        <li><a href="contact.html">צור קשר</a></li>
+                        <li><a href="sitemap.xml">Sitemap</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-tagline">
+                    <p>מופעל באמצעות Curriculum-as-Code &bull; מאומת לתקן WCAG 2.2 AA (9:1) ו-ISO 14289-1 (PDF/UA-1).</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function setLanguage(lang) {
+            const btnEn = document.getElementById('btn-en');
+            const btnEs = document.getElementById('btn-es');
+            const btnHe = document.getElementById('btn-he');
+            const resolved = (lang === 'es' || lang === 'he') ? lang : 'en';
+            document.documentElement.lang = resolved;
+            document.documentElement.dir = (resolved === 'he') ? 'rtl' : 'ltr';
+            if (btnEn) { btnEn.classList.toggle('active', resolved === 'en'); btnEn.setAttribute('aria-pressed', String(resolved === 'en')); }
+            if (btnEs) { btnEs.classList.toggle('active', resolved === 'es'); btnEs.setAttribute('aria-pressed', String(resolved === 'es')); }
+            if (btnHe) { btnHe.classList.toggle('active', resolved === 'he'); btnHe.setAttribute('aria-pressed', String(resolved === 'he')); }
+            localStorage.setItem('webcognita_lang', resolved);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnEn = document.getElementById('btn-en');
+            const btnEs = document.getElementById('btn-es');
+            const btnHe = document.getElementById('btn-he');
+            if (btnEn) btnEn.addEventListener('click', () => setLanguage('en'));
+            if (btnEs) btnEs.addEventListener('click', () => setLanguage('es'));
+            if (btnHe) btnHe.addEventListener('click', () => setLanguage('he'));
+            const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+            const initialLang = (urlLang === 'en' || urlLang === 'es' || urlLang === 'he')
+                ? urlLang
+                : (localStorage.getItem('webcognita_lang') || 'en');
+            setLanguage(initialLang);
+
+            const form = document.getElementById('pdfua-benchmark-form');
+            if (!form) return;
+
+            const FREE_WEBMAIL_DOMAINS = new Set([
+                'gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com',
+                'hotmail.com', 'outlook.com', 'live.com', 'msn.com',
+                'aol.com', 'icloud.com', 'me.com', 'mac.com',
+                'proton.me', 'protonmail.com', 'mail.com', 'gmx.com',
+                'yandex.com', 'zoho.com', 'mailinator.com', 'tempmail.com',
+                'guerrillamail.com', '10minutemail.com', 'walla.co.il', 'walla.com'
+            ]);
+            const CLAIM_STORAGE_KEY = 'wcg_pdfua1_claim_v1';
+
+            const emailInput = document.getElementById('bm-email');
+            const emailErrEn = document.getElementById('bm-email-error-en');
+            const emailErrEs = document.getElementById('bm-email-error-es');
+            const emailErrHe = document.getElementById('bm-email-error-he');
+            const trapInput = document.getElementById('bm-website-trap');
+            const submitBtn = document.getElementById('bm-submit-btn');
+            const step1Wrap = document.getElementById('bm-step1-wrap');
+            const step2Wrap = document.getElementById('bm-step2-wrap');
+            const step2Heading = document.getElementById('bm-step2-heading');
+            const tokenEn = document.getElementById('bm-token-en');
+            const tokenEs = document.getElementById('bm-token-es');
+            const tokenHe = document.getElementById('bm-token-he');
+            const mailtoLink = document.getElementById('bm-mailto-link');
+            const copyDispatchBtn = document.getElementById('bm-copy-dispatch-btn');
+
+            let latestDispatchPlaintext = '';
+
+            const getClaimMap = () => {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(CLAIM_STORAGE_KEY) || '{}');
+                    return (parsed && typeof parsed === 'object') ? parsed : {};
+                } catch (_) {
+                    return {};
+                }
+            };
+
+            const sha256Hex = async (text) => {
+                if (window.crypto && window.crypto.subtle) {
+                    const bytes = new TextEncoder().encode('wcg-cmmc-l1-ua1::' + text);
+                    const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+                    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+                }
+                let hash = 2166136261;
+                for (let i = 0; i < text.length; i++) {
+                    hash ^= text.charCodeAt(i);
+                    hash = Math.imul(hash, 16777619);
+                }
+                return ('00000000' + (hash >>> 0).toString(16)).slice(-8);
+            };
+
+            const validateInstitutionalEmail = () => {
+                if (!emailInput) return;
+                const val = emailInput.value.trim().toLowerCase();
+                if (!val || !val.includes('@')) {
+                    emailInput.setCustomValidity('');
+                    if (emailErrEn) emailErrEn.textContent = 'Error: Enter an institutional or corporate work email (e.g., name@agency.gov or name@college.edu).';
+                    if (emailErrEs) emailErrEs.textContent = 'Error: Ingrese un correo institucional o corporativo válido (no Gmail/Yahoo/Outlook gratuito).';
+                    if (emailErrHe) emailErrHe.textContent = 'שגיאה: נא להזין כתובת דוא"ל ארגונית/מוסדית תקפה (לא Gmail/Yahoo/Outlook פרטי).';
+                    return;
+                }
+                const domain = val.split('@').pop() || '';
+                if (!domain.includes('.') || FREE_WEBMAIL_DOMAINS.has(domain)) {
+                    const curLang = document.documentElement.lang;
+                    const msgEn = 'Error: Free personal webmail (' + domain + ') is excluded. Enter your .gov, .edu, .org, or corporate work email.';
+                    const msgEs = 'Error: Los correos personales gratuitos (' + domain + ') están excluidos. Use su correo institucional o corporativo.';
+                    const msgHe = 'שגיאה: ספקי דוא"ל אישיים חינמיים (' + domain + ') מוחרגים. הזינו כתובת ארגונית או מוסדית.';
+                    if (emailErrEn) emailErrEn.textContent = msgEn;
+                    if (emailErrEs) emailErrEs.textContent = msgEs;
+                    if (emailErrHe) emailErrHe.textContent = msgHe;
+                    emailInput.setCustomValidity(curLang === 'es' ? msgEs : (curLang === 'he' ? msgHe : msgEn));
+                } else {
+                    emailInput.setCustomValidity('');
+                }
+            };
+
+            // Link error message id into aria-describedby only while invalid
+            const linkError = (el, shown) => {
+                const errorId = el.dataset ? el.dataset.error : '';
+                if (!errorId) return;
+                const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+                if (shown) ids.push(errorId);
+                if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+                else el.removeAttribute('aria-describedby');
+            };
+
+            // Single polite live region for dynamic blur/change error announcements
+            const announcer = document.createElement('div');
+            announcer.setAttribute('aria-live', 'polite');
+            announcer.classList.add('visually-hidden');
+            document.body.append(announcer);
+            let announceTimer;
+            let announcedField;
+
+            const spokenText = (node) => {
+                const curLang = document.documentElement.lang || 'en';
+                const copy = node.cloneNode(true);
+                copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+                ['en', 'es', 'he'].forEach((l) => {
+                    if (l !== curLang) {
+                        copy.querySelectorAll('[lang="' + l + '"]').forEach((n) => n.remove());
+                    }
+                });
+                return copy.textContent.replace(/\s+/g, ' ').trim();
+            };
+
+            const announceError = (el) => {
+                const error = document.getElementById(el.dataset.error);
+                if (!error) return;
+                const label = el.labels && el.labels[0] ? spokenText(el.labels[0]) + ': ' : '';
+                clearTimeout(announceTimer);
+                announcer.textContent = '';
+                announcedField = el;
+                announceTimer = setTimeout(() => {
+                    announcer.textContent = label + spokenText(error);
+                }, 500);
+            };
+
+            const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+            const dirtyState = new WeakMap();
+            const flagged = new WeakSet();
+            const announced = new WeakSet();
+
+            const syncAria = (el, announce = false) => {
+                if (!el || !el.matches || !el.matches('input, select, textarea') || el === trapInput) return;
+                if (el === emailInput) validateInstitutionalEmail();
+                let invalid = false;
+                if (supportsUserInvalid) {
+                    invalid = el.matches(':user-invalid');
+                } else {
+                    const st = dirtyState.get(el);
+                    invalid = Boolean(st && st.hasBlurred && st.hasInteracted && !el.validity.valid);
+                    el.classList.toggle('user-invalid-fallback', invalid);
+                    el.classList.toggle('user-valid-fallback', Boolean(st && st.hasBlurred && st.hasInteracted && el.validity.valid));
+                }
+
+                if (invalid) {
+                    if (announce && !announced.has(el)) {
+                        announceError(el);
+                        announced.add(el);
+                    }
+                    el.setAttribute('aria-invalid', 'true');
+                    linkError(el, true);
+                    flagged.add(el);
+                } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+                    el.setAttribute('aria-invalid', 'false');
+                    linkError(el, false);
+                    flagged.delete(el);
+                    announced.delete(el);
+                    if (announcedField === el) {
+                        clearTimeout(announceTimer);
+                        announcer.textContent = '';
+                    }
+                }
+            };
+
+            form.querySelectorAll('input, select, textarea').forEach((el) => {
+                if (el !== trapInput) syncAria(el);
+            });
+
+            form.addEventListener('blur', (e) => {
+                if (e.target === trapInput) return;
+                const st = dirtyState.get(e.target) || { hasInteracted: false, hasBlurred: false };
+                st.hasBlurred = true;
+                dirtyState.set(e.target, st);
+                syncAria(e.target, true);
+            }, true);
+
+            form.addEventListener('input', (e) => {
+                if (e.target === trapInput) return;
+                const st = dirtyState.get(e.target) || { hasInteracted: false, hasBlurred: false };
+                st.hasInteracted = true;
+                dirtyState.set(e.target, st);
+                if (e.target === emailInput) validateInstitutionalEmail();
+                if (e.target.hasAttribute('aria-invalid')) syncAria(e.target);
+            });
+
+            form.addEventListener('change', (e) => {
+                if (e.target === trapInput) return;
+                const st = dirtyState.get(e.target) || { hasInteracted: true, hasBlurred: true };
+                st.hasInteracted = true;
+                st.hasBlurred = true;
+                dirtyState.set(e.target, st);
+                syncAria(e.target, true);
+            }, true);
+
+            form.addEventListener('invalid', (e) => {
+                if (e.target === trapInput) return;
+                dirtyState.set(e.target, { hasInteracted: true, hasBlurred: true });
+                announced.add(e.target);
+                syncAria(e.target);
+            }, true);
+
+            const revealStep2 = (token, mailtoHref, dispatchText, alreadyClaimed) => {
+                latestDispatchPlaintext = dispatchText;
+                if (tokenEn) tokenEn.textContent = token;
+                if (tokenEs) tokenEs.textContent = token;
+                if (tokenHe) tokenHe.textContent = token;
+                if (mailtoLink && mailtoHref) mailtoLink.href = mailtoHref;
+                if (step1Wrap) step1Wrap.hidden = true;
+                if (step2Wrap) step2Wrap.hidden = false;
+                if (alreadyClaimed) {
+                    const curLang = document.documentElement.lang;
+                    announcer.textContent = curLang === 'es'
+                        ? 'Esta institución ya registró su conversión gratuita (Folio ' + token + '). Puede agendar revisión en Google Meet.'
+                        : (curLang === 'he'
+                            ? 'ארגון זה כבר מימש את ההמרה החינמית (קוד ' + token + '). ניתן לתאם סקירה ב-Google Meet שלהלן.'
+                            : 'This organization has already claimed its complimentary conversion (Token ' + token + '). You may schedule a Google Meet walkthrough below.');
+                }
+                if (step2Heading) step2Heading.focus();
+            };
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (trapInput && trapInput.value.trim() !== '') return;
+
+                validateInstitutionalEmail();
+                if (!form.checkValidity()) {
+                    const firstInvalid = form.querySelector(':invalid');
+                    if (firstInvalid) firstInvalid.focus();
+                    return;
+                }
+
+                const nameVal = document.getElementById('bm-name').value.trim();
+                const emailVal = emailInput.value.trim();
+                const domain = emailVal.toLowerCase().split('@').pop() || '';
+                const orgVal = document.getElementById('bm-org').value.trim();
+                const pdfUrlVal = document.getElementById('bm-pdf-url').value.trim();
+
+                const domainDigest = await sha256Hex(domain);
+                const claims = getClaimMap();
+                const existingToken = claims[domainDigest] || claims.__device_claim_token;
+
+                const claimToken = existingToken || ('WCG-UA1-' + domainDigest.slice(0, 6).toUpperCase());
+                const subject = '[CLIENT LEAD \u2022 ' + claimToken + '] ' + orgVal + ' \u2014 Free PDF/UA-1 or M365 Benchmark Request';
+                const bodyLines = [
+                    'Webcognita LLC — 1-Document ISO 14289-1 (PDF/UA-1) & Microsoft 365 Forensic Benchmark Request',
+                    'Claim Reference: ' + claimToken + ' (Limit: 1 per Verified Institution)',
+                    '------------------------------------------------------------------',
+                    'Full Name & Title: ' + nameVal,
+                    'Institutional Email: ' + emailVal,
+                    'Organization / Agency: ' + orgVal,
+                    'Public Document URL (.pdf, .docx, .pptx, or .xlsx <= 10 pages/slides, non-CUI/non-PII): ' + pdfUrlVal,
+                    'Public Record & Consultation Follow-Up Attestation: Confirmed',
+                    '------------------------------------------------------------------',
+                    'Requested Deliverable: Before/After veraPDF 1.30.4 / OpenXML Scorecard + Remediated 0-Error File (PDF/UA-1 or M365 Sec. 508 E205.4).'
+                ].join('\n');
+
+                const mailtoHref = 'mailto:alan@webcognita.com?cc=contracts%40webcognita.com&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyLines);
+
+                if (existingToken) {
+                    revealStep2(claimToken, mailtoHref, bodyLines, true);
+                    return;
+                }
+
+                if (submitBtn) submitBtn.disabled = true;
+                claims[domainDigest] = claimToken;
+                claims.__device_claim_token = claimToken;
+                try {
+                    localStorage.setItem(CLAIM_STORAGE_KEY, JSON.stringify(claims));
+                } catch (_) {}
+
+                revealStep2(claimToken, mailtoHref, bodyLines, false);
+                window.location.href = mailtoHref;
+            });
+
+            if (copyDispatchBtn) {
+                copyDispatchBtn.addEventListener('click', async () => {
+                    if (!latestDispatchPlaintext || !navigator.clipboard) return;
+                    try {
+                        await navigator.clipboard.writeText(latestDispatchPlaintext);
+                        const curLang = document.documentElement.lang;
+                        copyDispatchBtn.textContent = curLang === 'es'
+                            ? 'Copiado — Pegue en un correo a alan@webcognita.com'
+                            : (curLang === 'he'
+                                ? 'הועתק — הדביקו בדוא"ל אל alan@webcognita.com'
+                                : 'Copied — Paste into email to alan@webcognita.com');
+                    } catch (_) {}
+                });
+            }
+        });
+    </script>
+</body>
+</html>

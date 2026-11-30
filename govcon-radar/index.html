@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Federal, Defense &amp; Arizona SLED Hybrid RAG Benchmark | Webcognita LLC</title>
+  <meta name="description" content="Zero-egress client-side Hybrid RAG (Okapi BM25 + Semantic Concept RRF) benchmark across canonical Federal, Defense, and State of Arizona procurement portals, FAR 2.101 thresholds, and NAICS/NIGP/PSC crosswalks.">
+  <meta name="author" content="Alan Pruitt">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.webcognita.com/govcon-radar/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0B1D3A">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <meta property="og:title" content="Federal, Defense &amp; Arizona SLED Hybrid RAG Benchmark | Webcognita LLC">
+  <meta property="og:description" content="Client-side BM25 + Semantic RRF search across canonical Federal, Defense, and Arizona procurement references plus interactive FAR 2.101 / A.R.S. threshold routing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.webcognita.com/govcon-radar/">
+  <meta property="og:image" content="https://www.webcognita.com/assets/og-preview.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Webcognita Federal & Arizona SLED Hybrid RAG Benchmark",
+    "url": "https://www.webcognita.com/govcon-radar/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": {
+      "@type": "Organization",
+      "name": "Webcognita LLC",
+      "identifier": "UEI: EZ34U9KNJA17 | CAGE: 4ZCN6"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0B1D3A;
+      --red: #940925;
+      --teal: #0D5156;
+      --ink: #111827;
+      --surface: #FFFFFF;
+      --muted-bg: #F4F7FB;
+      --border: #0B1D3A;
+      --border-soft: #94A3B8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #111827;
+      line-height: 1.5;
+    }
+    a {
+      color: #0B1D3A;
+      background-color: transparent;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 3px solid #940925;
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 0.6rem 1rem;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+    /* Top Brand Bar (>= 16:1 Contrast) */
+    .top-bar {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 3px solid #940925;
+    }
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .top-bar a {
+      color: #FFFFFF;
+      background-color: #0B1D3A;
+      font-size: 0.9rem;
+    }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .badge-pill {
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    .hero {
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.45rem 0;
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      line-height: 1.2;
+      color: #0B1D3A;
+      background-color: #F4F7FB;
+    }
+    .plain-callout {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background-color: #FFFFFF;
+      color: #111827;
+      border-left: 5px solid #940925;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* Single-Row Scrolling Tablist with Scroll-Driven Edge Fades (`tabs` guide) */
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    .tablist-scroller {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      width: 100%;
+      max-width: 100%;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 2.25rem;
+      scrollbar-width: none;
+      --fade-size: 2.25rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: reveal-fade-start linear both, hide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+      transition: --fade-start 0.2s, --fade-end 0.2s;
+    }
+    .tablist-scroller::-webkit-scrollbar {
+      display: none;
+    }
+    .tablist-scroller:dir(rtl) {
+      --fade-dir: left;
+      --fade-start-pos: 100%;
+      --fade-end-pos: 0;
+    }
+    .tablist-scroller.more-start {
+      --fade-start: var(--fade-size);
+    }
+    .tablist-scroller.more-end {
+      --fade-end: var(--fade-size);
+    }
+    @keyframes reveal-fade-start {
+      to {
+        --fade-start: var(--fade-size);
+      }
+    }
+    @keyframes hide-fade-end {
+      from {
+        --fade-end: var(--fade-size);
+      }
+    }
+    [role="tab"][hidden] {
+      display: none !important;
+    }
+    [role="tab"] {
+      flex: 1 0 auto;
+      position: relative;
+      appearance: none;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-align: center;
+      padding: 0.6rem 0.78rem;
+      cursor: pointer;
+      min-block-size: 46px;
+      scroll-snap-align: start;
+    }
+    [role="tab"]:hover {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+    }
+    [role="tab"][aria-selected="true"] {
+      color: #FFFFFF;
+      background-color: #940925;
+      border-color: #940925;
+    }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid #FFA000;
+    }
+    .top-sync-btn {
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 1.5px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .top-sync-btn:hover {
+      background-color: #FFA000;
+      color: #000000;
+      border-color: #FFA000;
+    }
+    .triage-dec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .triage-dec-btn {
+      min-height: 36px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid #0B1D3A;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .triage-dec-btn[data-dec="PURSUE"][aria-pressed="true"] {
+      background-color: #064E3B;
+      color: #FFFFFF;
+      border-color: #064E3B;
+    }
+    .triage-dec-btn[data-dec="WATCH"][aria-pressed="true"] {
+      background-color: #FFA000;
+      color: #000000;
+      border-color: #0B1D3A;
+    }
+    .triage-dec-btn[data-dec="DISMISS"][aria-pressed="true"] {
+      background-color: #940925;
+      color: #FFFFFF;
+      border-color: #940925;
+    }
+    .node-card.is-dismissed {
+      border-style: dashed;
+      border-color: #940925;
+    }
+
+    /* Tab Panels: zero box styles on [role="tabpanel"] itself so hidden="until-found" collapses to 0px while keeping Find-in-Page active */
+    .panel-grid {
+      display: block;
+    }
+    [role="tabpanel"][hidden]:not([hidden="until-found"]) {
+      display: none !important;
+    }
+    [role="tabpanel"][hidden] {
+      pointer-events: none !important;
+    }
+    .statute-ref-pill {
+      display: inline-block;
+      background-color: #1E293B;
+      color: #FFFFFF;
+      border: 1.5px solid #0B1D3A;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .panel-inner {
+      background-color: #FFFFFF;
+      color: #111827;
+      padding: 0.25rem 0 1.5rem 0;
+    }
+
+    /* Search & Input Controls — High-Affordance Editable Wells (>= 9:1 Contrast) */
+    .control-well {
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .control-well .field-label {
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+    }
+    .search-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.65rem;
+      margin-bottom: 0;
+    }
+    @media (max-width: 640px) {
+      .search-box { grid-template-columns: 1fr; }
+    }
+    .search-input, .form-control {
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
+      user-select: text;
+      -webkit-user-select: text;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 0.9rem;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #111827;
+      background-color: #FFFFFF;
+      border: 2.5px solid #0B1D3A;
+      border-radius: 6px;
+      box-shadow: inset 0 2px 4px rgba(11, 29, 58, 0.12);
+      cursor: text;
+    }
+    select.form-control {
+      cursor: pointer;
+    }
+    textarea.form-control {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .btn-primary {
+      min-height: 46px;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background-color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background-color: #940925;
+      border-color: #940925;
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      min-block-size: 44px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-secondary[aria-pressed="true"], .btn-secondary:hover {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+    }
+    .btn-ada-countdown {
+      color: #7E061E;
+      background-color: #FFFFFF;
+      border: 2px solid #7E061E;
+      font-weight: 800;
+    }
+    .btn-ada-countdown[aria-pressed="true"], .btn-ada-countdown:hover {
+      background-color: #7E061E;
+      color: #FFFFFF;
+      border-color: #7E061E;
+    }
+    .btn-nextup {
+      color: #08454A;
+      background-color: #FFFFFF;
+      border: 2px solid #08454A;
+      font-weight: 800;
+    }
+    .btn-nextup[aria-pressed="true"], .btn-nextup:hover {
+      background-color: #08454A;
+      color: #FFFFFF;
+      border-color: #08454A;
+    }
+    /* Concentric Ring Portal Readiness Progress Bar (`progress` guide) */
+    .ring-progress-well {
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .ring-progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.45rem;
+    }
+    .ring-progress-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #F4F7FB;
+    }
+    .ring-progress-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    progress.ring-progress-bar {
+      appearance: none;
+      border: 0 solid;
+      overflow: clip;
+      display: block;
+      inline-size: 100%;
+      block-size: 18px;
+      --progress-bar-radius: 1e5px;
+      --progress-bar-track: #DBE4F0;
+      --progress-bar-fill: #064E3B;
+      border-radius: var(--progress-bar-radius);
+      background: var(--progress-bar-track);
+      box-shadow: inset 0 0 0 1.5px #0B1D3A;
+      margin-bottom: 0.6rem;
+    }
+    progress.ring-progress-bar::-webkit-progress-bar {
+      background: transparent;
+    }
+    progress.ring-progress-bar::-webkit-progress-value {
+      background: var(--progress-bar-fill);
+      border-radius: var(--progress-bar-radius);
+      transition: inline-size 0.25s ease;
+    }
+    progress.ring-progress-bar::-moz-progress-bar {
+      background: var(--progress-bar-fill);
+      border-radius: var(--progress-bar-radius);
+      transition: inline-size 0.25s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      progress.ring-progress-bar::-webkit-progress-value {
+        transition: none;
+      }
+      progress.ring-progress-bar::-moz-progress-bar {
+        transition: none;
+      }
+    }
+    .ring-breakdown-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .ring-lane-chip {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-block-size: 38px;
+      padding: 0.28rem 0.68rem;
+      border-radius: 6px;
+      border: 1.5px solid #0B1D3A;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      cursor: pointer;
+    }
+    .ring-lane-chip.is-locked {
+      background-color: #064E3B;
+      color: #FFFFFF;
+      border-color: #064E3B;
+    }
+    .ring-lane-chip.is-focused {
+      outline: 3px solid #7E061E;
+      outline-offset: 1px;
+    }
+    .ring-lane-chip:hover {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      border-color: #0B1D3A;
+    }
+    /* Daily 8-5 Balance Cockpit (`progress` + `content-first-noise-reduction` `<details>` disclosure) */
+    details.daily-balance-drawer {
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+    details.daily-balance-drawer.is-quota-met {
+      border-color: #064E3B;
+    }
+    details.daily-balance-drawer > summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #0B1D3A;
+      min-block-size: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      list-style: revert;
+    }
+    .daily-schedule-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+      gap: 0.5rem;
+      margin: 0.65rem 0;
+    }
+    .daily-slot-pill {
+      background-color: #FFFFFF;
+      color: #111827;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+    }
+    .daily-nextup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+    .daily-nextup-card {
+      background-color: #FFFFFF;
+      color: #111827;
+      border: 1.5px solid #08454A;
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    /* Tab 5 Export Brief Button + Native Modal `<dialog>` (`dialog` & `copy-button` guides) */
+    .btn-export-brief {
+      min-block-size: 40px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      border: 2px solid #08454A;
+      background-color: #FFFFFF;
+      color: #08454A;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-export-brief.is-pursue,
+    .btn-export-brief:hover {
+      background-color: #08454A;
+      color: #FFFFFF;
+      border-color: #08454A;
+    }
+    .btn-export-brief.is-pursue:hover {
+      background-color: #7E061E;
+      border-color: #7E061E;
+      color: #FFFFFF;
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: rgba(11, 29, 58, 0.66);
+    }
+    dialog#bid-brief-dialog {
+      inline-size: min(94vw, 880px);
+      max-block-size: 90vh;
+      border: 3px solid #0B1D3A;
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      background-color: #FFFFFF;
+      color: #111827;
+      box-shadow: 0 20px 50px rgba(11, 29, 58, 0.35);
+    }
+    dialog#bid-brief-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog#bid-brief-dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: rgba(11, 29, 58, 0.68);
+    }
+    dialog#bid-brief-dialog[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .brief-dialog-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      border-bottom: 2px solid #0B1D3A;
+      padding-bottom: 0.65rem;
+    }
+    .brief-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 0.75rem;
+      background-color: #F4F7FB;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 0.75rem 0.85rem;
+    }
+    .search-input:user-invalid {
+      border-color: #940925;
+      outline-color: #940925;
+    }
+    .brief-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .copy-btn-invoker {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      background-color: #064E3B;
+      color: #FFFFFF;
+      border: 2px solid #064E3B;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .copy-btn-invoker[data-copied] {
+      background-color: #0B1D3A;
+      border-color: #0B1D3A;
+    }
+    .copy-btn-invoker[data-failed] {
+      background-color: #7E061E;
+      border-color: #7E061E;
+    }
+    .copy-glyph::before {
+      content: "\2398";
+      font-size: 1rem;
+    }
+    .copy-btn-invoker[data-copied] .copy-glyph::before {
+      content: "\2713";
+    }
+    .copy-btn-invoker[data-failed] .copy-glyph::before {
+      content: "!";
+    }
+    .copy-tip {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      background-color: #F4F7FB;
+      color: #064E3B;
+      border: 1.5px solid #064E3B;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .copy-btn-invoker[data-copied] + .copy-tip,
+    .copy-btn-invoker[data-failed] + .copy-tip {
+      opacity: 1;
+    }
+    .pb-sam-drawer {
+      margin-top: 0.65rem;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      background-color: #F4F7FB;
+      color: #111827;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.82rem;
+    }
+    .pb-sam-drawer > summary {
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #F4F7FB;
+      cursor: pointer;
+      min-block-size: 36px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pb-sam-drawer > summary:focus-visible {
+      outline: 3px solid #940925;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .pb-sam-body {
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #CBD5E1;
+      display: grid;
+      gap: 0.38rem;
+    }
+    .pb-desc-pre {
+      margin: 0.25rem 0 0 0;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid #0B1D3A;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      color: #111827;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-btn-invoker[data-failed] + .copy-tip {
+      color: #7E061E;
+      border-color: #7E061E;
+    }
+    pre#bid-brief-preview {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background-color: #FFFFFF;
+      color: #111827;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-y: auto;
+      max-block-size: 44vh;
+    }
+    .ada-countdown-banner {
+      border: 2.5px solid #7E061E;
+      border-inline-start: 8px solid #7E061E;
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.95rem;
+      background-color: #F4F7FB;
+      color: #111827;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .ada-countdown-banner[hidden] {
+      display: none !important;
+    }
+    .ada-countdown-kicker {
+      display: inline-block;
+      background-color: #7E061E;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .ada2027-pill {
+      display: inline-block;
+      background-color: #7E061E;
+      color: #FFFFFF;
+      border: 1.5px solid #7E061E;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .card-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .card-sow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: #08454A;
+      color: #FFFFFF;
+      border: 2px solid #08454A;
+      text-decoration: none;
+      padding: 0.55rem 0.85rem;
+      border-radius: 5px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      min-block-size: 44px;
+    }
+    .card-sow-btn:hover {
+      background-color: #7E061E;
+      border-color: #7E061E;
+      color: #FFFFFF;
+    }
+    @media (pointer: coarse) {
+      .btn-secondary,
+      .card-link-btn,
+      .card-sow-btn,
+      .usa-radio-row {
+        min-block-size: 48px;
+      }
+    }
+    .usa-stream-fieldset {
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      margin: 0 0 0.85rem 0;
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    .usa-stream-fieldset legend {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      padding: 0 0.35rem;
+    }
+    .usa-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+    .usa-radio-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      border: 1.5px solid #94A3B8;
+      border-radius: 6px;
+      background-color: #F4F7FB;
+      color: #111827;
+      min-block-size: 44px;
+    }
+    .usa-radio-row:has(input[type="radio"]:checked) {
+      border-color: #0B1D3A;
+      background-color: #FFFFFF;
+      box-shadow: inset 0 0 0 1px #0B1D3A;
+    }
+    .usa-radio-row input[type="radio"] {
+      accent-color: #0B1D3A;
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      margin-block-start: 0.18rem;
+      flex-shrink: 0;
+    }
+    .usa-radio-row label {
+      font-size: 0.85rem;
+      line-height: 1.38;
+      color: #0B1D3A;
+      cursor: pointer;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+      align-items: center;
+    }
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.85rem;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* Result Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+      gap: 1rem;
+    }
+    .node-card {
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 1rem;
+      background-color: #FFFFFF;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .node-card.is-saved {
+      border: 2.5px solid #940925;
+    }
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .active-pill {
+      display: inline-block;
+      background-color: #FFA000;
+      color: #000000;
+      border: 1.5px solid #0B1D3A;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .active-toggle-btn {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 0.25rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .active-toggle-btn:hover {
+      background-color: #FFA000;
+      color: #000000;
+      border-color: #0B1D3A;
+    }
+    .active-toggle-btn[aria-pressed="true"] {
+      background-color: #FFA000;
+      color: #000000;
+      border: 2px solid #0B1D3A;
+      font-weight: 900;
+    }
+    .save-toggle-btn {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 0.25rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .save-toggle-btn:hover {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      border-color: #0B1D3A;
+    }
+    .save-toggle-btn[aria-pressed="true"] {
+      background-color: #940925;
+      color: #FFFFFF;
+      border-color: #940925;
+    }
+    .save-toggle-btn[aria-pressed="true"]:hover {
+      background-color: #6E061B;
+      color: #FFFFFF;
+      border-color: #6E061B;
+    }
+    .sr-only:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .node-card h3 {
+      margin: 0.25rem 0;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .ring-chip {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .ring-chip-0 {
+      background-color: #940925;
+      color: #FFFFFF;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .ring-chip-9 {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .score-chip {
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      border: 1px solid #0B1D3A;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .score-chip-rrf {
+      background-color: #940925;
+      color: #FFFFFF;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .cat-chip {
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      border: 1px solid #0B1D3A;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .wcg-status-pill {
+      display: inline-block;
+      margin-top: 0.35rem;
+      background-color: #064E3B;
+      color: #FFFFFF;
+      border: 1.5px solid #064E3B;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .node-card.is-wcg-ready {
+      border-color: #064E3B;
+    }
+    .kv-line {
+      font-size: 0.85rem;
+      margin: 0.15rem 0;
+      color: #111827;
+      background-color: #FFFFFF;
+    }
+    .card-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.55rem 0.85rem;
+      border-radius: 5px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-block-size: 44px;
+    }
+    .card-link-btn:hover {
+      background-color: #0D5156;
+      color: #FFFFFF;
+    }
+
+    /* Threshold Router */
+    .router-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .field-label {
+      display: block;
+      font-weight: 800;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+    }
+    .verdict-box {
+      border: 2.5px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 1.25rem;
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+    }
+    .verdict-box h3 {
+      margin-top: 0;
+      color: #940925;
+      background-color: #F4F7FB;
+      font-size: 1.2rem;
+    }
+
+    /* Responsive Sticky Table (@container per modern-web-guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+      --label-2: "Federal Title & Size";
+      --label-3: "Arizona NIGP (app.az.gov)";
+      --label-4: "Federal PSC";
+      --label-5: "GSA MAS SIN";
+      --label-6: "Deliverables & Copy";
+    }
+    table.data-table caption {
+      text-align: left;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+    }
+    table.data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+    table.data-table th, table.data-table td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid #CBD5E1;
+      border-right: 1px solid #CBD5E1;
+      text-align: left;
+      vertical-align: top;
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    table.data-table thead th {
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      font-weight: 800;
+    }
+    table.data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      font-weight: 800;
+    }
+    @container (width < 680px) {
+      table.data-table, table.data-table thead, table.data-table tbody, table.data-table tr, table.data-table th, table.data-table td {
+        display: block;
+      }
+      table.data-table thead { display: none; }
+      table.data-table tr {
+        border-bottom: 3px solid #0B1D3A;
+        margin-bottom: 0.75rem;
+      }
+      table.data-table tbody th {
+        position: static;
+        background-color: #0B1D3A;
+        color: #FFFFFF;
+      }
+      table.data-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 800; color: #0B1D3A; }
+      table.data-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 800; color: #0B1D3A; }
+      table.data-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 800; color: #0B1D3A; }
+      table.data-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 800; color: #0B1D3A; }
+      table.data-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 800; color: #0B1D3A; }
+    }
+
+    /* Self-Check Gate List */
+    .gate-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid #0B1D3A;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    .gate-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: #0B1D3A;
+      flex-shrink: 0;
+    }
+    .progress-track {
+      width: 100%;
+      height: 20px;
+      background-color: #E2E8F0;
+      border: 2px solid #0B1D3A;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: #0D5156;
+      transition: width 0.2s ease;
+    }
+    .footer-note {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      border-top: 2px solid #0B1D3A;
+      background-color: #F4F7FB;
+      color: #0B1D3A;
+      font-size: 0.86rem;
+    }
+  
+    dialog#principal-unlock-dialog {
+      max-width: 460px;
+      width: calc(100% - 2rem);
+      border: 2.5px solid #0B1D3A;
+      border-radius: 10px;
+      padding: 1.25rem;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      box-shadow: 0 18px 42px rgba(11, 29, 58, 0.28);
+    }
+    dialog#principal-unlock-dialog::backdrop {
+      background: rgba(11, 29, 58, 0.62);
+    }
+    .bunker-lock-btn {
+      background-color: #7A061C !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #FFFFFF !important;
+      font-weight: 800;
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      min-block-size: 44px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div>
+        <strong>WEBCOGNITA LLC</strong> &bull; <span class="badge-pill">Zero-Egress Edge Hybrid RAG PWA</span>
+      </div>
+      <nav class="top-nav" id="radar-top-nav" aria-label="Webcognita Primary Links">
+        <a href="../index.html">Home</a>
+        <a href="../capabilities-statement.html">1-Page Capabilities Statement</a>
+        <a href="https://hybrid-rag.dev/">Hybrid-RAG.dev</a>
+        <a href="../support/index.html">GPC &amp; P-Card Support</a>
+        <button type="button" id="btn-principal-unlock" class="top-sync-btn" title="Unlock encrypted WCGVLT01 Principal Command Bunker in browser RAM">Principal Vault</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Federal, Defense &amp; Arizona SLED Hybrid RAG Reference Benchmark</h1>
+      <p style="margin: 0;">
+        Engineered by <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; Yuma, AZ) as a zero-egress client-side <strong>Hybrid RAG reference navigator</strong> spanning <strong>25 canonical Federal, Department of Defense, and State of Arizona procurement portals &amp; statutory authorities</strong> (<code>EO 14434</code>, <code>FAR 2.101</code>, <code>FAR 9.104-1</code>, <code>CMMC 2.0 Level 1</code>, <code>DOJ 28 CFR Part 35</code>, and <code>NAICS / NIGP / PSC / GSA SIN</code> crosswalks).
+      </p>
+      <div class="plain-callout">
+        <strong>In Plain English:</strong> Every search below runs <strong>100% inside your browser using Okapi BM25 lexical ranking fused with semantic concept vectors via Reciprocal Rank Fusion (RRF, k=60)</strong>. Zero queries leave your device and every contrast pair meets or exceeds <code>9:1</code> WCAG 2.2 AA accessibility.
+      </div>
+    </section>
+
+    <div id="main-tablist" class="tablist-scroller" role="tablist" aria-label="GovCon Hybrid RAG Modules">
+      <button type="button" role="tab" id="tab-search" aria-selected="true" tabindex="0">1. Hybrid RAG Portal Search (12 Portals)</button>
+      <button type="button" role="tab" id="tab-router" aria-selected="false" tabindex="-1">2. Threshold &amp; Vehicle Router</button>
+      <button type="button" role="tab" id="tab-crosswalk" aria-selected="false" tabindex="-1">3. NAICS / NIGP / PSC / SIN Crosswalk</button>
+      <button type="button" role="tab" id="tab-readiness" aria-selected="false" tabindex="-1">4. FAR 9.104-1 &amp; CMMC L1 Self-Check</button>
+      <button type="button" role="tab" id="tab-statutes" aria-selected="false" tabindex="-1">5. Statutes &amp; OSINT Deck (13)</button>
+      <button type="button" role="tab" id="tab-usaspending" aria-selected="false" tabindex="-1">6. Live USAspending.gov API</button>
+    </div>
+
+    <div class="panel-grid">
+      <div role="tabpanel" id="panel-search" aria-labelledby="tab-search">
+        <div class="panel-inner">
+          <search aria-label="Hybrid BM25 and Semantic OSINT Benchmark Search">
+            <div class="control-well">
+              <form id="rag-form" class="search-box">
+                <div>
+                  <label for="rag-query" class="field-label">Search All 25 Canonical Benchmark Nodes (12 Core Portals + 13 Statutory &amp; OSINT Reference Cards):</label>
+                  <input id="rag-query" name="q" class="search-input" type="search" placeholder="e.g., SAM.gov, PIEE, CMMC, FAR 2.101, EO 14434, TEN 07-25, Arizona APP, SBIR..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
+                  <button type="submit" class="btn-primary">Run Hybrid RRF</button>
+                  <button type="button" id="btn-reset-search" class="btn-secondary" style="min-height: 48px; border-radius: 6px;">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="chip-row" aria-label="Quick Example Queries">
+              <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Instant Queries:</span>
+              <button type="button" class="btn-secondary preset-q" data-q="EO 14434 Super Intelligence 15 U.S.C. 9401">EO 14434 Super Intelligence (SI)</button>
+              <button type="button" class="btn-secondary preset-q" data-q="TEN 07-25 DOL ETA AI Literacy Framework WIOA">U.S. DOL TEN 07-25</button>
+              <button type="button" class="btn-secondary preset-q" data-q="PIEE CMMC 52.204-21 NIST 800-171">DoD PIEE &amp; CMMC L1</button>
+              <button type="button" class="btn-secondary preset-q" data-q="Arizona APP ADOA UTRACS A.R.S. 41-2535">Arizona APP &amp; SLED Statutes</button>
+              <button type="button" class="btn-secondary preset-q" data-q="SBIR STTR AZ FAST 541715">SBIR / STTR &amp; R&amp;D</button>
+            </div>
+
+            <div class="chip-row" role="group" aria-label="Filter by Jurisdiction Category">
+              <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Scope Filter:</span>
+              <button type="button" class="btn-secondary cat-btn" data-cat="ALL" aria-pressed="true">All Benchmark Portals (12)</button>
+              <button type="button" class="btn-secondary cat-btn" id="saved-filter-btn" data-cat="SAVED" aria-pressed="false">Saved (0)</button>
+              <button type="button" class="btn-secondary cat-btn" data-cat="FEDERAL_OSINT" aria-pressed="false">Federal Market OSINT</button>
+              <button type="button" class="btn-secondary cat-btn" data-cat="DOD_CYBER_FAR" aria-pressed="false">DoD, FAR &amp; Cyber</button>
+              <button type="button" class="btn-secondary cat-btn" data-cat="SUBK_COOP_GSA_SBIR" aria-pressed="false">GSA, FEMA &amp; SBIR</button>
+              <button type="button" class="btn-secondary cat-btn" data-cat="AZ_STATE_COUNTIES" aria-pressed="false">State of Arizona</button>
+            </div>
+          </search>
+          <div id="save-live-status" class="sr-only" aria-live="polite"></div>
+
+          <div id="rag-telemetry" class="telemetry-bar" aria-live="polite">
+            <span>Loading clean-room public benchmark corpus...</span>
+            <span>Engine: Client-Side BM25 + Semantic Concept RRF (k=60) &bull; 0 Bytes Egress</span>
+          </div>
+
+          <div id="rag-results" class="cards-grid" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-router" aria-labelledby="tab-router" hidden="until-found">
+        <div class="panel-inner">
+          <h2 style="margin-top: 0; color: #0B1D3A;">Interactive Acquisition Threshold &amp; Procurement Vehicle Router</h2>
+          <p>Reference statutory citations, competition thresholds, and standard purchasing rails across Federal (<code>FAR 2.101</code>) and State of Arizona (<code>A.R.S. &sect; 41-2535</code>) rules.</p>
+          <div class="router-grid">
+            <div>
+              <label for="rt-amount" class="field-label">Estimated Contract / Order Value (USD):</label>
+              <input id="rt-amount" class="form-control" type="number" min="500" max="10000000" step="500" value="14500">
+            </div>
+            <div>
+              <label for="rt-buyer" class="field-label">Buyer Jurisdiction:</label>
+              <select id="rt-buyer" class="form-control">
+                <option value="FED_CIV">Federal Civilian Agency</option>
+                <option value="FED_VA">U.S. Dept. of Veterans Affairs (38 U.S.C. 8127)</option>
+                <option value="FED_DOD">U.S. Dept. of Defense (DoD)</option>
+                <option value="AZ_STATE">State of Arizona Agency (app.az.gov)</option>
+                <option value="AZ_LOCAL">Arizona Higher-Ed, County, or Municipality</option>
+              </select>
+            </div>
+            <div>
+              <label for="rt-type" class="field-label">Deliverable Classification:</label>
+              <select id="rt-type" class="form-control">
+                <option value="COTS_PROF">COTS Software or Exempt Professional Service (29 CFR 541)</option>
+                <option value="SCA">Service Contract Labor Standards (SCA) Covered Service</option>
+              </select>
+            </div>
+          </div>
+          <div id="router-output" class="verdict-box" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-crosswalk" aria-labelledby="tab-crosswalk" hidden="until-found">
+        <div class="panel-inner">
+          <h2 style="margin-top: 0; color: #0B1D3A;">Federal NAICS &harr; Arizona NIGP &harr; PSC &harr; GSA MAS SIN Crosswalk</h2>
+          <div style="margin-bottom: 0.85rem;">
+            <label for="cw-filter" class="field-label">Filter Crosswalk by Code, Keyword, or Deliverable:</label>
+            <input id="cw-filter" name="cw_filter" class="search-input" type="search" placeholder="e.g., 541511, 541512, 561410, 541690, 541715, 611710, Section 508..." autocomplete="off">
+          </div>
+          <div id="copy-announce" class="plain-callout" style="margin-bottom: 1rem;" aria-live="polite">
+            Select <strong>Copy Mapping</strong> on any row to copy the Federal + State classification string.
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="crosswalk-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="crosswalk-caption">Cross-Jurisdictional Procurement Classification Matrix</caption>
+              <thead>
+                <tr>
+                  <th scope="col">NAICS Code</th>
+                  <th scope="col">Federal Title &amp; SBA Size</th>
+                  <th scope="col">Arizona NIGP</th>
+                  <th scope="col">Federal PSC</th>
+                  <th scope="col">GSA MAS SIN</th>
+                  <th scope="col">Representative Deliverables &amp; Action</th>
+                </tr>
+              </thead>
+              <tbody id="crosswalk-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-readiness" aria-labelledby="tab-readiness" hidden="until-found">
+        <div class="panel-inner">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <h2 style="margin: 0; color: #0B1D3A;">Pre-Award Responsibility (FAR 9.104-1) &amp; CMMC Level 1 Self-Check</h2>
+            <div style="display: flex; gap: 0.5rem;">
+              <button type="button" id="btn-check-all" class="btn-secondary">Check All</button>
+              <button type="button" id="btn-copy-audit" class="btn-primary">Copy Markdown Summary</button>
+            </div>
+          </div>
+          <p>Interactive 13-gate pre-award verification aligned with <code>FAR Subpart 9.1</code>, <code>FAR 52.204-21</code>, and <code>NDAA Section 889</code>.</p>
+          <div id="readiness-summary" style="font-weight: 800; color: #0B1D3A;" aria-live="polite">Readiness Score: 0 / 13 Gates Verified (0%)</div>
+          <div class="progress-track" role="progressbar" aria-labelledby="readiness-summary" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readiness-bar-wrap">
+            <div id="readiness-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div id="gates-list"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-statutes" aria-labelledby="tab-statutes" hidden="until-found">
+        <div class="panel-inner">
+          <h2 style="margin-top: 0; color: #0B1D3A;">Statutory Authorities, Cybersecurity Baselines &amp; Federal OSINT Deck (13)</h2>
+          <div class="control-well">
+            <label for="statutes-filter" class="field-label">Filter Statutory &amp; OSINT Reference Deck:</label>
+            <input id="statutes-filter" class="search-input" type="search" placeholder="e.g., FAR 2.101, 52.204-21, 800-171, EO 14434, TEN 07-25..." autocomplete="off">
+          </div>
+          <div id="statutes-telemetry" class="telemetry-bar" aria-live="polite">
+            <span>Showing 13 statutory &amp; OSINT reference authorities</span>
+            <span>Included in Tab 1 Global Hybrid Search</span>
+          </div>
+          <div id="statutes-results" class="cards-grid" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-usaspending" aria-labelledby="tab-usaspending" hidden="until-found">
+        <div class="panel-inner">
+          <h2 id="usa-panel-heading" style="margin-top: 0; color: #0B1D3A;">On-Demand Public USAspending.gov v2 Award Lookup</h2>
+          <p style="margin: 0 0 0.85rem 0; font-size: 0.9rem; color: #111827;">
+            <strong>Opt-In Zero-Egress:</strong> Queries the public U.S. Treasury endpoint (<code>api.usaspending.gov/api/v2/</code>) only when submitted below.
+          </p>
+          <search class="control-well" style="margin-bottom: 0.9rem;">
+            <form id="pub-usa-form" class="search-box">
+              <div>
+                <label for="pub-usa-kw" class="field-label">Keyword or NAICS Filter (USAspending.gov FY2024&ndash;FY2026):</label>
+                <input id="pub-usa-kw" class="search-input" type="search" value="Section 508 accessibility WCAG" placeholder="e.g., Section 508, curriculum, artificial intelligence...">
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <button type="submit" id="pub-usa-submit" class="btn-primary">Query USAspending.gov</button>
+              </div>
+            </form>
+          </search>
+          <div id="usa-telemetry" class="telemetry-bar" aria-live="polite">
+            <span>Idle (0 external requests sent).</span>
+            <span>Source: api.usaspending.gov/api/v2 (Public Open Data)</span>
+          </div>
+          <div id="usa-results" class="cards-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      <strong>Clean-Room Public OSINT &amp; Accessibility Disclosure:</strong> All public statutory references, thresholds, and classification mappings in this Edge Progressive Web App are synthesized independently by <strong>Webcognita LLC</strong> (<code>UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code>) from public-domain federal (<code>.gov</code> / <code>.mil</code>) and State of Arizona statutes. Not affiliated with or endorsed by the U.S. Department of Defense, U.S. Small Business Administration, or Arizona APEX Accelerator.
+    </footer>
+  </main>
+
+  <dialog id="principal-unlock-dialog" aria-labelledby="unlock-dlg-title">
+    <h2 id="unlock-dlg-title" style="margin: 0 0 0.4rem 0; font-size: 1.15rem; color: #0B1D3A; background-color: #FFFFFF;">Unlock Sovereign Command Bunker (WCGVLT01)</h2>
+    <p style="margin: 0 0 0.85rem 0; font-size: 0.86rem; color: #0B1D3A; background-color: #FFFFFF;">
+      Authorized Principal access only. Decrypts the full <code>AES-256-GCM</code> capture corpus and triage console strictly in browser RAM (<code>600,000</code> PBKDF2-HMAC-SHA256 rounds; zero cloud egress).
+    </p>
+    <form id="principal-unlock-form">
+      <label for="bunker-username" class="sr-only">Vault Identifier</label>
+      <input type="text" id="bunker-username" name="username" value="webcognita-contracting-vault" autocomplete="username" readonly class="sr-only" tabindex="-1">
+      <label for="bunker-passphrase" class="field-label">Contracting Vault Passphrase:</label>
+      <input type="password" id="bunker-passphrase" name="password" class="search-input" autocomplete="current-password" placeholder="Enter WCGVLT01 passphrase" required style="margin-bottom: 0.75rem;">
+      <div style="display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" id="bunker-cancel-btn" class="btn-secondary">Cancel</button>
+        <button type="submit" id="bunker-submit-btn" class="btn-primary">Decrypt in RAM</button>
+      </div>
+      <p id="bunker-status" role="status" aria-live="polite" style="margin: 0.6rem 0 0 0; font-size: 0.83rem; font-weight: 700; color: #0B1D3A; background-color: #FFFFFF;"></p>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // --- WCGVLT01 In-RAM Command Bunker Decryptor (`PBKDF2-HMAC-SHA256` 600,000 iter + `AES-256-GCM`) ---
+      const MAGIC = 'WCGVLT01';
+      const ITERATIONS = 600000;
+      const unlockDlg = document.getElementById('principal-unlock-dialog');
+      const unlockBtn = document.getElementById('btn-principal-unlock');
+      const cancelBtn = document.getElementById('bunker-cancel-btn');
+      const unlockForm = document.getElementById('principal-unlock-form');
+      const passInput = document.getElementById('bunker-passphrase');
+      const statusEl = document.getElementById('bunker-status');
+
+      async function decryptWcgvltJson(url, passphrase) {
+        const resp = await fetch(url, { cache: 'no-store' });
+        if (!resp.ok) throw new Error('Encrypted bunker artifact unavailable (' + resp.status + ').');
+        const buf = new Uint8Array(await resp.arrayBuffer());
+        if (buf.byteLength < 37 || new TextDecoder('ascii').decode(buf.subarray(0, 8)) !== MAGIC) {
+          throw new Error('Invalid WCGVLT01 envelope.');
+        }
+        const baseKey = await window.crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(passphrase.trim()),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        const aesKey = await window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: buf.subarray(8, 24), iterations: ITERATIONS, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plainBuf = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: buf.subarray(24, 36), tagLength: 128 },
+          aesKey,
+          buf.subarray(36)
+        );
+        return JSON.parse(new TextDecoder('utf-8').decode(new Uint8Array(plainBuf)));
+      }
+
+      unlockBtn?.addEventListener('click', () => {
+        statusEl.textContent = '';
+        unlockDlg.showModal();
+        passInput.focus();
+      });
+      cancelBtn?.addEventListener('click', () => unlockDlg.close());
+
+      unlockForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pw = passInput.value.trim();
+        if (!pw) return;
+        const submitBtn = document.getElementById('bunker-submit-btn');
+        submitBtn.disabled = true;
+        statusEl.textContent = 'Deriving PBKDF2-SHA256 (600,000 rounds) & verifying AES-256-GCM tag...';
+        try {
+          const payload = await decryptWcgvltJson('./radar-bunker.wcgvlt', pw);
+          passInput.value = '';
+          unlockDlg.close();
+
+          window.__WCG_PRELOADED_CORPUS__ = payload.fullCorpus;
+          const mainEl = document.getElementById('main-content');
+          mainEl.outerHTML = payload.mainHtml;
+
+          const nav = document.getElementById('radar-top-nav');
+          if (nav) {
+            unlockBtn.remove();
+            const biBtn = document.createElement('button');
+            biBtn.type = 'button';
+            biBtn.id = 'btn-open-local-bi';
+            biBtn.className = 'top-sync-btn';
+            biBtn.textContent = 'BI Triage Sync';
+            nav.appendChild(biBtn);
+
+            const lockBtn = document.createElement('button');
+            lockBtn.type = 'button';
+            lockBtn.className = 'bunker-lock-btn';
+            lockBtn.textContent = 'Border Lock (Clear RAM)';
+            lockBtn.addEventListener('click', () => {
+              window.__WCG_PRELOADED_CORPUS__ = null;
+              window.location.reload();
+            });
+            nav.appendChild(lockBtn);
+          }
+
+          // Execute decrypted full Command Bunker controller in RAM
+          (0, eval)(payload.scriptJs);
+        } catch (_) {
+          statusEl.textContent = 'Decryption denied — verify Contracting Vault passphrase.';
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      if (/^#(?:bi=|unlock)/i.test(window.location.hash || '')) {
+        setTimeout(() => {
+          unlockDlg.showModal();
+          passInput.focus();
+        }, 80);
+      }
+
+      // --- Clean Public Showcase Controller (25 Canonical Nodes Only) ---
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map((t) => document.getElementById(t.id.replace('tab-', 'panel-')));
+
+      function activateTab(selectedTab, moveFocus = false) {
+        tabs.forEach((tab, idx) => {
+          const isSel = tab === selectedTab;
+          tab.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSel ? '0' : '-1');
+          const panel = panels[idx];
+          if (panel) panel.hidden = isSel ? false : 'until-found';
+        });
+        if (moveFocus) selectedTab.focus();
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => activateTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          const idx = tabs.indexOf(tab);
+          if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        });
+      });
+
+      const CONCEPT_CLUSTERS = {
+        accessibility: ['wcag', 'section', '508', 'ada', 'title', 'ii', '28', 'cfr', '35', 'pdf'],
+        defense: ['dod', 'piee', 'cmmc', 'dfars', 'dla', 'assist', 'spectrum'],
+        cyber: ['cmmc', '52.204-21', '800-171', 'fci', 'cui', '889'],
+        ai_curriculum: ['ai', 'si', 'super', 'intelligence', '14434', '9401', 'ten', '07-25', 'curriculum', '611710', '541511'],
+        rd_grants: ['sbir', 'sttr', 'fast', '541715', 'gsa', 'fema']
+      };
+      const STOPWORDS = new Set(['a','an','and','are','as','at','be','by','for','from','how','in','is','it','of','on','or','that','the','to','with']);
+
+      function tokenize(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9.\-]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !STOPWORDS.has(w));
+      }
+      function computeConceptVector(tokens) {
+        const vec = {};
+        Object.entries(CONCEPT_CLUSTERS).forEach(([c, words]) => {
+          let h = 0;
+          words.forEach((cw) => tokens.forEach((t) => { if (t === cw || (t.length >= 4 && cw.startsWith(t))) h += 1; }));
+          vec[c] = h;
+        });
+        return vec;
+      }
+      function cosineSim(a, b) {
+        let dot = 0, nA = 0, nB = 0;
+        Object.keys(CONCEPT_CLUSTERS).forEach((k) => {
+          const x = a[k] || 0, y = b[k] || 0;
+          dot += x * y; nA += x * x; nB += y * y;
+        });
+        return (nA > 0 && nB > 0) ? dot / (Math.sqrt(nA) * Math.sqrt(nB)) : 0;
+      }
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      let indexedNodes = [];
+      let avgDocLen = 1;
+      let docFreq = {};
+      let activeCategory = 'ALL';
+      let ALL_CROSSWALK = [];
+      const SAVED_KEY = 'webcognita_govcon_pub_saved_v1';
+      let savedSet = new Set();
+      try { savedSet = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || '[]')); } catch (_) {}
+
+      function buildCard({ node, rrf, bm25, sem }, isQuery) {
+        const isSaved = savedSet.has(node.id);
+        const badge = isQuery && rrf !== null
+          ? `<span class="score-chip-rrf" style="color:#FFFFFF;background-color:#940925;">RRF ${(rrf * 1000).toFixed(1)} (BM25 ${bm25.toFixed(1)} &bull; Sem ${(sem * 100).toFixed(0)}%)</span>`
+          : `<span class="score-chip" style="color:#0B1D3A;background-color:#F4F7FB;">${escapeHtml(node.id)}</span>`;
+        const statPill = !node.isPortal ? `<span class="statute-ref-pill">STATUTE / OSINT REF</span>` : '';
+        const host = (() => { try { return new URL(node.url).hostname; } catch (_) { return 'official-link'; } })();
+        return `
+          <article class="node-card${isSaved ? ' is-saved' : ''}">
+            <div>
+              <div class="card-top-row">
+                <div class="meta-row">${statPill}${badge}<span class="cat-chip">${escapeHtml(node.category)}</span></div>
+                <div class="card-actions">
+                  <button type="button" class="save-toggle-btn" data-save-id="${escapeHtml(node.id)}" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button>
+                </div>
+              </div>
+              <h3>${escapeHtml(node.title)}</h3>
+              <p class="kv-line"><strong>Jurisdiction:</strong> ${escapeHtml(node.jurisdiction)}</p>
+              <p class="kv-line"><strong>Platform / Source:</strong> ${escapeHtml(node.platform)}</p>
+              <p class="kv-line"><strong>Thresholds / Gate:</strong> ${escapeHtml(node.thresholds)}</p>
+              <p style="font-size:0.88rem;margin:0.5rem 0 0 0;">${escapeHtml(node.summary)}</p>
+            </div>
+            <div class="card-cta-stack">
+              <a class="card-link-btn" href="${escapeHtml(node.url)}" target="_blank" rel="noopener noreferrer">Open Official Resource (${escapeHtml(host)})</a>
+            </div>
+          </article>`;
+      }
+
+      function runHybridSearch() {
+        const t0 = performance.now();
+        const rawQ = (document.getElementById('rag-query')?.value || '').trim();
+        const base = !rawQ && activeCategory === 'ALL' ? indexedNodes.filter((d) => Boolean(d.raw.isPortal)) : indexedNodes;
+        const pool = activeCategory === 'ALL' ? base : (activeCategory === 'SAVED' ? indexedNodes.filter((d) => savedSet.has(d.raw.id)) : base.filter((d) => d.raw.category === activeCategory));
+        const grid = document.getElementById('rag-results');
+        const tel = document.getElementById('rag-telemetry');
+        if (!grid || !tel) return;
+        if (!rawQ) {
+          tel.innerHTML = `<span>Showing ${pool.length} canonical benchmark portals (${(performance.now() - t0).toFixed(2)} ms)</span><span>Engine: Okapi BM25 + Semantic Concept RRF (k=60) &bull; Zero Cloud Egress</span>`;
+          grid.innerHTML = pool.length ? pool.map((d) => buildCard({ node: d.raw, rrf: null, bm25: 0, sem: 0 }, false)).join('') : '<div class="plain-callout" style="grid-column:1/-1;">No matching benchmark cards.</div>';
+          return;
+        }
+        const qToks = tokenize(rawQ);
+        const qVec = computeConceptVector(qToks);
+        const N = Math.max(1, indexedNodes.length);
+        const scored = pool.map((doc) => {
+          let bm25 = 0;
+          qToks.forEach((qt) => {
+            const tf = doc.tf[qt] || 0;
+            if (tf > 0) {
+              const df = docFreq[qt] || 1;
+              const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+              bm25 += idf * ((tf * 2.5) / (tf + 1.5 * (0.25 + 0.75 * (doc.len / avgDocLen))));
+            }
+          });
+          return { doc, bm25, sem: cosineSim(qVec, doc.vec) };
+        }).filter((x) => x.bm25 > 0 || x.sem > 0.15);
+
+        const byB = [...scored].sort((a, b) => b.bm25 - a.bm25);
+        const byS = [...scored].sort((a, b) => b.sem - a.sem);
+        const rrf = new Map();
+        byB.forEach((it, i) => { if (it.bm25 > 0) rrf.set(it.doc.raw.id, (rrf.get(it.doc.raw.id) || 0) + 1 / (60 + i + 1)); });
+        byS.forEach((it, i) => { if (it.sem > 0) rrf.set(it.doc.raw.id, (rrf.get(it.doc.raw.id) || 0) + 0.85 / (60 + i + 1)); });
+        const fused = scored.map((x) => ({ node: x.doc.raw, rrf: rrf.get(x.doc.raw.id) || 0, bm25: x.bm25, sem: x.sem })).sort((a, b) => b.rrf - a.rrf);
+        tel.innerHTML = `<span>Showing ${fused.length} matches across ${indexedNodes.length} public benchmark nodes (${(performance.now() - t0).toFixed(2)} ms)</span><span>Engine: Okapi BM25 + Semantic Concept RRF (k=60) &bull; Zero Cloud Egress</span>`;
+        grid.innerHTML = fused.length ? fused.map((it) => buildCard(it, true)).join('') : '<div class="plain-callout" style="grid-column:1/-1;">No matching benchmark cards.</div>';
+      }
+
+      function renderStatutes() {
+        const q = (document.getElementById('statutes-filter')?.value || '').trim().toLowerCase();
+        const stats = indexedNodes.filter((d) => !d.raw.isPortal && (!q || `${d.raw.id} ${d.raw.title} ${d.raw.summary}`.toLowerCase().includes(q)));
+        const grid = document.getElementById('statutes-results');
+        if (grid) grid.innerHTML = stats.map((d) => buildCard({ node: d.raw, rrf: null, bm25: 0, sem: 0 }, false)).join('');
+      }
+
+      function updateRouter() {
+        const amt = Math.max(0, Number(document.getElementById('rt-amount')?.value) || 0);
+        const buyer = document.getElementById('rt-buyer')?.value || 'FED_CIV';
+        const dtype = document.getElementById('rt-type')?.value || 'COTS_PROF';
+        const box = document.getElementById('router-output');
+        if (!box) return;
+        const fmt = '$' + amt.toLocaleString('en-US');
+        const mpt = dtype === 'SCA' ? 2500 : 15000;
+        let h = '', auth = '', rail = '';
+        if (buyer.startsWith('FED_')) {
+          if (amt <= mpt) {
+            h = fmt + ' -> Federal Government Purchase Card (GPC) Micro-Purchase';
+            auth = 'FAR 2.101 & FAR 13.203';
+            rail = 'Single-quote micro-purchase threshold for commercial items and exempt professional services.';
+          } else if (amt <= 350000) {
+            h = fmt + ' -> Simplified Acquisition Procedures (Small Business Set-Aside)';
+            auth = buyer === 'FED_VA' ? '38 U.S.C. 8127 Veterans First & FAR Part 13' : 'FAR 2.101 ($350K SAT) & FAR 19.502-2';
+            rail = buyer === 'FED_DOD' ? 'SAM.gov solicitation with electronic quote submission via DoD PIEE.' : 'Streamlined FAR Part 12 / Part 13 commercial RFQ.';
+          } else {
+            h = fmt + ' -> Formal Acquisition / Schedule Vehicle (> $350,000)';
+            auth = 'FAR Part 15, GSA MAS, or 15 U.S.C. 638 SBIR Phase III';
+            rail = 'Formal RFP, GWAC/MAS order, or SBIR Phase III sole-source data-rights continuity.';
+          }
+        } else if (buyer === 'AZ_STATE') {
+          h = amt <= 10000 ? fmt + ' -> State Agency Direct P-Card / Direct Selection (<= $10,000)' : (amt <= 100000 ? fmt + ' -> Arizona Small-Business Restricted 3-Quote ($10,001-$100,000)' : fmt + ' -> Formal APP Solicitation or Cooperative Contract (> $100,000)');
+          auth = 'A.R.S. § 41-2535 & Arizona Procurement Code';
+          rail = 'Administered via State of Arizona APP (app.az.gov) or statewide cooperative agreement.';
+        } else {
+          h = amt <= 10000 ? fmt + ' -> Local / Higher-Ed Direct P-Card Tier (<= $10,000)' : (amt <= 100000 ? fmt + ' -> Informal Written 3-Quote Tier ($10,001-$100,000)' : fmt + ' -> Cooperative Piggyback (A.R.S. § 41-2632) or Formal RFP');
+          auth = 'ABOR Policy 3-803 / A.A.C. R7-2-1001 / Municipal Charter';
+          rail = 'Departmental P-Card, informal written quotes, or intergovernmental cooperative contract.';
+        }
+        box.innerHTML = `<h3>${escapeHtml(h)}</h3><p><strong>Statutory Authority:</strong> ${escapeHtml(auth)}</p><p style="margin-bottom:0;"><strong>Standard Purchasing Rail:</strong> ${escapeHtml(rail)}</p>`;
+      }
+
+      function renderCrosswalk(rows) {
+        const tbody = document.getElementById('crosswalk-tbody');
+        const q = (document.getElementById('cw-filter')?.value || '').trim().toLowerCase();
+        if (!tbody) return;
+        const list = !q ? rows : rows.filter((r) => `${r.naics} ${r.naicsTitle} ${r.azNigp} ${r.psc} ${r.gsaSin} ${r.deliverables}`.toLowerCase().includes(q));
+        tbody.innerHTML = list.map((r) => {
+          const copyStr = `NAICS ${r.naics} (${r.naicsTitle}) | AZ NIGP: ${r.azNigp} | PSC: ${r.psc} | GSA: ${r.gsaSin}`;
+          return `<tr><th scope="row">${escapeHtml(r.naics)}</th><td><strong>${escapeHtml(r.naicsTitle)}</strong><br><span style="font-size:0.82rem;">Size: ${escapeHtml(r.sizeStandard)}</span></td><td>${escapeHtml(r.azNigp)}</td><td>${escapeHtml(r.psc)}</td><td>${escapeHtml(r.gsaSin)}</td><td><div style="margin-bottom:0.4rem;">${escapeHtml(r.deliverables)}</div><button type="button" class="btn-secondary copy-row-btn" data-copy="${escapeHtml(copyStr)}">Copy Mapping</button></td></tr>`;
+        }).join('');
+        tbody.querySelectorAll('.copy-row-btn').forEach((btn) => btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(btn.getAttribute('data-copy') || '');
+          document.getElementById('copy-announce').textContent = 'Copied: ' + btn.getAttribute('data-copy');
+        }));
+      }
+
+      function renderGates(gates) {
+        const wrap = document.getElementById('gates-list');
+        if (!wrap) return;
+        const checked = new Set(gates.map((g) => g.id));
+        const sync = () => {
+          const pct = Math.round((checked.size / Math.max(1, gates.length)) * 100);
+          document.getElementById('readiness-summary').textContent = `Readiness Score: ${checked.size} / ${gates.length} Gates Verified (${pct}%)`;
+          document.getElementById('readiness-bar').style.width = pct + '%';
+          document.getElementById('readiness-bar-wrap').setAttribute('aria-valuenow', String(pct));
+        };
+        wrap.innerHTML = gates.map((g) => `<label class="gate-item" for="chk-${escapeHtml(g.id)}"><input type="checkbox" id="chk-${escapeHtml(g.id)}" data-gid="${escapeHtml(g.id)}" checked><span><strong>[${escapeHtml(g.id)} &bull; ${escapeHtml(g.pillar)}]</strong> ${escapeHtml(g.label)}</span></label>`).join('');
+        wrap.querySelectorAll('input[type="checkbox"]').forEach((cb) => cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-gid');
+          if (cb.checked) checked.add(id); else checked.delete(id);
+          sync();
+        }));
+        document.getElementById('btn-check-all')?.addEventListener('click', () => {
+          gates.forEach((g) => checked.add(g.id));
+          wrap.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = true; });
+          sync();
+        });
+        document.getElementById('btn-copy-audit')?.addEventListener('click', () => {
+          const md = ['# Pre-Award Responsibility (FAR 9.104-1) & CMMC Level 1 Self-Check', ...gates.map((g) => `- [${checked.has(g.id) ? 'x' : ' '}] ${g.id} (${g.pillar}): ${g.label}`)].join('\n');
+          navigator.clipboard.writeText(md);
+        });
+        sync();
+      }
+
+      document.getElementById('rag-form')?.addEventListener('submit', (e) => { e.preventDefault(); runHybridSearch(); });
+      document.getElementById('rag-query')?.addEventListener('input', runHybridSearch);
+      document.getElementById('btn-reset-search')?.addEventListener('click', () => {
+        document.getElementById('rag-query').value = '';
+        activeCategory = 'ALL';
+        document.querySelectorAll('.cat-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === 'ALL')));
+        runHybridSearch();
+      });
+      document.querySelectorAll('.preset-q').forEach((b) => b.addEventListener('click', () => {
+        document.getElementById('rag-query').value = b.getAttribute('data-q') || '';
+        runHybridSearch();
+      }));
+      document.querySelectorAll('.cat-btn').forEach((b) => b.addEventListener('click', () => {
+        activeCategory = b.dataset.cat || 'ALL';
+        document.querySelectorAll('.cat-btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        runHybridSearch();
+      }));
+      document.getElementById('rag-results')?.addEventListener('click', (e) => {
+        const sb = e.target.closest('.save-toggle-btn');
+        if (!sb) return;
+        const id = sb.getAttribute('data-save-id');
+        if (savedSet.has(id)) savedSet.delete(id); else savedSet.add(id);
+        try { localStorage.setItem(SAVED_KEY, JSON.stringify(Array.from(savedSet))); } catch (_) {}
+        document.getElementById('saved-filter-btn').textContent = `Saved (${savedSet.size})`;
+        runHybridSearch();
+      });
+      document.getElementById('statutes-filter')?.addEventListener('input', renderStatutes);
+      document.getElementById('cw-filter')?.addEventListener('input', () => renderCrosswalk(ALL_CROSSWALK));
+      ['rt-amount', 'rt-buyer', 'rt-type'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('input', updateRouter);
+        document.getElementById(id)?.addEventListener('change', updateRouter);
+      });
+      updateRouter();
+
+      document.getElementById('pub-usa-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const kw = (document.getElementById('pub-usa-kw')?.value || '').trim();
+        const tel = document.getElementById('usa-telemetry');
+        const grid = document.getElementById('usa-results');
+        const btn = document.getElementById('pub-usa-submit');
+        btn.disabled = true;
+        tel.innerHTML = '<span>Querying api.usaspending.gov/api/v2...</span><span>Zero Referrer / Credentials Omitted</span>';
+        try {
+          const resp = await fetch('https://api.usaspending.gov/api/v2/search/spending_by_award/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            body: JSON.stringify({
+              fields: ['Award ID', 'Recipient Name', 'Awarding Agency', 'Award Amount', 'End Date', 'Description'],
+              filters: {
+                award_type_codes: ['A', 'B', 'C', 'D'],
+                time_period: [{ start_date: '2024-10-01', end_date: '2026-12-31' }],
+                naics_codes: { require: ['541511', '541512', '561410', '541690', '541715', '611710'] },
+                ...(kw ? { keywords: [kw] } : {})
+              },
+              limit: 12,
+              page: 1,
+              sort: 'Award Amount',
+              order: 'desc'
+            })
+          });
+          const data = resp.ok ? await resp.json() : { results: [] };
+          const rows = data.results || [];
+          tel.innerHTML = `<span>Returned ${rows.length} public award records</span><span>Source: api.usaspending.gov/api/v2</span>`;
+          grid.innerHTML = rows.map((r) => `
+            <article class="node-card">
+              <div>
+                <span class="score-chip" style="color:#0B1D3A;background-color:#F4F7FB;">${escapeHtml(r['Award ID'] || 'AWARD')}</span>
+                <h3>${escapeHtml(r['Recipient Name'] || 'Federal Awardee')}</h3>
+                <p class="kv-line"><strong>Agency:</strong> ${escapeHtml(r['Awarding Agency'] || 'U.S. Government')}</p>
+                <p class="kv-line"><strong>Obligated:</strong> $${Number(r['Award Amount'] || 0).toLocaleString('en-US')} &bull; <strong>End:</strong> ${escapeHtml(r['End Date'] || 'N/A')}</p>
+                <p style="font-size:0.86rem;margin-top:0.4rem;">${escapeHtml(String(r['Description'] || '').slice(0, 220))}</p>
+              </div>
+            </article>`).join('');
+        } catch (err) {
+          tel.innerHTML = `<span>USAspending API request failed (${escapeHtml(err.message)}).</span><span>api.usaspending.gov</span>`;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      fetch('govcon-corpus.json', { cache: 'no-cache' })
+        .then((r) => r.json())
+        .then((data) => {
+          ALL_CROSSWALK = data.crosswalk || [];
+          let totalLen = 0;
+          indexedNodes = (data.nodes || []).map((n) => {
+            const toks = tokenize(`${n.title} ${n.jurisdiction} ${n.platform} ${n.thresholds} ${(n.tags || []).join(' ')} ${n.summary}`);
+            totalLen += toks.length;
+            const tf = {};
+            toks.forEach((t) => { tf[t] = (tf[t] || 0) + 1; });
+            Object.keys(tf).forEach((t) => { docFreq[t] = (docFreq[t] || 0) + 1; });
+            return { raw: n, tf, len: toks.length, vec: computeConceptVector(toks) };
+          });
+          avgDocLen = totalLen / Math.max(1, indexedNodes.length);
+          const pCnt = indexedNodes.filter((d) => Boolean(d.raw.isPortal)).length;
+          const sCnt = indexedNodes.length - pCnt;
+          document.getElementById('tab-search').textContent = `1. Hybrid RAG Portal Search (${pCnt} Portals)`;
+          document.getElementById('tab-statutes').textContent = `5. Statutes & OSINT Deck (${sCnt})`;
+          document.getElementById('saved-filter-btn').textContent = `Saved (${savedSet.size})`;
+          runHybridSearch();
+          renderStatutes();
+          renderCrosswalk(ALL_CROSSWALK);
+          renderGates(data.readinessGates || []);
+        });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

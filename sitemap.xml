@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.webcognita.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.webcognita.com/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.webcognita.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webcognita.com/"/>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/capabilities-statement.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/govcon-radar/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/cac-readiness/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/principal-qualifications.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/origin-story.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.webcognita.com/origin-story.html"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.webcognita.com/origin-story.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webcognita.com/origin-story.html"/>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/accessibility.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/docs/Webcognita_LLC_AI_IVV_GoLive_Certificate_Specimen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/docs/Webcognita_LLC_PDFUA1_M365_Fleet_Ledger_Specimen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/docs/Webcognita_LLC_Canvas_IMSCC_Remediation_Specimen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/docs/Webcognita_LLC_GovEdu_Web_WCAG22AA_Sprint_Specimen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/docs/Webcognita_LLC_Food_Informatics_Reformulation_Specimen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/docs/Webcognita_LLC_Sovereign_Hybrid_RAG_Acceptance_Specimen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/contact.html</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webcognita.com/support/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.webcognita.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.webcognita.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webcognita.com/support/"/>
+  </url>
+</urlset>

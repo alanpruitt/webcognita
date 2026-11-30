@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Webcognita LLC Changelog &amp; Release Notes (founded by Alan Pruitt). Transparent tracking of S-A-R v2.2 upgrades, Curriculum-as-Code &amp; Compliance-as-Code deployments, DOM GraphRAG, and WCAG 2.2 AA (9:1) releases.">
+    <meta name="author" content="Alan Pruitt">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://www.webcognita.com/changelog.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230B192C'/></svg>">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="alternate" type="text/plain" title="Webcognita LLC | LLMs.txt Capabilities Index" href="https://www.webcognita.com/llms.txt">
+    <!-- Unified Open Graph & Twitter Card Suite (layouts/partials/meta-og-webcognita.html) -->
+    <meta property="og:title" content="Changelog &amp; Release Notes | Webcognita LLC — Alan Pruitt">
+    <meta property="og:description" content="Webcognita LLC Changelog &amp; Release Notes (founded by Alan Pruitt). Transparent tracking of S-A-R v2.2 upgrades, Curriculum-as-Code &amp; Compliance-as-Code deployments, DOM GraphRAG, and WCAG 2.2 AA (9:1) releases.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.webcognita.com/changelog.html">
+    <meta property="og:site_name" content="Webcognita LLC — AI Consulting &amp; EdTech Architecture">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://www.webcognita.com/assets/og-preview.png">
+    <meta property="og:image:secure_url" content="https://www.webcognita.com/assets/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Webcognita LLC (100% Veteran-Owned) — AI Consulting, Digital Accessibility Governance &amp; Curriculum-as-Code Architecture">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Changelog &amp; Release Notes | Webcognita LLC — Alan Pruitt">
+    <meta name="twitter:description" content="Webcognita LLC Changelog &amp; Release Notes (founded by Alan Pruitt). Transparent tracking of S-A-R v2.2 upgrades, Curriculum-as-Code &amp; Compliance-as-Code deployments, DOM GraphRAG, and WCAG 2.2 AA (9:1) releases.">
+    <meta name="twitter:image" content="https://www.webcognita.com/assets/og-preview.png">
+    <meta name="twitter:image:alt" content="Webcognita LLC (100% Veteran-Owned) — AI Consulting, Digital Accessibility Governance &amp; Curriculum-as-Code Architecture">
+    <title>Changelog &amp; Release Notes | Webcognita LLC — Alan Pruitt</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-primary: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --bg-box: #E8EEF5;
+            --text-main: #0B1D3A;
+            --text-sub: #1A365D;
+            --accent-navy: #0B1D3A;
+            --accent-blue: #1A365D;
+            --border-color: #CBD5E1;
+            --max-width: 680px;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+        .container { width: 100%; max-width: var(--max-width); margin: 0 auto; }
+        html[lang="en"] [lang="es"] { display: none !important; }
+        html[lang="es"] [lang="en"] { display: none !important; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .lang-switch { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+        .lang-btn {
+            background-color: var(--bg-card); color: var(--accent-navy); border: 2px solid var(--accent-navy);
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+        }
+        .lang-btn.active { background-color: var(--accent-navy); color: #FFFFFF; }
+        .card {
+            background-color: var(--bg-card); border: 2px solid var(--accent-navy); border-radius: 12px;
+            padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(11, 29, 58, 0.06);
+        }
+        h2 { color: var(--accent-navy); font-size: 1.25rem; border-bottom: 2px solid var(--accent-navy); padding-bottom: 6px; margin-bottom: 16px; text-transform: uppercase; }
+        .release-entry { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+        .release-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .release-date { font-size: 0.85rem; font-weight: 700; color: var(--accent-blue); background: var(--bg-box); display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+        h3 { color: var(--accent-navy); font-size: 1.05rem; margin-bottom: 6px; }
+        p, ul { font-size: 0.95rem; color: var(--text-sub); margin-bottom: 8px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        .back-link { display: inline-block; margin-top: 16px; color: var(--accent-navy); font-weight: 700; text-decoration: underline; }
+        footer { text-align: center; padding: 20px 0; color: var(--text-sub); font-size: 0.85rem; font-weight: 600; border-top: 2px solid var(--border-color); margin-top: 24px; }
+        footer a {
+            color: var(--accent-navy);
+            text-decoration: underline;
+            display: inline-flex;
+            min-width: 44px;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Organization",
+    "ProfessionalService"
+  ],
+  "@id": "https://www.webcognita.com/#organization",
+  "name": "Webcognita LLC",
+  "legalName": "WEBCOGNITA LLC",
+  "url": "https://www.webcognita.com/",
+  "logo": "https://www.webcognita.com/assets/og-preview.png",
+  "image": "https://www.webcognita.com/assets/og-preview.png",
+  "foundingDate": "2011-08-23",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://alanpruitt.com/#person",
+    "name": "Alan Pruitt",
+    "url": "https://alanpruitt.com/"
+  },
+  "taxID": "81-0809739",
+  "naics": "541511",
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "SAM.gov UEI",
+      "value": "EZ34U9KNJA17"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "CAGE/NCAGE",
+      "value": "4ZCN6"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "EIN",
+      "value": "81-0809739"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "AZ ACC Business ID",
+      "value": "L17046120"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1906 S 6th Ave",
+    "addressLocality": "Yuma",
+    "addressRegion": "AZ",
+    "postalCode": "85364",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "United States and cross-border educational institutions"
+    },
+    "US",
+    "US-AZ",
+    "US-CA",
+    "MX"
+  ],
+  "description": "Specializing in educational technology architecture, AI consulting, digital accessibility governance, and Curriculum-as-Code pipelines.",
+  "knowsAbout": [
+    "WCAG 2.2 AA Compliance",
+    "FERPA & Institutional Compliance",
+    "Zero-Retention AI Architecture",
+    "EdTech Systems Integration",
+    "Curriculum-as-Code (S-A-R Standard v2.2)",
+    "U.S. DOL ETA TEN No. 07-25 AI Literacy Framework",
+    "Air-Gapped Sovereign Apple Silicon Edge AI (Ollama / Gemma / Carbon 4)"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/146998407/",
+    "https://alanpruitt.com/",
+    "https://www.linkedin.com/in/alanpruitt/",
+    "https://alanpruitt.substack.com/",
+    "https://substack.com/@alanpruitt/",
+    "https://github.com/alanpruitt"
+  ]
+}
+</script>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-switch" aria-label="Language selection">
+            <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
+            <button class="lang-btn" id="btn-es" onclick="setLanguage('es')">Español</button>
+        </div>
+
+        <main class="card">
+            <div lang="en">
+                <h1 class="sr-only">Changelog - Webcognita LLC</h1>
+                <h2>Release Notes &amp; Changelog</h2>
+
+                <div class="release-entry">
+                    <span class="release-date">November 17, 2026 — v2.8.1</span>
+                    <h3>Release 2.8.1 — Official U.S. SAM.gov &amp; DLA CAGE 4ZCN6 Entity Activation (Active through 2027-11-08)</h3>
+                    <ul>
+                        <li><strong>Active U.S. SAM.gov &amp; DLA CAGE Standing:</strong> Verified official activation of <code>WEBCOGNITA LLC</code> in the U.S. System for Award Management (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>DLA CAGE/NCAGE: 4ZCN6</code> &bull; Annual Renewal Date: <code>2027-11-08</code>), synchronized across the 1-page Tagged Federal Capabilities Statement PDF, JSON-LD <code>Organization</code> graphs, and <a href="https://www.webcognita.com/llms.txt">llms.txt</a>.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">November 15, 2026 — v2.8.0</span>
+                    <h3>Release 2.8.0 — Enterprise-Grade Sovereign Hybrid RAG &amp; Zero-Residue Security ($0 New Hardware CAPEX)</h3>
+                    <ul>
+                        <li><strong>Sovereign Hybrid RAG Edge AI Use Case, 4-Plane Installable PWA (<a href="https://hybrid-rag.dev/">hybrid-rag.dev</a>) &amp; Canonical Workbench (<a href="https://www.webcognita.com/#sovereign-hybrid-rag">NAICS 541512 / PSC DJ01, R425</a> &bull; <a href="https://alanpruitt.com/hybrid-rag/">alanpruitt.com/hybrid-rag/</a>):</strong> Published bilingual (<code>EN</code> / <code>ES</code>) reference architecture, consulting intake, and live 4-plane installable desktop &amp; mobile PWA (<code>980</code> open <code>W3C PROV-O</code> <code>SHA-256</code> SSoT nodes + visual provenance inspector + zero-egress <code>127.0.0.1:8766</code> / WireGuard <code>View in RAM</code> HQ bridge via RFC 3986 fragment tokens + offline Airplane-Mode <code>WCGVLT01</code> <code>AES-256-GCM</code> cross-border Travel Vault with 1-tap <code>Border Lock</code>) for deploying dual-index local document retrieval (<code>SQLite FTS5 BM25</code> + <code>768-dim</code> local embeddings + <code>Reciprocal Rank Fusion</code> via Apache 2.0 <code>Ollama</code>) on existing off-the-shelf Apple Silicon workstations, smartphones, and multifunction office scanners at <strong>$0 new hardware CAPEX and $0/month SaaS lock-in</strong>.</li>
+                        <li><strong>Zero-Residue Cryptographic Security &amp; Driverless Capture:</strong> Documented client-side <code>PBKDF2-HMAC-SHA256</code> (<code>600,000</code> iterations) + authenticated <code>NIST AES-256-GCM</code> vaulting with bit-for-bit <code>SHA-256</code> verification, zero plaintext staging residue, open-standard <code>HTTPS eSCL</code> / <code>TLS</code> document ingestion, and <code>40 Gb/s</code> local Thunderbolt mesh interoperability.</li>
+                        <li><strong>Structured Data, Principal Education &amp; AEO Synchronization:</strong> Updated <code>Schema.org/OfferCatalog</code> &amp; <code>Person.alumniOf</code> / <code>hasCredential</code> JSON-LD (adding Principal&rsquo;s 2017&ndash;2018 <em>Executive Certificate in Non-Profit/Public/Organizational Management</em> at <em>Thunderbird School of Global Management, Phoenix, AZ</em> and national <em>Team RWB Eagle Leader Fellowship [ELF]</em> scholarship across the 2-page Principal CV, 1-page Capabilities Statement, Origin Story, and Contracting Vault), NAICS 541512 capability matrices, and <a href="https://www.webcognita.com/llms.txt">llms.txt</a> under strict WCAG 2.2 AA (9:1 Double-Contrast Guard) and <code>13 CFR Part 128</code> hygiene.</li>
+                        <li><strong>Google Cloud Launchpad for Veterans Peer Practitioner Recognition (Nov. 15, 2026):</strong> Logged verbatim practitioner feedback from <strong>P.H., Director of Google Cloud Learning at ROI Training</strong>, in the <em>Google Cloud Launchpad for Veterans</em> LinkedIn group recognizing Webcognita&rsquo;s end-to-end <code>$0-CAPEX</code> COTS Sovereign Hybrid RAG deployment (<a href="https://hybrid-rag.dev/">hybrid-rag.dev</a>): <em>&ldquo;Semper Fi, Alan. Building it yourself end to end is the best way to learn RAG, and doing it over a weekend on gear you already had is impressive. Thanks for sharing it with the group.&rdquo;</em> (November 15, 2026).</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">November 13, 2026 — v2.7.0</span>
+                    <h3>Release 2.7.0 — GAIL 2026 4-Tier Workforce PWA (gail2026.dev), Origin White Paper &amp; Contracting Vault</h3>
+                    <ul>
+                        <li><strong>GAIL 2026 Frontier AI Leader &amp; Workforce Readiness PWA (<a href="https://gail2026.dev">gail2026.dev</a>):</strong> Launched our 9th sovereign zero-login PWA (NAICS 541511; hydrated from canonical SSoT <a href="https://alanpruitt.com/gail2026/">alanpruitt.com/gail2026/</a>) featuring 7 accessible modes, W3C SKOS bilingual ontology, 4-Tier LRMI alignment (<code>US-DOL-TEN-07-25</code>, <code>NSF-TECHACCESS-AI-READY-2026</code>, <code>HLC ILOs</code>, and 50-state K&ndash;16 bridge re-compilation), and W3C PROV-O SHA-256 readiness receipts.</li>
+                        <li><strong>Curriculum-as-Code Origin White Paper (<code>S-A-R-v2.2-ORIGIN</code>):</strong> Published <a href="https://alanpruitt.com/curriculum-as-code/">From Infrastructure Automation to Clinical Pedagogy (2018&ndash;2026)</a> (<a href="https://doi.org/10.5281/zenodo.24170270">DOI: 10.5281/zenodo.24170270</a> &bull; <a href="https://orcid.org/0009-0002-5038-7111">ORCID: 0009-0002-5038-7111</a>).</li>
+                        <li><strong>Federal Procurement, Contracting Data Room &amp; 13 CFR Part 128 Hygiene:</strong> Deployed client-side AES-256-GCM Contracting Vault (<a href="https://www.webcognita.com/vault/">webcognita.com/vault/</a>), recompiled 1-page Tagged Capabilities Statement and 2-page ATS Principal CV PDFs, and verified SAM.gov IRS TIN validation (<code>UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code>).</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">November 7, 2026 — v2.6.0</span>
+                    <h3>Release 2.6.0 — NSF AI-Ready America Alignment, Dual-Namespace OER Datasets &amp; GSC Canonical Hardening</h3>
+                    <ul>
+                        <li><strong>NSF TechAccess: AI-Ready America &amp; AWC AI Symposium Alignment:</strong> Integrated Non-Competing 50-State Enabling Partner verification for NSF TechAccess: AI-Ready America and the Arizona Western College Southwest Arizona AI Symposium.</li>
+                        <li><strong>Dual-Namespace OER Course Datasets (KIN / HLTH):</strong> Published 5 Schema.org <code>Dataset</code> + <code>Course</code> + <code>Syllabus</code> + 4-Tier <code>educationalAlignment</code> packages and 10 open-source <code>.zip</code> archives.</li>
+                        <li><strong>Canonical Crawl &amp; Dataset Indexing Hardening:</strong> Enforced absolute canonical URLs across all pages, added complete Schema.org <code>Dataset</code> metadata on <code>Person.subjectOf</code>, and optimized XML sitemap crawl budget.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">November 1, 2026 — v2.5.0</span>
+                    <h3>Release 2.5.0 — S-A-R v2.2 Sovereign GraphRAG, W3C PROV-O &amp; Compliance-as-Code</h3>
+                    <ul>
+                        <li><strong>Sovereign Knowledge Graph &amp; Compliance-as-Code (NAICS 541511 / 541512):</strong> Integrated 3,265-node DOM GraphRAG pedagogical graph, W3C PROV-O cryptographic provenance receipts, W3C SKOS Norte&ntilde;o-Spanish clinical ontologies, and Born-Accessible 9:1 4D XAI Radar Scorecards.</li>
+                        <li><strong>Master Research Log Observatory &amp; 7 Architecture Compendia:</strong> Linked the 91-entry longitudinal Master Research Log Observatory (<a href="https://alanpruitt.com/research-log/">alanpruitt.com/research-log/</a>) and 7-publication Architecture Briefs shelf.</li>
+                        <li><strong>AEO &amp; Agentic Discovery Hardening:</strong> Fixed XML sitemap schema namespace, added explicit AI search/coding crawler permissions in <code>robots.txt</code>, self-hosted <code>assets/og-preview.png</code> (1200x630, 17.4:1 contrast), and linked <code>llms.txt</code> in global footer navigation.</li>
+                    </ul>
+                </div>
+                
+                <div class="release-entry">
+                    <span class="release-date">August 28, 2026 — v2.4.0</span>
+                    <h3>Release 2.4.0 — August 2026</h3>
+                    <ul>
+                        <li><strong>Institutional Service Matrix:</strong> Deployed semantic, WCAG 2.2 AA compliant scope comparison grids.</li>
+                        <li><strong>Direct Advisory Channels:</strong> Migrated from external third-party form widgets to zero-dependency direct consultation routing.</li>
+                        <li><strong>Governance Unification:</strong> Integrated formal Accessibility Conformance, Terms of Service, and Zero-Tracking Privacy declarations.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">August 18, 2026 — v1.2.0</span>
+                    <h3>Core Infrastructure &amp; Logo Scaling Optimization</h3>
+                    <ul>
+                        <li>Constrained SVG vector logo container width to prevent over-scaling on mobile viewports.</li>
+                        <li>Deployed bilingual Terms of Service and Privacy Policy compliance endpoints for Stripe checkout integration.</li>
+                        <li>Achieved verified 100/100/100/100 Lighthouse performance metrics across mobile and desktop.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">August 15, 2026 — v1.0.0</span>
+                    <h3>Initial Federal Capabilities Web Portal Deployment</h3>
+                    <ul>
+                        <li>Launched v1.0.0 of the bilingual <code>webcognita.com</code> federal capabilities web portal for Webcognita LLC (organized August 23, 2011; AZ ACC #L17046120) featuring VOSB procurement identifiers and NAICS codes.</li>
+                        <li>Integrated client-side English/Spanish language switcher with localStorage persistence.</li>
+                    </ul>
+                </div>
+
+                <a href="https://www.webcognita.com/" class="back-link">← Return to Webcognita Home</a>
+            </div>
+
+            <div lang="es">
+                <h1 class="sr-only">Historial de Cambios - Webcognita LLC</h1>
+                <h2>Notas de Versión e Historial</h2>
+
+                <div class="release-entry">
+                    <span class="release-date">17 de noviembre de 2026 — v2.8.1</span>
+                    <h3>Versión 2.8.1 — Activación Oficial en SAM.gov y Código DLA CAGE 4ZCN6 (Vigente hasta 2027-11-08)</h3>
+                    <ul>
+                        <li><strong>Registro Federal SAM.gov y DLA CAGE Activo:</strong> Confirmación oficial de estatus activo para <code>WEBCOGNITA LLC</code> en el Sistema para la Administración de Adjudicaciones de EE. UU. (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>DLA CAGE/NCAGE: 4ZCN6</code> &bull; Fecha de renovación anual: <code>2027-11-08</code>), sincronizado en el PDF etiquetado de Capacidades Federales, grafos JSON-LD y <a href="https://www.webcognita.com/llms.txt">llms.txt</a>.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">15 de noviembre de 2026 — v2.8.0</span>
+                    <h3>Versión 2.8.0 — RAG Híbrido Soberano y Seguridad de Cero Residuo ($0 CAPEX en Hardware)</h3>
+                    <ul>
+                        <li><strong>Caso Edge AI de RAG Híbrido Soberano, PWA Instalable de 4 Planos (<a href="https://hybrid-rag.dev/">hybrid-rag.dev</a>) y Mesa SSoT Canónica (<a href="https://www.webcognita.com/#sovereign-hybrid-rag">NAICS 541512 / PSC DJ01, R425</a> &bull; <a href="https://alanpruitt.com/hybrid-rag/">alanpruitt.com/hybrid-rag/</a>):</strong> Publicación bilingüe (<code>EN</code> / <code>ES</code>) de la arquitectura de referencia, consultoría y PWA instalable de 4 planos para escritorio y teléfono (<code>980</code> nodos abiertos con recibos <code>W3C PROV-O</code> <code>SHA-256</code> + inspector visual + puente local <code>127.0.0.1:8766</code> / WireGuard <code>View in RAM</code> vía llaves efímeras RFC 3986 + bóveda móvil transfronteriza sin laptop <code>WCGVLT01</code> <code>AES-256-GCM</code> en Modo Avión con <code>Bloqueo Fronterizo</code> en 1 toque) para desplegar búsqueda híbrida local (<code>SQLite FTS5 BM25</code> + vectores de <code>768 dim</code> + <code>Reciprocal Rank Fusion</code> vía <code>Ollama</code> Apache 2.0) sobre estaciones Apple Silicon, teléfonos y escáneres multifuncionales existentes con <strong>$0 en nuevo CAPEX de hardware y $0/mes en rentas SaaS</strong>.</li>
+                        <li><strong>Seguridad Criptográfica de Cero Residuo y Captura Sin Controladores:</strong> Integración de bóveda <code>PBKDF2-HMAC-SHA256</code> (<code>600,000</code> iteraciones) + <code>NIST AES-256-GCM</code> verificada por <code>SHA-256</code> sin archivos temporales en texto plano, captura abierta <code>HTTPS eSCL</code> / <code>TLS</code> y enlace local Thunderbolt de <code>40 Gb/s</code>.</li>
+                        <li><strong>Sincronización JSON-LD, Credenciales Ejecutivas y AEO:</strong> Actualización de <code>Schema.org/OfferCatalog</code> y <code>Person.alumniOf</code> / <code>hasCredential</code> JSON-LD (incorporando el <em>Certificado Ejecutivo en Gestión de Organizaciones Públicas, Sin Fines de Lucro y Organizacional</em> 2017&ndash;2018 en <em>Thunderbird School of Global Management, Phoenix, AZ</em> y la beca nacional de liderazgo <em>Team RWB Eagle Leader Fellowship [ELF]</em> en el CV Principal de 2 páginas, Declaración de Capacidades de 1 página, Historia de Origen y Bóveda Criptográfica), matrices NAICS 541512 y <a href="https://www.webcognita.com/llms.txt">llms.txt</a> bajo contraste estricto WCAG 2.2 AA (9:1) e higiene regulatoria <code>13 CFR Parte 128</code>.</li>
+                        <li><strong>Reconocimiento entre Colegas en Google Cloud Launchpad for Veterans (15 nov. 2026):</strong> Registro textual de la retroalimentación de <strong>P.H., Director of Google Cloud Learning at ROI Training</strong>, en el grupo de LinkedIn <em>Google Cloud Launchpad for Veterans</em> destacando la arquitectura integral de RAG Híbrido Soberano con <code>$0 CAPEX</code> sobre hardware COTS existente (<a href="https://hybrid-rag.dev/">hybrid-rag.dev</a>): <em>&ldquo;Semper Fi, Alan. Building it yourself end to end is the best way to learn RAG, and doing it over a weekend on gear you already had is impressive. Thanks for sharing it with the group.&rdquo;</em> (15 de noviembre de 2026).</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">13 de noviembre de 2026 — v2.7.0</span>
+                    <h3>Versión 2.7.0 — PWA Laboral de 4 Niveles GAIL 2026 (gail2026.dev), Documento de Origen y Bóveda Criptográfica</h3>
+                    <ul>
+                        <li><strong>GAIL 2026 Frontier AI Leader PWA (<a href="https://gail2026.dev">gail2026.dev</a>):</strong> Lanzamiento de nuestra novena aplicación PWA soberana sin login (NAICS 541511; sincronizada desde <a href="https://alanpruitt.com/es/gail2026/">alanpruitt.com/es/gail2026/</a>) con 7 modos accesibles, ontología bilingüe W3C SKOS, alineación LRMI de 4 niveles (<code>US-DOL-TEN-07-25</code>, <code>NSF-TECHACCESS-AI-READY-2026</code>, <code>HLC ILOs</code> y puente K&ndash;16 para los 50 estados) y recibos criptográficos W3C PROV-O SHA-256.</li>
+                        <li><strong>Documento Técnico de Origen (<code>S-A-R-v2.2-ORIGIN</code>):</strong> Publicación de <a href="https://alanpruitt.com/curriculum-as-code/">From Infrastructure Automation to Clinical Pedagogy (2018&ndash;2026)</a> (<a href="https://doi.org/10.5281/zenodo.24170270">DOI: 10.5281/zenodo.24170270</a> &bull; <a href="https://orcid.org/0009-0002-5038-7111">ORCID: 0009-0002-5038-7111</a>).</li>
+                        <li><strong>Contratación Federal, Bóveda AES-256-GCM e Higiene 13 CFR Parte 128:</strong> Despliegue de la bóveda criptográfica (<a href="https://www.webcognita.com/vault/">webcognita.com/vault/</a>), recompilación de PDFs etiquetados (Capabilities Statement y CV Principal) y validación fiscal IRS TIN en SAM.gov (<code>UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code>).</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">7 de noviembre de 2026 — v2.6.0</span>
+                    <h3>Versión 2.6.0 — Alineación NSF AI-Ready America, Datasets OER de Doble Espacio de Nombres y Endurecimiento Canónico</h3>
+                    <ul>
+                        <li><strong>NSF TechAccess: AI-Ready America y Simposio de IA de AWC:</strong> Integración del posicionamiento como recurso habilitador no competitivo para los 50 estados y el Simposio de IA del Suroeste de Arizona en Arizona Western College.</li>
+                        <li><strong>Datasets OER de Doble Espacio de Nombres (KIN / HLTH):</strong> Publicación de 5 bloques Schema.org <code>Dataset</code> + <code>Course</code> + <code>Syllabus</code> + <code>educationalAlignment</code> de 4 niveles y 10 paquetes <code>.zip</code> abiertos.</li>
+                        <li><strong>Endurecimiento de Indexación y URLs Canónicas:</strong> Aplicación de enlaces canónicos absolutos en todas las páginas, metadatos completos en <code>Person.subjectOf</code> y optimización del presupuesto de rastreo en <code>sitemap.xml</code>.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">1 de noviembre de 2026 — v2.5.0</span>
+                    <h3>Versión 2.5.0 — S-A-R v2.2 GraphRAG Soberano, W3C PROV-O y Cumplimiento como Código</h3>
+                    <ul>
+                        <li><strong>Grafo de Conocimiento Soberano y Cumplimiento como Código (NAICS 541511 / 541512):</strong> Integración del grafo pedagógico DOM GraphRAG de 3,265 nodos, recibos criptográficos de procedencia W3C PROV-O, ontologías clínicas bilingües W3C SKOS (español norteño) y tarjetas radar XAI 4D con contraste 9:1.</li>
+                        <li><strong>Observatorio del Registro Maestro de Investigación y 7 Compendios:</strong> Enlace directo al Observatorio del Registro Maestro de Investigación de 91 entradas (<a href="https://alanpruitt.com/research-log/">alanpruitt.com/research-log/</a>) y a los 7 documentos técnicos de arquitectura.</li>
+                        <li><strong>Endurecimiento AEO y Descubrimiento Agéntico:</strong> Corrección del espacio de nombres XML en <code>sitemap.xml</code>, reglas explícitas para rastreadores de IA en <code>robots.txt</code>, imagen <code>assets/og-preview.png</code> auto-alojada (1200x630, contraste 17.4:1) y enlace a <code>llms.txt</code> en el pie de página.</li>
+                    </ul>
+                </div>
+                
+                <div class="release-entry">
+                    <span class="release-date">28 de agosto de 2026 — v2.4.0</span>
+                    <h3>Versión 2.4.0 — Agosto 2026</h3>
+                    <ul>
+                        <li><strong>Matriz de Servicios Institucionales:</strong> Despliegue de tablas semánticas conformes con WCAG 2.2 AA.</li>
+                        <li><strong>Canales Directos de Consulta:</strong> Migración a rutas directas de correo sin dependencias externas de JavaScript.</li>
+                        <li><strong>Gobernanza Unificada:</strong> Declaraciones formales de accesibilidad, términos de servicio y privacidad sin rastreo.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">18 de agosto de 2026 — v1.2.0</span>
+                    <h3>Optimización de Infraestructura y Logotipo</h3>
+                    <ul>
+                        <li>Se ajustó el contenedor del logotipo SVG para evitar sobre-escalado en dispositivos móviles.</li>
+                        <li>Se desplegaron los Términos de Servicio y la Política de Privacidad bilingües para las pasarelas de pago Stripe.</li>
+                        <li>Se alcanzaron métricas perfectas de 100/100/100/100 en Lighthouse.</li>
+                    </ul>
+                </div>
+
+                <div class="release-entry">
+                    <span class="release-date">15 de agosto de 2026 — v1.0.0</span>
+                    <h3>Despliegue Inicial de Capacidades</h3>
+                    <ul>
+                        <li>Lanzamiento del portal de capacidades de Webcognita LLC con datos federales VOSB y códigos NAICS.</li>
+                        <li>Integración de selector de idioma inglés/español con persistencia local.</li>
+                    </ul>
+                </div>
+
+                <a href="https://www.webcognita.com/" class="back-link">← Volver al Inicio de Webcognita</a>
+            </div>
+        </main>
+
+                <!-- Corporate Footer (3-Column Responsive Layout, WCAG 2.2 AA 9:1 Contrast) -->
+        <style>
+            .site-footer {
+                margin-top: 3rem;
+                border-top: 1px solid #D1D5DB;
+                background-color: #FFFFFF;
+                color: #0C2340;
+            }
+            .site-footer .footer-container {
+                max-width: 80rem;
+                margin-left: auto;
+                margin-right: auto;
+                padding: 2rem 1rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1.5rem;
+                font-size: 0.875rem;
+                line-height: 1.5;
+                color: #0C2340;
+            }
+            .site-footer .footer-copyright {
+                text-align: center;
+            }
+            .site-footer .footer-copyright p,
+            .site-footer .footer-tagline p {
+                margin: 0;
+            }
+            .site-footer .footer-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                column-gap: 1.5rem;
+                row-gap: 0.5rem;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                font-weight: 600;
+            }
+            .site-footer a {
+                color: #0C2340;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                font-weight: 600;
+            }
+            .site-footer a:hover {
+                color: #940925;
+            }
+            .site-footer a:focus-visible {
+                outline: 2px solid #940925;
+                outline-offset: 2px;
+                border-radius: 2px;
+            }
+            .site-footer .footer-tagline {
+                font-size: 0.75rem;
+                line-height: 1.45;
+                color: #0C2340;
+                text-align: center;
+                max-width: 24rem;
+            }
+            @media (min-width: 768px) {
+                .site-footer .footer-container {
+                    flex-direction: row;
+                    padding-left: 1.5rem;
+                    padding-right: 1.5rem;
+                }
+                .site-footer .footer-copyright {
+                    text-align: left;
+                }
+                .site-footer .footer-tagline {
+                    text-align: right;
+                }
+            }
+        </style>
+        <footer id="site-footer" class="site-footer" aria-label="Company Footer">
+            <div class="footer-container" lang="en">
+                <div class="footer-copyright">
+                    <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). All rights reserved.</p>
+                    <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">NAICS 541511, 541512, 541715, 611710, 541690</p>
+                </div>
+
+                <nav class="footer-nav" aria-label="Corporate Footer Navigation">
+                    <ul>
+                        <li><a href="https://www.webcognita.com/govcon-radar/" style="min-block-size: 44px; display: inline-flex; align-items: center;">GovCon Radar</a></li>
+                        <li>
+                            <a href="privacy/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a href="terms/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">Terms of Service</a>
+                        </li>
+                        <li>
+                            <a href="https://alanpruitt.com/dpa/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">DPA</a>
+                        </li>
+                        <li>
+                            <a href="https://alanpruitt.com/ip-oer/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">IP &amp; OER</a>
+                        </li>
+                        <li>
+                            <a href="accessibility.html" style="min-height: 44px; display: inline-flex; align-items: center;">Accessibility</a>
+                        </li>
+                        <li>
+                            <a href="contact.html" style="min-height: 44px; display: inline-flex; align-items: center;">Contact</a>
+                        </li>
+                        <li>
+                            <a href="sitemap.xml" style="min-height: 44px; display: inline-flex; align-items: center;">Sitemap</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="footer-tagline">
+                    <p>Powered by Curriculum-as-Code &bull; Professional AI Consulting &amp; Institutional EdTech Architecture.</p>
+                </div>
+            </div>
+
+            <div class="footer-container" lang="es">
+                <div class="footer-copyright">
+                    <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). Todos los derechos reservados.</p>
+                    <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">NAICS 541511, 541512, 541715, 611710, 541690</p>
+                </div>
+
+                <nav class="footer-nav" aria-label="Navegación corporativa del pie de página">
+                    <ul>
+                        <li><a href="https://www.webcognita.com/govcon-radar/" style="min-block-size: 44px; display: inline-flex; align-items: center;">Radar GovCon</a></li>
+                        <li>
+                            <a href="privacy/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">Política de Privacidad</a>
+                        </li>
+                        <li>
+                            <a href="terms/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">Términos de Servicio</a>
+                        </li>
+                        <li>
+                            <a href="https://alanpruitt.com/es/dpa/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">DPA</a>
+                        </li>
+                        <li>
+                            <a href="https://alanpruitt.com/es/ip-oer/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">IP y OER</a>
+                        </li>
+                        <li>
+                            <a href="accessibility.html" style="min-height: 44px; display: inline-flex; align-items: center;">Accesibilidad</a>
+                        </li>
+                        <li>
+                            <a href="contact.html" style="min-height: 44px; display: inline-flex; align-items: center;">Contacto</a>
+                        </li>
+                        <li>
+                            <a href="sitemap.xml" style="min-height: 44px; display: inline-flex; align-items: center;">Sitemap</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="footer-tagline">
+                    <p>Impulsado por Curriculum-as-Code &bull; Consultoría Profesional de IA y Arquitectura EdTech Institucional.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function setLanguage(lang) {
+            const btnEn = document.getElementById('btn-en');
+            const btnEs = document.getElementById('btn-es');
+            if (lang === 'es') {
+                document.documentElement.lang = 'es';
+                btnEs.classList.add('active'); btnEn.classList.remove('active');
+                localStorage.setItem('webcognita_lang', 'es');
+            } else {
+                document.documentElement.lang = 'en';
+                btnEn.classList.add('active'); btnEs.classList.remove('active');
+                localStorage.setItem('webcognita_lang', 'en');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage(localStorage.getItem('webcognita_lang') || 'en');
+        });
+    </script>
+</body>
+</html>
