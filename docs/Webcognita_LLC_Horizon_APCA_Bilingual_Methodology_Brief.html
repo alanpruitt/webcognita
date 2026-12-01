@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webcognita Horizon Methodology Brief: Mathematical WCAG 3.0 APCA &amp; Bilingual (en-US / es-MX) Screen-Reader Auditing | Webcognita LLC</title>
+  <!-- BEGIN WCG-AI-SEARCH-HEAD -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Technical Methodology Brief (S-A-R-v2.2-HORIZON): Deterministic W3C WCAG 3.0 APCA (SAPC-4g Lc) mathematical perceptual contrast auditing and WCAG 3.1.2 bilingual (en-US / es-MX) screen-reader phonetic remediation.">
+  <link rel="canonical" href="https://www.webcognita.com/docs/Webcognita_LLC_Horizon_APCA_Bilingual_Methodology_Brief.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://www.webcognita.com/docs/Webcognita_LLC_Horizon_APCA_Bilingual_Methodology_Brief.html#article",
+    "headline": "Webcognita Horizon Methodology Brief: Mathematical WCAG 3.0 APCA & Bilingual (en-US / es-MX) Screen-Reader Auditing",
+    "description": "Pure-software forensic auditing, custom file remediation, advisory playbooks, and live staff training methodology uniting W3C WCAG 3.0 APCA Lightness Contrast (Lc) and bilingual Spanish screen-reader phonetics.",
+    "url": "https://www.webcognita.com/docs/Webcognita_LLC_Horizon_APCA_Bilingual_Methodology_Brief.html",
+    "inLanguage": "en-US",
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30",
+    "author": {
+      "@type": "Person",
+      "name": "Alan Pruitt, B.S.",
+      "jobTitle": "Founder & Managing Principal",
+      "url": "https://alanpruitt.com/",
+      "sameAs": [
+        "https://orcid.org/0009-0002-5038-7111",
+        "https://me.developers.google.com/u/alanpruitt",
+        "https://www.linkedin.com/in/alanpruitt/"
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.webcognita.com/#organization",
+      "name": "Webcognita LLC",
+      "url": "https://www.webcognita.com/",
+      "identifier": "SAM.gov UEI: EZ34U9KNJA17 | CAGE: 4ZCN6"
+    },
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://www.webcognita.com/docs/Webcognita_LLC_Horizon_APCA_Bilingual_Methodology_Brief.pdf",
+      "encodingFormat": "application/pdf",
+      "description": "ISO 14289-1:2014 (PDF/UA-1) verified technical methodology brief (veraPDF 106/106 rules, 0 errors)."
+    }
+  }
+  </script>
+  <!-- END WCG-AI-SEARCH-HEAD -->
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.35in 0.42in;
+    }
+
+    * { box-sizing: border-box; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 999;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid #7A061C;
+      outline-offset: 3px;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      line-height: 1.45;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding: 8px 12px;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .print-btn {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding: 8px 14px;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    main.sheet {
+      max-width: 8.5in;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 2px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 24px 28px;
+      box-shadow: 0 10px 28px rgba(11, 29, 58, 0.14);
+    }
+
+    .doc-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0B1D3A;
+      background-color: #E8EEF5;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #0B1D3A;
+    }
+
+    h1 {
+      margin: 8px 0 4px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      line-height: 1.22;
+    }
+
+    .subtitle {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #1A365D;
+      background-color: #FFFFFF;
+      border-bottom: 3px solid #0B1D3A;
+      padding-bottom: 10px;
+    }
+
+    .callout {
+      background-color: #FAF7F2;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+      border-inline-start: 6px solid #0B1D3A;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.84rem;
+    }
+
+    h2 {
+      margin: 14px 0 6px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+      border-bottom: 1.5px solid #0B1D3A;
+      padding-bottom: 3px;
+    }
+
+    p, li {
+      font-size: 0.84rem;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin: 8px 0 12px;
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border: 1.5px solid #0B1D3A;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+    }
+
+    th, td {
+      border: 1px solid #0B1D3A;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      font-weight: 900;
+    }
+
+    tbody th {
+      font-weight: 800;
+      width: 24%;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background-color: #E8EEF5;
+      color: #0B1D3A;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 2px solid #0B1D3A;
+      font-size: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: #0B1D3A;
+      background-color: #FFFFFF;
+    }
+
+    @media (forced-colors: active) {
+      main.sheet, .toolbar, .callout, table, th, td {
+        border-color: CanvasText;
+      }
+      :where(a:any-link, button):focus-visible {
+        outline: 3px solid Highlight;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      main.sheet {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <a href="#brief-title" class="skip-link visually-hidden">Skip to Technical Brief</a>
+    <a class="toolbar-link" href="../accessibility.html#commercial-price-schedule">&larr; Back to Webcognita Commercial Schedule</a>
+    <div class="toolbar-actions">
+      <a class="toolbar-link" href="Webcognita_LLC_Horizon_APCA_Bilingual_Methodology_Brief.pdf">Download 106/106 PDF/UA-1 Brief (.pdf)</a>
+      <button type="button" id="print-brief-btn" class="print-btn">Print Methodology Brief</button>
+    </div>
+  </header>
+
+  <main class="sheet" aria-labelledby="brief-title">
+    <span class="doc-kicker">WEBCOGNITA LLC &bull; TECHNICAL METHODOLOGY BRIEF (S-A-R-v2.2-HORIZON) &bull; ISO 14289-1 PDF/UA-1</span>
+    <h1 id="brief-title" tabindex="-1">Webcognita Horizon: Mathematical WCAG 3.0 APCA &amp; Bilingual (en-US / es-MX) Screen-Reader Auditing</h1>
+    <p class="subtitle">Pure-Software Perceptual Contrast Engineering &amp; Bilingual Phonetic Remediation for Higher Education, Workforce, and Public Agencies</p>
+
+    <div class="callout">
+      <strong>In Plain English (Executive Summary):</strong> Legacy <code>WCAG 2.x</code> <code>4.5:1</code> contrast formulas ignore font weight, stroke width, and polarity, allowing thin gray text onto mobile screens where outdoor glare washes it out. Simultaneously, standard LMS checkers pass unmarked Spanish phrases inside English HTML pages without <code>lang="es-MX"</code> tags, forcing screen readers to pronounce Spanish words with broken English phonetics. <strong>Webcognita Horizon</strong> solves both gaps strictly through <strong>pure-software forensic auditing, custom file remediation, advisory playbooks, and live staff training</strong> with zero campus IT API keys, zero student PII, zero hardware purchases, and zero recurring SaaS fees.
+    </div>
+
+    <h2>1. Mathematical W3C WCAG 3.0 APCA (SAPC-4g) Perceptual Contrast</h2>
+    <p>Across Hispanic-Serving Institutions (HSIs), community colleges, municipal transit systems, agricultural extension programs, and emergency management agencies, mobile users read Canvas LMS modules and public web bulletins outdoors on smartphones. While <code>WCAG 2.2 Level AA</code> mandates a flat <code>4.5:1</code> luminance ratio (for example, <code>#767676</code> on <code>#FFFFFF</code> passes at <code>4.54:1</code>), human visual legibility depends on spatial frequency (font size and stroke weight) and polarity.</p>
+    <p>Webcognita Horizon pairs a <strong>9:1 Double-Contrast Guard</strong> with deterministic <strong>W3C WCAG 3.0 Working Draft Accessible Perceptual Contrast Algorithm (<code>SAPC-4g</code> Lightness Contrast <code>L<sub>c</sub></code>)</strong> AST/CSS computation directly in Python:</p>
+
+    <table>
+      <caption>Webcognita Horizon Deterministic WCAG 3.0 APCA Mathematical Tiers</caption>
+      <thead>
+        <tr>
+          <th scope="col">Horizon APCA Tier</th>
+          <th scope="col">Mathematical L<sub>c</sub> &amp; CSS Threshold</th>
+          <th scope="col">Forensic Audit &amp; Custom Remediation Protocol</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Bronze Tier (Baseline)</th>
+          <td><code>|L<sub>c</sub>| &ge; 60</code> for large/heading text; 100% <code>DOJ ADA Title II</code> (<code>WCAG 2.2 AA</code>) conformance.</td>
+          <td>Automated AST/DOM audit across <code>.html</code>, public URLs, and batch <code>.imscc</code> exports with zero campus IT API tokens.</td>
+        </tr>
+        <tr>
+          <th scope="row">Silver Tier (Body Copy)</th>
+          <td><code>|L<sub>c</sub>| &ge; 75</code> for <code>16px</code> normal weight + Webcognita <code>9:1</code> Double-Contrast Guard.</td>
+          <td>Flags thin sub-threshold CSS pairs (such as <code>#767676</code> @ <code>L<sub>c</sub> 71.6</code>) that pass legacy 4.5:1 checks but fail mobile legibility.</td>
+        </tr>
+        <tr>
+          <th scope="row">Gold Tier (High-Glare Mobile)</th>
+          <td><code>|L<sub>c</sub>| &ge; 90</code> + spatial-frequency font-weight verification (<code>#0B1D3A</code> on <code>#FFFFFF</code> = <code>L<sub>c</sub> +103.6</code>, <code>17.1:1</code>).</td>
+          <td>Custom CSS token remediation verified across desktop/mobile viewports, macOS VoiceOver, and Android TalkBack.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Bilingual (en-US / es-MX) Screen-Reader Phonetics &amp; W3C SKOS Alignment</h2>
+    <p>When bilingual syllabi, workforce training modules, or public health bulletins embed Spanish terminology inside an English <code>&lt;html lang="en"&gt;</code> page without inline language declarations or proper diacritics, assistive screen readers (VoiceOver, NVDA, JAWS, and TalkBack) mispronounce Spanish syllables through English text-to-speech engines:</p>
+    <ul>
+      <li><strong>Automated <code>WCAG 3.1.2</code> Language-Switch &amp; Orthography Remediation:</strong> Scans HTML and <code>.imscc</code> Common Cartridge manifests to inject explicit <code>lang="es-MX"</code> attributes and restore stripped Spanish diacritics (<span lang="es-MX">&aacute;, &eacute;, &iacute;, &oacute;, &uacute;, &ntilde;</span>).</li>
+      <li><strong>Governed <code>W3C SKOS</code> Bilingual Vocabulary (<code>wcg:HorizonBilingualSKOS_v1</code>):</strong> Aligns regional borderland and Mexican Spanish expressions (<span lang="es-MX">calor&oacute;n, prueba del habla, aviso de hervir el agua</span>) to authoritative federal standards (<code>U.S. DOL TEN No. 07-25</code>, <code>42 U.S.C. &sect; 5151</code>, <code>OSHA/NIOSH</code>, and <code>PAGA 2018</code>).</li>
+      <li><strong>Math &amp; Symbol-to-Speech Sanitization:</strong> Converts raw inline LaTeX strings (such as <code>$\ge$</code> or <code>$\text{H}^+$</code>) into natural screen-reader words in English and Spanish (<span lang="es-MX">mayor o igual a, iones de hidr&oacute;geno</span>).</li>
+    </ul>
+
+    <h2>3. Pure Non-Taxable Professional Services Delivery Model</h2>
+    <p>All Webcognita Horizon engagements execute inside an air-gapped local Apple Silicon environment in Yuma, Arizona under five strict professional service lanes: <strong>custom computer programming, forensic auditing, custom file remediation, advisory playbooks, and live staff training</strong> (<code>SKU: WCG-HORIZON-HSI-T1</code> &amp; <code>WCG-HORIZON-ADV-T2</code>). Clients receive ready-to-import remediated files, signed <code>106/106 ISO 14289-1 (PDF/UA-1)</code> Conformance Memoranda, and tailored institutional playbooks with zero student <code>FERPA</code> PII exposure, zero physical hardware dependencies, and zero recurring SaaS lock-in.</p>
+
+    <footer class="doc-footer">
+      <span><strong>Author:</strong> Alan Pruitt, B.S. &bull; Founder &amp; Managing Principal, Webcognita LLC (VOSB &bull; UEI: <code>EZ34U9KNJA17</code> &bull; CAGE: <code>4ZCN6</code>)</span>
+      <span>alan@webcognita.com &bull; webcognita.com/accessibility.html</span>
+    </footer>
+  </main>
+  <script>
+    const printBriefBtn = document.getElementById('print-brief-btn');
+    if (printBriefBtn) {
+      printBriefBtn.addEventListener('click', () => window.print());
+    }
+  </script>
+</body>
+</html>
