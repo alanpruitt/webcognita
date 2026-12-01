@@ -1303,7 +1303,7 @@
     <section class="hero" aria-labelledby="page-title">
       <h1 id="page-title">Federal, Defense &amp; Arizona SLED Hybrid RAG Reference Benchmark</h1>
       <p style="margin: 0;">
-        Engineered by <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; Yuma, AZ) as a zero-egress client-side <strong>Hybrid RAG reference navigator</strong> spanning <strong>25 canonical Federal, Department of Defense, and State of Arizona procurement portals &amp; statutory authorities</strong> (<code>EO 14434</code>, <code>FAR 2.101</code>, <code>FAR 9.104-1</code>, <code>CMMC 2.0 Level 1</code>, <code>DOJ 28 CFR Part 35</code>, and <code>NAICS / NIGP / PSC / GSA SIN</code> crosswalks).
+        Engineered by <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; Yuma, AZ) as a zero-egress client-side <strong>Hybrid RAG reference navigator</strong> spanning <strong>26 canonical Federal, Department of Defense, and State of Arizona procurement portals &amp; statutory authorities</strong> (<code>EO 14434</code>, <code>FAR 2.101</code>, <code>FAR 52.219-2</code> Yuma City LSA, <code>FAR 9.104-1</code>, <code>CMMC 2.0 Level 1</code>, <code>DOJ 28 CFR Part 35</code>, and <code>NAICS / NIGP / PSC / GSA SIN</code> crosswalks).
       </p>
       <div class="plain-callout">
         <strong>In Plain English:</strong> Every search below runs <strong>100% inside your browser using Okapi BM25 lexical ranking fused with semantic concept vectors via Reciprocal Rank Fusion (RRF, k=60)</strong>. Zero queries leave your device and every contrast pair meets or exceeds <code>9:1</code> WCAG 2.2 AA accessibility.
@@ -1315,7 +1315,7 @@
       <button type="button" role="tab" id="tab-router" aria-selected="false" tabindex="-1">2. Threshold &amp; Vehicle Router</button>
       <button type="button" role="tab" id="tab-crosswalk" aria-selected="false" tabindex="-1">3. NAICS / NIGP / PSC / SIN Crosswalk</button>
       <button type="button" role="tab" id="tab-readiness" aria-selected="false" tabindex="-1">4. FAR 9.104-1 &amp; CMMC L1 Self-Check</button>
-      <button type="button" role="tab" id="tab-statutes" aria-selected="false" tabindex="-1">5. Statutes &amp; OSINT Deck (13)</button>
+      <button type="button" role="tab" id="tab-statutes" aria-selected="false" tabindex="-1">5. Statutes &amp; OSINT Deck (14)</button>
       <button type="button" role="tab" id="tab-usaspending" aria-selected="false" tabindex="-1">6. Live USAspending.gov API</button>
     </div>
 
@@ -1326,8 +1326,8 @@
             <div class="control-well">
               <form id="rag-form" class="search-box">
                 <div>
-                  <label for="rag-query" class="field-label">Search All 25 Canonical Benchmark Nodes (12 Core Portals + 13 Statutory &amp; OSINT Reference Cards):</label>
-                  <input id="rag-query" name="q" class="search-input" type="search" placeholder="e.g., SAM.gov, PIEE, CMMC, FAR 2.101, EO 14434, TEN 07-25, Arizona APP, SBIR..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                  <label for="rag-query" class="field-label">Search All 26 Canonical Benchmark Nodes (12 Core Portals + 14 Statutory &amp; OSINT Reference Cards):</label>
+                  <input id="rag-query" name="q" class="search-input" type="search" placeholder="e.g., FAR 52.219-2, LSA, SAM.gov, PIEE, CMMC, FAR 2.101, EO 14434, TEN 07-25, Arizona APP..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
                 </div>
                 <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
                   <button type="submit" class="btn-primary">Run Hybrid RRF</button>
@@ -1338,6 +1338,7 @@
 
             <div class="chip-row" aria-label="Quick Example Queries">
               <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Instant Queries:</span>
+              <button type="button" class="btn-secondary preset-q" data-q="FAR 52.219-2 19.202-3 Labor Surplus Area LSA Yuma City FEMA 26.205 52.226-3 Small Business">Yuma LSA (FAR 52.219-2)</button>
               <button type="button" class="btn-secondary preset-q" data-q="FAR Part 13 Simplified Acquisition 350000 15000 Micro-Purchase Small Business Set-Aside">SAP &amp; Micro-Purchase (FAR 13)</button>
               <button type="button" class="btn-secondary preset-q" data-q="EO 14434 Super Intelligence 15 U.S.C. 9401">EO 14434 Super Intelligence (SI)</button>
               <button type="button" class="btn-secondary preset-q" data-q="TEN 07-25 DOL ETA AI Literacy Framework WIOA">U.S. DOL TEN 07-25</button>
@@ -1448,13 +1449,13 @@
 
       <div role="tabpanel" id="panel-statutes" aria-labelledby="tab-statutes" hidden="until-found">
         <div class="panel-inner">
-          <h2 style="margin-top: 0; color: #0B1D3A;">Statutory Authorities, Cybersecurity Baselines &amp; Federal OSINT Deck (13)</h2>
+          <h2 style="margin-top: 0; color: #0B1D3A;">Statutory Authorities, Cybersecurity Baselines &amp; Federal OSINT Deck (14)</h2>
           <div class="control-well">
             <label for="statutes-filter" class="field-label">Filter Statutory &amp; OSINT Reference Deck:</label>
-            <input id="statutes-filter" class="search-input" type="search" placeholder="e.g., FAR 2.101, 52.204-21, 800-171, EO 14434, TEN 07-25..." autocomplete="off">
+            <input id="statutes-filter" class="search-input" type="search" placeholder="e.g., FAR 52.219-2, LSA, FAR 2.101, 52.204-21, 800-171, EO 14434, TEN 07-25..." autocomplete="off">
           </div>
           <div id="statutes-telemetry" class="telemetry-bar" aria-live="polite">
-            <span>Showing 13 statutory &amp; OSINT reference authorities</span>
+            <span>Showing 14 statutory &amp; OSINT reference authorities</span>
             <span>Included in Tab 1 Global Hybrid Search</span>
           </div>
           <div id="statutes-results" class="cards-grid" aria-live="polite"></div>
@@ -1664,6 +1665,7 @@
         accessibility: ['wcag', 'section', '508', 'ada', 'title', 'ii', '28', 'cfr', '35', 'pdf'],
         defense: ['dod', 'piee', 'cmmc', 'dfars', 'dla', 'assist', 'spectrum'],
         cyber: ['cmmc', '52.204-21', '800-171', 'fci', 'cui', '889'],
+        lsa_priority: ['lsa', '52.219-2', '19.202-3', '52.226-3', '26.205', 'surplus', 'labor', 'yuma', 'fema'],
         ai_curriculum: ['ai', 'si', 'super', 'intelligence', '14434', '9401', 'ten', '07-25', 'curriculum', '611710', '541511'],
         rd_grants: ['sbir', 'sttr', 'fast', '541715', 'gsa', 'fema']
       };
@@ -1804,8 +1806,8 @@
             rail = 'Single-quote micro-purchase threshold for commercial items and exempt professional services.';
           } else if (amt <= 350000) {
             h = fmt + ' -> Simplified Acquisition Procedures (Small Business Set-Aside)';
-            auth = buyer === 'FED_VA' ? '38 U.S.C. 8127 Veterans First & FAR Part 13' : 'FAR 2.101 ($350K SAT) & FAR 19.502-2';
-            rail = buyer === 'FED_DOD' ? 'SAM.gov solicitation with electronic quote submission via DoD PIEE.' : 'Streamlined FAR Part 12 / Part 13 commercial RFQ.';
+            auth = buyer === 'FED_VA' ? '38 U.S.C. 8127 Veterans First & FAR Part 13' : 'FAR 2.101 ($350K SAT), FAR 19.502-2 & FAR 19.202-3 / 52.219-2 (Priority-1 LSA Tie-Breaker)';
+            rail = buyer === 'FED_DOD' ? 'SAM.gov solicitation with electronic quote submission via DoD PIEE.' : 'Streamlined FAR Part 12 / Part 13 commercial RFQ (Priority-1 tie-breaker for LSA performance).';
           } else {
             h = fmt + ' -> Formal Acquisition / Schedule Vehicle (> $350,000)';
             auth = 'FAR Part 15, GSA MAS, or 15 U.S.C. 638 SBIR Phase III';

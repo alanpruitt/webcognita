@@ -192,6 +192,10 @@
         "active",
         "registered",
         "compliant",
+        "lsa",
+        "labor surplus area",
+        "far 52.219-2",
+        "yuma city lsa",
         "ring 9"
       ],
       "summary": "Effective Oct 1, 2026, unclassified DoD solicitations and electronic quote uploads run through PIEE's Solicitation Module (Proposal Manager role), unified with SPRS and WAWF invoicing.",
@@ -297,6 +301,41 @@
         "ring 9"
       ],
       "summary": "Standardizes federal RFPs into Sections A–M. Best-practice triage order: Section M (Evaluation Factors) -> Section L (Instructions) -> Section C (PWS/SOW) -> Section B (CLIN Pricing).",
+      "isPortal": false
+    },
+    {
+      "id": "FAR-04",
+      "category": "DOD_CYBER_FAR",
+      "title": "FAR 52.219-2, FAR 19.202-3 & U.S. DOL ETA Labor Surplus Area (LSA) Priority — Yuma City",
+      "jurisdiction": "Federal Governmentwide (15 U.S.C. 644(d)-(e) • FAR Subpart 20.1 / 19.202-3 • U.S. DOL ETA LSA List)",
+      "platform": "Acquisition.gov (FAR 52.219-2) & U.S. DOL ETA FY2026 LSA Directory (Yuma City, AZ)",
+      "thresholds": "Priority-1 Equal Low Bids Tie-Breaker (SB + LSA > Non-LSA SB) • >50% LSA Labor Rule (Webcognita = 100%) • FAR 26.205 / 52.226-3 Disaster Preference",
+      "url": "https://www.dol.gov/agencies/eta/lsa",
+      "tags": [
+        "far 52.219-2",
+        "52.219-2",
+        "far 19.202-3",
+        "19.202-3",
+        "far 20.1",
+        "far 52.226-3",
+        "52.226-3",
+        "far 26.205",
+        "26.205",
+        "labor surplus area",
+        "lsa",
+        "yuma city lsa",
+        "yuma",
+        "equal low bids",
+        "tie-breaker",
+        "dol eta",
+        "persistent poverty",
+        "high unemployment",
+        "15 u.s.c. 644",
+        "small business",
+        "compliant",
+        "ring 9"
+      ],
+      "summary": "Establishes four federal capture levers for firms performing >50% of contract service costs inside a U.S. DOL-designated Labor Surplus Area (Yuma City, AZ): (1) Priority-1 Equal Low Bids tie-breaker (FAR 19.202-3 / 52.219-2) outranking non-LSA Small Businesses on tied FAR Part 13/14/19 awards; (2) Stafford Act local and LSA emergency preference (FAR 26.205 / 52.226-3); (3) U.S. DOL ETA, WIOA & EDA distressed-community grant scoring; and (4) home-court prime subcontracting credit at MCAS Yuma, YPG, BMGR, CBP Yuma & USBR YAO.",
       "isPortal": false
     },
     {
@@ -528,6 +567,10 @@
         "active",
         "registered",
         "compliant",
+        "lsa",
+        "labor surplus area",
+        "far 52.219-2",
+        "yuma city lsa",
         "ring 9"
       ],
       "summary": "Stafford Act (42 U.S.C. 5150) grants local-area set-aside priority to businesses inside declared counties alongside elevated $25K GPC and $1M SAT limits for accessible, multilingual digital response.",
@@ -539,7 +582,7 @@
       "title": "GSA Multiple Award Schedule (MAS) Roadmap & Vendor Support Center (VSC)",
       "jurisdiction": "Federal Governmentwide (GSA FAS)",
       "platform": "VSC (vsc.gsa.gov) & eOffer / GSA eBuy",
-      "thresholds": "$0 eOffer fee • Clause I-FSS-639 ($100K sales / 5-yr base) • Startup Springboard (IT SINs 54151S & 511210)",
+      "thresholds": "$0 eOffer fee • Clause I-FSS-639 ($100K sales / 5-yr base) • Startup Springboard (Professional Services SINs 54151S, 561410 & 611430)",
       "url": "https://www.gsa.gov/sell-to-government/step-1-learn-about-government-contracting/how-to-access-contract-opportunities/help-with-mas-contracts-to-sell-to-government/roadmap-to-get-a-mas-contract",
       "tags": [
         "gsa mas",
@@ -547,7 +590,7 @@
         "eoffer",
         "ebuy",
         "54151s",
-        "511210",
+        "561410",
         "611430",
         "startup springboard",
         "fast lane",
@@ -632,16 +675,16 @@
       "naics": "541511 (Primary)",
       "naicsTitle": "Custom Computer Programming Services",
       "sizeStandard": "$34.0M Annual Receipts",
-      "azNigp": "920 (Data Processing & Programming) • 208 / 209 (Micro/Enterprise Software)",
-      "psc": "DA01 (IT App Dev) • U008 (Training Curriculum)",
-      "gsaSin": "SIN 54151S (IT Prof. Services) • SIN 511210 (Software Licenses)",
+      "azNigp": "920-05 (App/System Programming) • 920-45 (Software Maintenance/Support)",
+      "psc": "DA01 (IT App Dev) • 7A21 • U008 (Training Curriculum)",
+      "gsaSin": "SIN 54151S (IT Professional Services)",
       "deliverables": "Curriculum-as-Code compilers, Section 508 / WCAG 2.2 AA (9:1) remediation engines, Edge PWAs"
     },
     {
       "naics": "541512",
       "naicsTitle": "Computer Systems Design Services",
       "sizeStandard": "$34.0M Annual Receipts",
-      "azNigp": "920 • 918-28 / 918-29 (Computer & Systems Consulting)",
+      "azNigp": "920-64 (System Implementation/Engineering) • 918-71 (IT Consulting)",
       "psc": "DJ01 (IT Security & Compliance) • R612 • DA01",
       "gsaSin": "SIN 54151S (Startup Springboard & FASt Lane Eligible)",
       "deliverables": "Zero-egress Tri-Modal Hybrid RAG (BM25 + iiRDS/SKOS Graph + Vector RRF), Air-Gapped Edge SI / AI (EO 14434), CMMC Level 1 / Zero-CUI"
@@ -677,8 +720,8 @@
       "naics": "541690",
       "naicsTitle": "Other Scientific and Technical Consulting Services",
       "sizeStandard": "$19.0M Annual Receipts",
-      "azNigp": "918-75 (Management / IV&V Consulting) • 958-77 (Compliance QA)",
-      "psc": "R425 (Engineering & Technical Support) • B599",
+      "azNigp": "918-71 (IT Consulting) • 918-75 (Management / IV&V Consulting) • 958-77",
+      "psc": "R425 (Engineering & Technical Support) • R408",
       "gsaSin": "SIN 541611 (Management & Advisory Consulting)",
       "deliverables": "Independent Accessibility IV&V (ADA Title II 28 CFR Part 35), EO 14434 SI / 15 U.S.C. 9401(3) Governance & Risk Readiness"
     }

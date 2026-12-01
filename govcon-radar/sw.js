@@ -1,4 +1,4 @@
-const CACHE_NAME = 'webcognita-govcon-radar-v2.4.0-opsec';
+const CACHE_NAME = 'webcognita-govcon-radar-v2.5.0-opsec';
 const ASSETS = [
   '/govcon-radar/',
   '/govcon-radar/index.html',
