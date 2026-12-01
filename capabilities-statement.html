@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Webcognita LLC — Federal Capabilities Statement | Alan Pruitt</title>
-<meta name="description" content="Official 1-page Federal Capabilities Statement for Webcognita LLC (Veteran-Owned Small Business • VOSB • Yuma City LSA • FEMA Disaster Response • UEI: EZ34U9KNJA17 • CAGE: 4ZCN6), founded by Alan Pruitt.">
+<title>Webcognita LLC | Official 1-Page Federal &amp; SLED Capabilities Statement | Alan Pruitt, B.S.</title>
+<meta name="description" content="Official 1-page Federal and SLED Capabilities Statement for Webcognita LLC (100% Veteran-Owned Small Business • VOSB • Yuma City LSA • FEMA Disaster Response • UEI: EZ34U9KNJA17 • CAGE: 4ZCN6), led by Alan Pruitt, B.S.">
 <link rel="canonical" href="https://www.webcognita.com/capabilities-statement.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.webcognita.com/capabilities-statement.html">
-<meta property="og:title" content="Webcognita LLC — 1-Page Federal Capabilities Statement &amp; CMMC L1 MFR (UEI: EZ34U9KNJA17)">
-<meta property="og:description" content="100% Veteran-Owned Small Business (VOSB • Yuma City LSA • FEMA DRR • CAGE: 4ZCN6 • 10 NAICS / 10 PSCs) — Sovereign Local Hybrid RAG, Edge SI/AI (EO 14434), ADA Title II / Section 508, and Curriculum-as-Code.">
+<meta property="og:title" content="Webcognita LLC: 1-Page Federal Capabilities Statement &amp; CMMC L1 MFR (UEI: EZ34U9KNJA17)">
+<meta property="og:description" content="100% Veteran-Owned Small Business (VOSB • Yuma City LSA • FEMA DRR • CAGE: 4ZCN6 • 10 NAICS / 10 PSCs): PDF/UA-1, M365, WCAG 2.2 AA, Webcognita Horizon APCA, Sovereign Hybrid RAG, and Curriculum-as-Code.">
 <meta property="og:image" content="https://www.webcognita.com/assets/og-preview.png">
 <meta property="og:image:secure_url" content="https://www.webcognita.com/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Webcognita LLC — Official 1-Page Federal Capabilities Statement and CMMC 2.0 Level 1 Verification">
+<meta property="og:image:alt" content="Webcognita LLC Official 1-Page Federal Capabilities Statement and CMMC 2.0 Level 1 Verification">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230B192C'/></svg>">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <script type="application/ld+json">
@@ -25,9 +25,9 @@
       "@type": "WebPage",
       "@id": "https://www.webcognita.com/capabilities-statement.html#webpage",
       "url": "https://www.webcognita.com/capabilities-statement.html",
-      "name": "Webcognita LLC — Official 1-Page Federal Capabilities Statement (UEI: EZ34U9KNJA17 • CAGE: 4ZCN6)",
+      "name": "Webcognita LLC: Official 1-Page Federal Capabilities Statement (UEI: EZ34U9KNJA17 • CAGE: 4ZCN6)",
       "inLanguage": "en-US",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-30",
       "accessibilitySummary": "Dual-Gate CI verified: Native HTML conforms to WCAG 2.2 AA (9:1 Double-Contrast Guard); 1-Page PDF exhibit conforms strictly to ISO 14289-1:2014 (PDF/UA-1) via veraPDF 1.30.4 (106/106 rules passed, 0 failed checks).",
       "isPartOf": {
         "@id": "https://www.webcognita.com/#website"
@@ -90,6 +90,30 @@
     font-size: 7.4pt;
     line-height: 1.16;
   }
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 999;
+    background-color: #FFFFFF;
+    color: #0B1D3A;
+    border: 2px solid #0B1D3A;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 800;
+    text-decoration: underline;
+  }
   .screen-toolbar {
     background-color: #0B1D3A;
     color: #FFFFFF;
@@ -101,6 +125,11 @@
     border-bottom: 2px solid #1A365D;
   }
   .screen-toolbar a, .screen-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
     background-color: #FFFFFF;
     color: #0B1D3A;
     border: 2px solid #FFFFFF;
@@ -112,7 +141,7 @@
     cursor: pointer;
   }
   @media print {
-    .screen-toolbar {
+    .screen-toolbar, .skip-link {
       display: none !important;
     }
     body {
@@ -366,13 +395,22 @@
     outline: 3px solid #FFFFFF;
     outline-offset: 2px;
   }
+  @media (forced-colors: active) {
+    .header-banner, .procurement-bar, .panel, table.cap-table, table.cap-table th, table.cap-table td, .footer-bar, .verify-chip {
+      border-color: CanvasText;
+    }
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid Highlight;
+    }
+  }
 </style>
 </head>
 <body>
+  <a href="#cap-h1" class="skip-link visually-hidden">Skip to Capabilities Statement</a>
   <nav class="screen-toolbar" aria-label="Document actions">
     <div>
-      <strong>Webcognita LLC — Official 1-Page Federal Capabilities Statement Exhibit</strong>
-      <span style="font-size: 8.5pt; margin-left: 8px;">(SAM.gov UEI: EZ34U9KNJA17 • CAGE: 4ZCN6)</span>
+      <strong>Webcognita LLC &bull; Official 1-Page Federal &amp; SLED Capabilities Statement</strong>
+      <span style="font-size: 8.5pt; margin-left: 8px;">(SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6)</span>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
       <a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf">Download Capabilities Statement (PDF/UA-1)</a>
@@ -388,8 +426,8 @@
     <header class="header-banner">
       <div class="header-left">
         <span class="doc-kicker">Capabilities Statement • Federal, State &amp; Higher Education Subaward Exhibit</span>
-        <h1 class="company-title">WEBCOGNITA LLC</h1>
-        <p class="company-sub">Curriculum-as-Code (S-A-R) • Compliance-as-Code • Air-Gapped Edge Super Intelligence (SI / AI) • Workforce Literacy</p>
+        <h1 id="cap-h1" tabindex="-1" class="company-title">WEBCOGNITA LLC</h1>
+        <p class="company-sub">Curriculum-as-Code (S-A-R) • PDF/UA-1 &amp; WCAG 3.0 APCA (Horizon) • Air-Gapped Edge SI / AI • Workforce Literacy</p>
         <p class="company-badges">100% Veteran-Owned Small Business (VOSB) • Yuma City LSA (FAR 52.219-2) • FEMA Disaster Response (AZ/CA) • SBA 2025 Veteran Champion • MBDA 2023 Advocate</p>
       </div>
       <div class="qr-box" aria-hidden="true">
@@ -408,12 +446,12 @@
       <div class="proc-item"><strong>10 PSCs:</strong> AN12, DA01, DJ01, R408, R425, R612, U008, U009, U012, 7A21</div>
       <div class="proc-item"><strong>AZ SLED:</strong> <a href="https://www.webcognita.com/docs/Webcognita_LLC_AZ_Certificate_of_Good_Standing.pdf" style="color: #0B1D3A; background-color: #F4F7FB; text-decoration: underline;">ACC #L17046120</a> &bull; <a href="https://www.webcognita.com/docs/Webcognita_LLC_AZ_Trade_Name_Certification.pdf" style="color: #0B1D3A; background-color: #F4F7FB; text-decoration: underline;">SOS #9260023</a> &bull; APP #IV0000112720 &bull; UTRACS #23545</div>
       <div class="proc-item"><strong>Local / Cyber / Pay:</strong> <a href="https://www.webcognita.com/docs/Webcognita_LLC_City_of_Yuma_Business_License.pdf" style="color: #0B1D3A; background-color: #F4F7FB; text-decoration: underline;">Yuma #SERV-051803</a> &bull; Mesa #VS0000020834 &bull; <a href="https://www.webcognita.com/docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" style="color: #0B1D3A; background-color: #F4F7FB; text-decoration: underline;">CMMC L1 Cyber MFR (PDF)</a> &bull; <a href="https://www.webcognita.com/support/" style="color: #0B1D3A; background-color: #F4F7FB; text-decoration: underline;">GPC/ACH</a></div>
-      <div class="proc-item" style="grid-column: 1 / -1; border-top: 1px solid #CBD5E1; padding-top: 2px;"><strong>Published Commercial Fee Schedule (FAR 12.209 / 2.101 GPC &bull; v2026.11):</strong> <strong>PDF/UA-1:</strong> <code>T1</code> <strong>$2,950</strong> &bull; <code>T2</code> <strong>$8,950</strong> &bull; <code>T3</code> <strong>$1,500/qtr</strong> &nbsp;|&nbsp; <strong>WCAG / Horizon:</strong> <code>LMS-T1</code> <strong>$4,950</strong> &bull; <code>HZ-T1</code> <strong>$6,450</strong> &bull; <code>WEB-T2</code> <strong>$6,950</strong> &bull; <code>HZ-ADV</code> <strong>$8,950</strong> (<a href="https://www.webcognita.com/accessibility.html#commercial-price-schedule" style="color: #0B1D3A; background-color: #F4F7FB; text-decoration: underline;">Catalog</a>)</div>
+      <div class="proc-item" style="grid-column: 1 / -1; border-top: 1px solid #CBD5E1; padding-top: 2px;"><strong>Commercial Schedule (FAR 12.209 / 13.2 GPC &bull; Pure Services A.R.S. &sect; 42-5061):</strong> <strong>PDF/UA &amp; M365:</strong> <code>T1</code> <strong>$2,950</strong> &bull; <code>T2</code> <strong>$8,950</strong> &bull; <code>T3</code> <strong>$1,500/qtr</strong> &nbsp;|&nbsp; <strong>WCAG / AI / Horizon:</strong> <code>AI-IVV</code> <strong>$3,950</strong> &bull; <code>LMS-T1</code> <strong>$4,950</strong> &bull; <code>HZ-T1</code> <strong>$6,450</strong> &bull; <code>WEB-T2</code> <strong>$6,950</strong> &bull; <code>HZ-ADV</code> <strong>$8,950</strong> (<a href="https://www.webcognita.com/accessibility.html#commercial-price-schedule" style="color: #0B1D3A; background-color: #F4F7FB; text-decoration: underline;">Catalog</a>)</div>
     </div>
 
     <!-- EXECUTIVE SUMMARY -->
     <div class="exec-summary">
-      <strong>Executive Summary:</strong> Webcognita LLC (<code>SAM.gov: WEBCOGNITA LLC</code>) is a <strong>100% Veteran-Owned, Sole-Member Small Business (VOSB)</strong> and <strong>Yuma City Labor Surplus Area (FAR 52.219-2) / FEMA Disaster Response (FAR 26.205)</strong> consulting and software firm headquartered at <strong>1906 S 6th Ave, Yuma, AZ 85364</strong> (Mon&ndash;Fri 8AM&ndash;5PM MST) and led by <strong>Alan Pruitt, B.S.</strong> (USMC &amp; U.S. Army CI Veteran, Google Gemini Certified Faculty). We engineer Git-governed <strong>Curriculum-as-Code (S-A-R)</strong> pipelines, <strong>ADA Title II / WCAG 2.2 AA (9:1) &amp; WCAG 3.0 CI/CD</strong> compilers, and <strong>air-gapped Edge Super Intelligence (SI / AI, EO 14434 &amp; 15 U.S.C. 9401(3))</strong>—serving as a <strong>Non-Competing 50-State Enabling Partner</strong> for <strong>NSF TechAccess: AI-Ready America (NSF 26-508)</strong> and <strong>U.S. DOL ETA TEN No. 07-25</strong> institutions.
+      <strong>Executive Summary:</strong> Webcognita LLC (<code>SAM.gov: WEBCOGNITA LLC</code>) is a <strong>100% Veteran-Owned, Sole-Member Small Business (VOSB)</strong> and <strong>Yuma City Labor Surplus Area (FAR 52.219-2) / FEMA Disaster Response (FAR 26.205)</strong> professional services firm headquartered at <strong>1906 S 6th Ave, Yuma, AZ 85364</strong> (Mon&ndash;Fri 8AM&ndash;5PM MST) and led by <strong>Alan Pruitt, B.S.</strong> (USMC &amp; U.S. Army CI Veteran, Google Gemini Certified Faculty). We deliver custom computer programming, forensic auditing, custom file remediation (<strong>PDF/UA-1, M365, WCAG 2.2 AA &amp; Horizon APCA</strong>), advisory playbooks, and live staff training as a <strong>Non-Competing 50-State Enabling Partner</strong> for <strong>NSF 26-508</strong> and <strong>U.S. DOL TEN No. 07-25</strong> institutions.
     </div>
 
     <!-- ZONE C: CORE COMPETENCIES & DIFFERENTIATORS -->
@@ -423,19 +461,19 @@
         <ul class="compact-list">
           <li><strong><a href="https://alanpruitt.com/curriculum-as-code/" style="color: #0B1D3A; background-color: #FFFFFF; text-decoration: underline;">Curriculum-as-Code (S-A-R v2.2)</a> &amp; Zero-Drift LMS Engineering:</strong> Author of <code>S-A-R-v2.2-ORIGIN</code> (<a class="verify-chip" href="https://doi.org/10.5281/zenodo.24170270" style="white-space: nowrap;">DOI: 10.5281/zenodo.24170270</a>); Git compilers (<code>DOM GraphRAG</code> 3,265-node graph, <code>W3C PROV-O</code> provenance, <code>W3C SKOS</code> &amp; <code>Canvas GraphQL</code> sync).</li>
           <li><strong>U.S. DOL ETA Advisory TEN No. 07-25 AI Literacy Framework (EO 14434 SI / AI):</strong> Turnkey operationalization of all <strong>5 Foundational Content Areas</strong> and <strong>7 Community College Delivery Design Principles</strong> inside workforce, WIOA, and higher-education programs.</li>
-          <li><strong>NSF AI-Ready America &amp; 50-State K–16 Dual-Enrollment OER:</strong> Non-Competing 50-State Enabling Partner compiling <code>$0 ZTC</code> OER (<code>KIN/HLTH</code> Dual-Namespace, 4-Tier <code>LRMI</code>: <code>US-DOL-TEN-07-25</code>, <code>CCSS W.11-12.6</code>, <code>WA.ELA</code> Running Start &amp; Perkins V) with zero HLC syllabus collision.</li>
-          <li><strong>Automated ADA Title II (28 CFR Part 35) &amp; WCAG 2.2 AA (9:1) / 3.0 CI/CD:</strong> Pre-commit accessibility linters and automated Canvas RCE remediation guaranteeing <code>0 Open Issues</code> across 419+ production HTML course pages.</li>
+          <li><strong>NSF AI-Ready America &amp; 50-State K&ndash;16 Dual-Enrollment OER:</strong> Non-Competing 50-State Enabling Partner compiling <code>$0 ZTC</code> OER (<code>KIN/HLTH</code> Dual-Namespace, 4-Tier <code>LRMI</code>: <code>US-DOL-TEN-07-25</code>, <code>CCSS W.11-12.6</code>, <code>WA.ELA</code> Running Start &amp; Perkins V) with zero HLC syllabus collision.</li>
+          <li><strong>ADA Title II (28 CFR Part 35), 106/106 PDF/UA-1, M365 &amp; Horizon APCA:</strong> Forensic auditing &amp; custom file remediation across HTML, Canvas <code>.imscc</code> (<code>0</code> errors, 419+ pages), <code>PDF/UA-1</code>, <code>M365</code>, <strong>Horizon</strong> bilingual (<code>en-US/es-MX</code>) phonetics + <code>WCAG 3.0 APCA</code>, &amp; AI App IV&amp;V.</li>
           <li><strong>Sovereign Hybrid RAG &amp; Air-Gapped Edge SI / AI (NAICS 541512):</strong> Zero-CAPEX <code>SQLite FTS5 BM25 + RRF</code> retrieval (<a class="verify-chip" href="https://hybrid-rag.dev/">hybrid-rag.dev</a>), <code>WCGVLT01 AES-256-GCM</code> zero-laptop cross-border Travel Vaults (1-tap <code>Border Lock</code>), &amp; Apple Silicon <code>Ollama</code> <strong>Gemma 4 / Carbon 4</strong> for 100% FERPA, HIPAA, and OPSEC sovereignty.</li>
-          <li><strong>White-Label COTS Reference Fleet (<code>FAR 12.212</code> &bull; 13 Live PWAs &amp; Workbenches):</strong> 100% private-expense engines (<code>hybrid-rag.dev</code>, <code>webcognita.com/govcon-radar</code>, <code>webcognita.com/cac-readiness</code>, <code>exwdemo.dev</code>, <code>exwtoolkit.com</code>, <code>flavorarchitect.dev</code>, <code>arquitectodelsabor.dev</code>, <code>gail2026.dev</code>, <code>mdtodocs.app</code>, <code>agflow-roi-dash</code>, <code>prompt-mile-hero</code>) + open academic proof (<code>alanpruitt.com/cac-studio</code>, <code>paga2018.dev</code>).</li>
+          <li><strong>Private-Expense Reference Fleet (<code>FAR 52.227-14</code> &bull; 13 Live PWAs &amp; Workbenches):</strong> 100% private-expense custom reference engines (<code>hybrid-rag.dev</code>, <code>webcognita.com/govcon-radar</code>, <code>webcognita.com/cac-readiness</code>, <code>exwdemo.dev</code>, <code>exwtoolkit.com</code>, <code>flavorarchitect.dev</code>, <code>arquitectodelsabor.dev</code>, <code>gail2026.dev</code>, <code>mdtodocs.app</code>, <code>agflow-roi-dash</code>, <code>prompt-mile-hero</code>) + open proof (<code>alanpruitt.com/cac-studio</code>, <code>paga2018.dev</code>).</li>
         </ul>
       </section>
 
       <section class="panel">
         <h2 id="diff-heading" class="panel-title">Key Differentiators &amp; Principal Qualifications</h2>
         <ul class="compact-list">
-          <li><strong>Non-Competing 50-State Enabling Partner:</strong> We never compete against universities, community colleges, or state consortia for primary grant awards—providing plug-and-play subaward implementation, faculty training, and open-source CI/CD infrastructure.</li>
+          <li><strong>Non-Competing 50-State Enabling Partner:</strong> We never compete against universities, community colleges, or state consortia for primary grant awards, providing plug-and-play subaward consulting, custom file remediation, advisory playbooks, and live staff training.</li>
           <li><strong>Cleared Security Pedigree &amp; Unescorted DoD Access:</strong> Principal is a <strong>USMC (Honorable, 1980&ndash;1992) &amp; U.S. Army, National Guard, Army Reserve CI Agent (Honorable, 1992&ndash;2001)</strong>, former <strong>CA Licensed Private Investigator (Lic. #17984, 2001&ndash;2004, QM &amp; Owner)</strong>, with documented <strong>Top Secret / SCI (Special Intelligence / TK)</strong> &amp; <strong>TSCM</strong> leadership, holding a <strong>U.S. Department of Defense / Uniformed Services Identification and Privilege Card (Affiliation: 100% Disabled American Veteran, Indefinite Expiration)</strong> for unescorted DoD/federal access (<a class="verify-chip" href="https://www.webcognita.com/docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" style="white-space: nowrap;">CMMC L1 Cyber MFR (PDF)</a>, <code>FAR 9.104-1</code>, <code>Sec. 889</code> &amp; <code>SF 1408</code> Ready).</li>
-          <li><strong>Verified Google Credentials, ORCID &amp; Education:</strong> <strong>Executive Certificate in Non-Profit/Public/Organizational Management (2017&ndash;2018)</strong>, Thunderbird School of Global Management, Phoenix, AZ (<strong>Team RWB Eagle Leader Fellow</strong>); <strong>B.S. in Management (1999)</strong>, University of Phoenix; <a class="verify-chip" href="https://orcid.org/0009-0002-5038-7111" style="white-space: nowrap;">ORCID: 0009-0002-5038-7111</a>; <a class="verify-chip" href="https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2">Google Gemini Certified Faculty</a>, <a class="verify-chip" href="https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0">Google AI Professional</a>, &amp; <strong>Launchpad for Veterans / Google I/O (2010–2026)</strong> (<a class="verify-chip" href="https://me.developers.google.com/u/alanpruitt">g.dev/alanpruitt</a>); unpaid volunteer <strong>DCC</strong> at <strong>The University of Arizona</strong> (<em>The Yuma Sun</em>, B3, 11/30/25).</li>
+          <li><strong>Verified Google Credentials, ORCID &amp; Education:</strong> <strong>Executive Certificate in Non-Profit/Public/Organizational Management (2017&ndash;2018)</strong>, Thunderbird School of Global Management, Phoenix, AZ (<strong>Team RWB Eagle Leader Fellow</strong>); <strong>B.S. in Management (1999)</strong>, University of Phoenix; <a class="verify-chip" href="https://orcid.org/0009-0002-5038-7111" style="white-space: nowrap;">ORCID: 0009-0002-5038-7111</a>; <a class="verify-chip" href="https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2">Google Gemini Certified Faculty</a>, <a class="verify-chip" href="https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0">Google AI Professional</a>, &amp; <strong>Launchpad for Veterans / Google I/O (2010&ndash;2026)</strong> (<a class="verify-chip" href="https://me.developers.google.com/u/alanpruitt">g.dev/alanpruitt</a>); unpaid volunteer <strong>DCC</strong> at <strong>The University of Arizona</strong> (<em>The Yuma Sun</em>, B3, 11/30/25).</li>
           <li><strong>Pre-ChatGPT AI &amp; Accessible HTML Pioneer (2021):</strong> Earned the national <strong>2021 NADO Aliceann Wohlbruck Impact Award</strong> and <a class="verify-chip" href="https://www.statsamerica.org/newsletter/2021Q3.aspx">U.S. EDA StatsAmerica Q3 2021</a> spotlight for an open-source AI Co-Pilot &amp; Python API screen-reader CEDS.</li>
           <li><strong>Bilingual (EN / Norteño-Spanish) HSI &amp; Tribal Execution:</strong> Field-proven across Yuma, AZ / Imperial Valley, CA serving AWC&rsquo;s <strong>77% Latino</strong> (<code>3.08x</code> Title V HSI threshold) &amp; <strong>62% first-generation</strong> cohorts (<em>Pres. Dr. Reetika Dhawan, The Yuma Sun, Nov. 11, 2026</em>) and tribal nations.</li>
         </ul>
@@ -444,7 +482,7 @@
 
     <!-- ZONE D: NAICS / PSC CLASSIFICATION MATRIX -->
     <table class="cap-table">
-      <caption>NAICS &amp; Federal Product Service Code (PSC) Matrix (10 NAICS &bull; 10 PSCs)</caption>
+      <caption>NAICS &amp; Federal Product Service Code (PSC) Matrix (10 NAICS &bull; 10 PSCs &bull; Pure Non-Taxable Professional Services)</caption>
       <thead>
         <tr>
           <th scope="col" style="width: 19%;">NAICS / PSC</th>
@@ -455,8 +493,8 @@
       <tbody>
         <tr>
           <th scope="row">541511 (Primary) &amp; 541519<br><span style="font-weight: 400;">PSC: DA01, 7A21, DJ01</span></th>
-          <td>Custom Programming, COTS PWAs &amp; Cyber/508 Compliance</td>
-          <td>Curriculum-as-Code &amp; Compliance-as-Code compilers (S-A-R v2.2), 3,265-node DOM GraphRAG, W3C PROV-O provenance, Canvas GraphQL API engines, ITVAR/PWA software (<code>mdtodocs.app</code>), &amp; ADA Title II / Section 508 remediation.</td>
+          <td>Custom Programming, Forensic 508 Auditing &amp; Cyber</td>
+          <td>Curriculum-as-Code &amp; Compliance-as-Code compilers (S-A-R v2.2), 3,265-node DOM GraphRAG, W3C PROV-O provenance, Canvas GraphQL API engines, custom PWA engineering (<code>mdtodocs.app</code>), <strong>Horizon</strong> <code>WCAG 3.0 APCA</code>, &amp; ADA Title II / Section 508 remediation.</td>
         </tr>
         <tr>
           <th scope="row">541512 &amp; 561410<br><span style="font-weight: 400;">PSC: R612, DJ01</span></th>
@@ -466,12 +504,12 @@
         <tr>
           <th scope="row">541715<br><span style="font-weight: 400;">PSC: AN12, R425</span></th>
           <td>R&amp;D in Physical, Engineering &amp; Life Sciences (SBIR/STTR)</td>
-          <td>Clinical Framing Protocol (<code>Pattern / Rule / Solve</code>), white-label <code>FAR 12.212</code> heat-stress &amp; culinary medicine COTS engines developed 100% at private expense (<code>exwtoolkit.com</code>, <code>flavorarchitect.dev</code> Food Informatics, <code>arquitectodelsabor.dev</code> AZ&ndash;Sonora <code>es-MX / MXN</code> borderlands R&amp;D).</td>
+          <td>Clinical Framing Protocol (<code>Pattern / Rule / Solve</code>), private-expense <code>FAR 52.227-14</code> heat-stress &amp; culinary medicine reference engines (<code>exwtoolkit.com</code>, <code>flavorarchitect.dev</code> Food Informatics, <code>arquitectodelsabor.dev</code> AZ&ndash;Sonora <code>es-MX / MXN</code> borderlands R&amp;D).</td>
         </tr>
         <tr>
           <th scope="row">611420, 611430, 611710, 541611 &amp; 541690<br><span style="font-weight: 400;">PSC: U008, U009, U012, R408</span></th>
           <td>IT/AI &amp; Management Training, Ed Support &amp; Consulting</td>
-          <td>EO 14434 Super Intelligence (SI) governance, U.S. DOL TEN 07-25 &amp; NSF AI-Ready enabling implementation, executive/faculty AI training, program consulting, &amp; 5-course <code>$0 ZTC</code> OER fleet (<code>KIN-101..265</code>).</td>
+          <td>EO 14434 Super Intelligence (SI) governance, U.S. DOL TEN 07-25 &amp; NSF AI-Ready enabling implementation, advisory playbooks, live staff/faculty training, &amp; 5-course <code>$0 ZTC</code> OER fleet (<code>KIN-101..265</code>).</td>
         </tr>
       </tbody>
     </table>
@@ -499,7 +537,7 @@
         </tr>
         <tr>
           <th scope="row">Western Arizona Economic Development District (WAEDD)</th>
-          <td><strong>Executive Director</strong> (2007–2022) &bull; <strong>2021 NADO Impact Award</strong></td>
+          <td><strong>Executive Director</strong> (2007&ndash;2022) &bull; <strong>2021 NADO Impact Award</strong></td>
           <td>Directed U.S. EDA 3-county district; <strong>2017&ndash;2018 Team RWB Eagle Leader Fellow (Thunderbird)</strong>; engineered Aug 2021 AI Co-Pilot &amp; Python API screen-reader HTML CEDS (<a href="https://www.statsamerica.org/newsletter/2021Q3.aspx" style="color: #0B1D3A; background-color: #FFFFFF; text-decoration: underline; font-weight: 700;">U.S. EDA StatsAmerica Q3 2021</a>).</td>
         </tr>
         <tr>
@@ -512,7 +550,7 @@
 
     <!-- FOOTER BAR -->
     <footer class="footer-bar">
-      <div><strong>POC:</strong> Alan Pruitt, Principal • 1906 S 6th Ave, Yuma, AZ 85364 • <a href="tel:+19284211050">(928) 421-1050</a> • <a href="mailto:alan@webcognita.com">alan@webcognita.com</a></div>
+      <div><strong>POC:</strong> Alan Pruitt, B.S., Principal • 1906 S 6th Ave, Yuma, AZ 85364 • <a href="tel:+19284211050">(928) 421-1050</a> • <a href="mailto:alan@webcognita.com">alan@webcognita.com</a></div>
       <div>
         <strong>ISO 14289-1 (PDF/UA-1 • veraPDF 106/106)</strong> •
         <a href="https://www.webcognita.com/">webcognita.com</a> •
