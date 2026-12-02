@@ -1300,10 +1300,10 @@
   </header>
 
   <main id="main-content" class="container">
-    <section class="hero" aria-labelledby="page-title">
+    <section class="hero">
       <h1 id="page-title">Federal, Defense &amp; Arizona SLED Hybrid RAG Reference Benchmark</h1>
       <p style="margin: 0;">
-        Engineered by <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; Yuma, AZ) as a zero-egress client-side <strong>Hybrid RAG reference navigator</strong> spanning <strong>27 canonical Federal, Department of Defense, and State of Arizona procurement portals &amp; statutory authorities</strong> (<code>EO 14434</code>, <code>FAR 2.101</code>, <code>FAR 52.219-2</code> Yuma City LSA, <code>MICC-YPG W9124R</code>, <code>FAR 9.104-1</code>, <code>CMMC 2.0 Level 1</code>, <code>DOJ 28 CFR Part 35</code>, and <code>NAICS / NIGP / PSC / GSA SIN</code> crosswalks).
+        Engineered by <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; Yuma, AZ) as a zero-egress client-side <strong>Hybrid RAG reference navigator</strong> spanning <strong>28 canonical Federal, Department of Defense, and State of Arizona procurement portals &amp; statutory authorities</strong> (<code>EO 14434</code>, <code>FAR 2.101</code>, <code>FAR 52.219-2</code> Yuma City LSA, <code>MCAS Yuma / MCIWEST M00681</code>, <code>MICC-YPG W9124R</code>, <code>FAR 9.104-1</code>, <code>CMMC 2.0 Level 1</code>, <code>DOJ 28 CFR Part 35</code>, and <code>NAICS / NIGP / PSC / GSA SIN</code> crosswalks).
       </p>
       <div class="plain-callout">
         <strong>In Plain English:</strong> Every search below runs <strong>100% inside your browser using Okapi BM25 lexical ranking fused with semantic concept vectors via Reciprocal Rank Fusion (RRF, k=60)</strong>. Zero queries leave your device and every contrast pair meets or exceeds <code>9:1</code> WCAG 2.2 AA accessibility.
@@ -1311,7 +1311,7 @@
     </section>
 
     <div id="main-tablist" class="tablist-scroller" role="tablist" aria-label="GovCon Hybrid RAG Modules">
-      <button type="button" role="tab" id="tab-search" aria-selected="true" tabindex="0">1. Hybrid RAG Portal Search (13 Portals)</button>
+      <button type="button" role="tab" id="tab-search" aria-selected="true" tabindex="0">1. Hybrid RAG Portal Search (14 Portals)</button>
       <button type="button" role="tab" id="tab-router" aria-selected="false" tabindex="-1">2. Threshold &amp; Vehicle Router</button>
       <button type="button" role="tab" id="tab-crosswalk" aria-selected="false" tabindex="-1">3. NAICS / NIGP / PSC / SIN Crosswalk</button>
       <button type="button" role="tab" id="tab-readiness" aria-selected="false" tabindex="-1">4. FAR 9.104-1 &amp; CMMC L1 Self-Check</button>
@@ -1326,8 +1326,8 @@
             <div class="control-well">
               <form id="rag-form" class="search-box">
                 <div>
-                  <label for="rag-query" class="field-label">Search All 27 Canonical Benchmark Nodes (13 Core Portals + 14 Statutory &amp; OSINT Reference Cards):</label>
-                  <input id="rag-query" name="q" class="search-input" type="search" placeholder="e.g., MICC-YPG, W9124R, FAR 52.219-2, LSA, SAM.gov, PIEE, CMMC, FAR 2.101, EO 14434, Arizona APP..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                  <label for="rag-query" class="field-label">Search All 28 Canonical Benchmark Nodes (14 Core Portals + 14 Statutory &amp; OSINT Reference Cards):</label>
+                  <input id="rag-query" name="q" class="search-input" type="search" placeholder="e.g., MCAS Yuma, M00681, MICC-YPG, W9124R, FAR 52.219-2, LSA, SAM.gov, PIEE, CMMC, Arizona APP..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
                 </div>
                 <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
                   <button type="submit" class="btn-primary">Run Hybrid RRF</button>
@@ -1338,18 +1338,18 @@
 
             <div class="chip-row" aria-label="Quick Example Queries">
               <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Instant Queries:</span>
-              <button type="button" class="btn-secondary preset-q" data-q="FAR 52.219-2 19.202-3 Labor Surplus Area LSA Yuma City MICC-YPG W9124R FEMA 26.205 52.226-3 Small Business">Yuma LSA (FAR 52.219-2)</button>
+              <button type="button" class="btn-secondary preset-q" data-q="FAR 52.219-2 19.202-3 Labor Surplus Area LSA Yuma City MCAS Yuma M00681 MICC-YPG W9124R FEMA 26.205 52.226-3 Small Business">Yuma LSA (FAR 52.219-2)</button>
               <button type="button" class="btn-secondary preset-q" data-q="FAR Part 13 Simplified Acquisition 350000 15000 Micro-Purchase Small Business Set-Aside">SAP &amp; Micro-Purchase (FAR 13)</button>
               <button type="button" class="btn-secondary preset-q" data-q="EO 14434 Super Intelligence 15 U.S.C. 9401">EO 14434 Super Intelligence (SI)</button>
               <button type="button" class="btn-secondary preset-q" data-q="TEN 07-25 DOL ETA AI Literacy Framework WIOA">U.S. DOL TEN 07-25</button>
-              <button type="button" class="btn-secondary preset-q" data-q="MICC-YPG W9124R Yuma Proving Ground PIEE CMMC 52.204-21 NIST 800-171">DoD PIEE, MICC-YPG &amp; CMMC L1</button>
+              <button type="button" class="btn-secondary preset-q" data-q="MCAS Yuma MCIWEST M00681 MICC-YPG W9124R Yuma Proving Ground PIEE CMMC 52.204-21 NIST 800-171">DoD PIEE, MCAS Yuma, MICC-YPG &amp; CMMC</button>
               <button type="button" class="btn-secondary preset-q" data-q="Arizona APP ADOA UTRACS A.R.S. 41-2535">Arizona APP &amp; SLED Statutes</button>
               <button type="button" class="btn-secondary preset-q" data-q="SBIR STTR AZ FAST 541715">SBIR / STTR &amp; R&amp;D</button>
             </div>
 
             <div class="chip-row" role="group" aria-label="Filter by Jurisdiction Category">
               <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Scope Filter:</span>
-              <button type="button" class="btn-secondary cat-btn" data-cat="ALL" aria-pressed="true">All Benchmark Portals (13)</button>
+              <button type="button" class="btn-secondary cat-btn" data-cat="ALL" aria-pressed="true">All Benchmark Portals (14)</button>
               <button type="button" class="btn-secondary cat-btn" data-cat="SAP_FAST_QUOTE" aria-pressed="false">SAP &amp; Fast-Quote (&le;$350K)</button>
               <button type="button" class="btn-secondary cat-btn" id="saved-filter-btn" data-cat="SAVED" aria-pressed="false">Saved (0)</button>
               <button type="button" class="btn-secondary cat-btn" data-cat="FEDERAL_OSINT" aria-pressed="false">Federal Market OSINT</button>
@@ -1516,7 +1516,7 @@
     </footer>
   </main>
 
-  <dialog id="principal-unlock-dialog" aria-labelledby="unlock-dlg-title">
+  <dialog id="principal-unlock-dialog" closedby="any" aria-labelledby="unlock-dlg-title">
     <h2 id="unlock-dlg-title" style="margin: 0 0 0.4rem 0; font-size: 1.15rem; color: #0B1D3A; background-color: #FFFFFF;">Unlock Sovereign Command Bunker (WCGVLT01)</h2>
     <p style="margin: 0 0 0.85rem 0; font-size: 0.86rem; color: #0B1D3A; background-color: #FFFFFF;">
       Authorized Principal access only. Decrypts the full <code>AES-256-GCM</code> capture corpus and triage console strictly in browser RAM (<code>600,000</code> PBKDF2-HMAC-SHA256 rounds; zero cloud egress).
@@ -1663,7 +1663,7 @@
 
       const CONCEPT_CLUSTERS = {
         accessibility: ['wcag', 'section', '508', 'ada', 'title', 'ii', '28', 'cfr', '35', 'pdf'],
-        defense: ['dod', 'piee', 'cmmc', 'dfars', 'dla', 'assist', 'spectrum', 'ypg', 'micc', 'w9124r', 'atec', 'trax', 'ymtss'],
+        defense: ['dod', 'piee', 'cmmc', 'dfars', 'dla', 'assist', 'spectrum', 'ypg', 'micc', 'w9124r', 'atec', 'trax', 'ymtss', 'mcas', 'mciwest', 'm00681', 'm67854', 'm67004', 'mawts', 'vmx', 'usmc'],
         cyber: ['cmmc', '52.204-21', '800-171', 'fci', 'cui', '889'],
         lsa_priority: ['lsa', '52.219-2', '19.202-3', '52.226-3', '26.205', 'surplus', 'labor', 'yuma', 'fema'],
         ai_curriculum: ['ai', 'si', 'super', 'intelligence', '14434', '9401', 'ten', '07-25', 'curriculum', '611710', '541511'],
