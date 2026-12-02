@@ -517,6 +517,9 @@
 
         .bm-error-msg {
             display: none;
+        }
+        .bm-error-msg:not([hidden]) {
+            display: block;
             color: #7A061C;
             background-color: #FFFFFF;
             border-inline-start: 4px solid #7A061C;
@@ -898,6 +901,82 @@
             .site-footer .footer-copyright { text-align: left; }
             .site-footer .footer-tagline { text-align: right; }
         }
+
+        /* FoundationCCC / Section 508 Consistent Primary Navigation & High-Contrast Focus (WCAG 2.4.1, 2.4.7, 2.4.11, 3.2.6) */
+        .skip-link {
+            position: fixed;
+            inset-inline-start: 0.5rem;
+            inset-block-start: 0.5rem;
+            background-color: #0B1D3A;
+            color: #FFFFFF !important;
+            border: 2px solid #FFFFFF;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: underline;
+            z-index: 2000;
+            transform: translateY(-220%);
+            transition: transform 0.15s ease;
+        }
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            transform: translateY(0);
+            outline: 3px solid #940925;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .skip-link { transition: none; }
+        }
+        :where(a:any-link, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+            outline: 3px solid #940925;
+            outline-offset: 3px;
+        }
+        nav.primary-nav {
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+        }
+        nav.primary-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 12px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        nav.primary-nav li {
+            margin: 0;
+        }
+        nav.primary-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #0B1D3A;
+            background-color: #FFFFFF;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        nav.primary-nav a:hover {
+            background-color: #E8EEF5;
+        }
+        nav.primary-nav a[aria-current="page"] {
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        @media print {
+            .skip-link, nav.primary-nav { display: none !important; }
+        }
+
     </style>
     <script type="application/ld+json">
 {
@@ -951,12 +1030,23 @@
     <a href="#main-accessibility" class="skip-link">Skip to main content</a>
     <div class="container">
         <div class="lang-switch" dir="ltr" role="group" aria-label="Language selection">
-            <button type="button" class="lang-btn active" id="btn-en">English</button>
-            <button type="button" class="lang-btn" id="btn-es" lang="es">Español</button>
-            <button type="button" class="lang-btn" id="btn-he" lang="he" dir="rtl">עברית</button>
+            <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" id="btn-es" lang="es" aria-pressed="false">Español</button>
+            <button type="button" class="lang-btn" id="btn-he" lang="he" dir="rtl" aria-pressed="false">עברית</button>
         </div>
 
-        <main id="main-accessibility" class="card">
+        <nav class="primary-nav" aria-label="Primary">
+            <ul role="list">
+                <li><a href="/">Home</a></li>
+                <li><a href="capabilities-statement.html">Capabilities Statement</a></li>
+                <li><a href="cac-readiness/">Workflow Estimator</a></li>
+                <li><a href="accessibility.html" aria-current="page">Accessibility Statement</a></li>
+                <li><a href="support/">Help &amp; Support</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-accessibility" tabindex="-1" class="card">
             <div lang="en">
                 <h1 id="page-h1-en" tabindex="-1" style="font-size: 1.45rem; color: var(--accent-navy); margin-bottom: 12px;">Accessibility &amp; ISO 14289-1 (PDF/UA-1) Conformance Statement</h1>
 
@@ -977,6 +1067,60 @@
                 </div>
 
                 <p><strong>Webcognita LLC</strong> (100% Veteran-Owned Small Business, founded and led by Alan Pruitt, USMC Veteran &amp; Google Gemini Certified Faculty) engineers web applications, Canvas LMS course fleets, and procurement documentation to pass <strong>both</strong> web and document civil-rights standards automatically prior to deployment: <strong>DOJ ADA Title II (28 CFR Part 35)</strong>, <strong>Revised Section 508 (36 CFR Part 1194)</strong>, <strong>WCAG 2.2 Level AA (9:1 Double-Contrast Guard)</strong>, and strict <strong>ISO 14289-1:2014 (PDF/UA-1)</strong>.</p>
+
+<section id="acr-conformance-help" aria-labelledby="acr-help-heading-en" style="margin: 18px 0 22px 0; padding: 18px; background-color: #F8FAFC; border: 2px solid #0B1D3A; border-radius: 10px;">
+                    <h2 id="acr-help-heading-en" style="margin-top: 0;">Official Section 508 / WCAG 2.2 AA Conformance Reports (ACR, SAR &amp; OpenACR) &amp; Accessibility Help Desk</h2>
+                    <p>To verify conformance claims directly against <strong>Revised Section 508 (36 CFR Part 1194)</strong>, <strong>DOJ ADA Title II (28 CFR Part 35)</strong>, <strong>WCAG 2.2 Level A &amp; AA</strong>, and <strong>ISO 14289-1:2014 (PDF/UA-1)</strong>, download our current machine-readable and tagged conformance reports below:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px 0;">
+                        <a href="docs/Webcognita_LLC_Section508_ACR_PDFUA1.pdf" download="Webcognita_LLC_Section508_ACR_PDFUA1.pdf" class="dl-link">Download Section 508 / WCAG 2.2 AA ACR (PDF/UA-1 106/106 &bull; sha256:59473959ae2f)</a>
+                        <a href="docs/Webcognita_LLC_Supplemental_Accessibility_Report_SAR_PDFUA1.pdf" download="Webcognita_LLC_Supplemental_Accessibility_Report_SAR_PDFUA1.pdf" class="dl-link">Download Supplemental Accessibility Report — SAR (PDF/UA-1 106/106 &bull; sha256:c05a06135fb7)</a>
+                        <a href="docs/webcognita-platform.openacr.yaml" download="webcognita-platform.openacr.yaml" class="dl-link">Download GSA OpenACR v0.1.0 YAML</a>
+                    </div>
+
+                    <h3>Keyboard Navigation &amp; Assistive Technology Reference</h3>
+                    <div tabindex="0" role="region" aria-labelledby="kb-ref-caption-en" class="table-wrapper">
+                        <table class="ledger-table" style="--label-2: 'Keyboard / AT Command'; --label-3: 'Expected Application Behavior';">
+                            <caption id="kb-ref-caption-en">Standard Keyboard &amp; Screen Reader Controls Across Webcognita Applications</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Interaction Task</th>
+                                    <th scope="col">Keyboard / Assistive Tech Command</th>
+                                    <th scope="col">Expected Application Behavior</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Bypass Repeated Header</th>
+                                    <td><code>Tab</code> (first stop on page) + <code>Enter</code></td>
+                                    <td>Reveals high-contrast <strong>Skip to main content</strong> control and moves focus directly to <code>&lt;main&gt;</code> / <code>&lt;h1&gt;</code>.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Sequential Focus Traversal</th>
+                                    <td><code>Tab</code> / <code>Shift + Tab</code></td>
+                                    <td>Moves top-to-bottom, start-to-end with a solid <code>3px</code> Cardinal (<code>#940925</code>, <code>&ge; 7.7:1</code>) <code>:focus-visible</code> ring; zero keyboard traps.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Buttons, Links &amp; Disclosures</th>
+                                    <td><code>Enter</code> (links &amp; buttons) / <code>Space</code> (buttons &amp; checkboxes)</td>
+                                    <td>Activates native <code>&lt;a&gt;</code>, <code>&lt;button&gt;</code>, and checkbox controls; updates <code>aria-pressed</code> / <code>aria-expanded</code> states.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Workflow Radio Groups &amp; Menus</th>
+                                    <td><code>Up / Down Arrow</code> keys inside <code>&lt;fieldset&gt;</code> radios &amp; <code>&lt;select&gt;</code></td>
+                                    <td>Selects institutional profile, volume tier, and LMS delivery mode without premature context shifts (<code>WCAG 3.2.2</code>).</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Screen Reader Landmarks &amp; Rotor</th>
+                                    <td>macOS VoiceOver <code>VO + U</code> &bull; NVDA <code>Insert + F7</code> &bull; JAWS <code>Insert + F6 / R</code></td>
+                                    <td>Exposes labeled <code>&lt;header&gt;</code>, <code>&lt;nav aria-label="Primary"&gt;</code>, single <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>, non-skipped <code>&lt;h1&gt;&ndash;&lt;h3&gt;</code>, table headers, and polite live status announcements.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Accessibility Support, Accommodation &amp; Feedback Contact (1-Business-Day SLA)</h3>
+                    <p style="margin-bottom: 0;">If you encounter an accessibility barrier, require an alternate format, or wish to verify an ACR criterion with our engineering team, contact <strong>Alan Pruitt, B.S.</strong> (Principal Accessibility Engineer, Webcognita LLC) via email at <a href="mailto:alan@webcognita.com?subject=Accessibility%20Support%20Request">alan@webcognita.com</a>, via our <a href="support/">Customer Support &amp; Fulfillment Desk</a>, or via our <a href="contact.html">Institutional Contact Directory</a> (Direct Voice Line: <code>+1 (928) 421-1050</code>, Mon&ndash;Fri 08:00&ndash;17:00 MST). All accessibility inquiries receive a human engineering response within <strong>1 business day</strong>.</p>
+                </section>
 
                 <h2 id="pdfua-ledger" style="margin-top: 18px;">Live Dual-Gate Verification Ledger (Don&rsquo;t Trust &mdash; Verify)</h2>
                 <p>Unlike conventional PDF exports that pass surface-level Adobe Acrobat checks while leaving hundreds of untagged shapes, broken <code>&lt;LI&gt;/&lt;LBody&gt;</code> lists, or unlabeled links, every Webcognita-authored PDF is compiled through our deterministic <code>pikepdf</code> + <strong>veraPDF 1.30.4</strong> (the exact validation engine inside <strong>PAC 2024</strong>) pre-push gate. Any single failed rule blocks <code>git push</code>.</p>
@@ -1002,13 +1146,13 @@
                             <tr>
                                 <th scope="row">1-Page Federal &amp; SLED Capabilities Statement<br><span style="font-weight: 600; font-size: 0.78rem;">1 US Letter Page &bull; XMP <code>pdfuaid:part=1</code></span></th>
                                 <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Gate 2: <code>veraPDF 1.30.4 (-f ua1)</code></td>
-                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:62e4d2bb3dd9</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:5e4e98cb08e7</code></td>
                                 <td><a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="dl-link">Download Capabilities PDF/UA-1</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">2-Page Principal Qualifications CV / Resume<br><span style="font-weight: 600; font-size: 0.78rem;">FAR 15.305 / SciENcv &bull; XMP <code>pdfuaid:part=1</code></span></th>
                                 <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Gate 2: <code>veraPDF 1.30.4 (-f ua1)</code></td>
-                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:226de360aeec</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:3c15590f98fd</code></td>
                                 <td><a href="docs/Webcognita_LLC_Principal_Qualifications_CV.pdf" download="Webcognita_LLC_Principal_Qualifications_CV_PDFUA1.pdf" class="dl-link">Download Principal CV PDF/UA-1</a></td>
                             </tr>
                             <tr>
@@ -1057,7 +1201,7 @@
                 </ul>
             </div>
 
-            <div lang="es">
+            <div lang="es" hidden>
                 <h1 id="page-h1-es" tabindex="-1" style="font-size: 1.45rem; color: var(--accent-navy); margin-bottom: 12px;">Declaración de Conformidad de Accesibilidad e ISO 14289-1 (PDF/UA-1)</h1>
 
                 <div class="ci-banner">
@@ -1102,13 +1246,13 @@
                             <tr>
                                 <th scope="row">Declaración de Capacidades (1 Página)<br><span style="font-weight: 600; font-size: 0.78rem;">Carta US &bull; XMP <code>pdfuaid:part=1</code></span></th>
                                 <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Compuerta 2: <code>veraPDF 1.30.4</code></td>
-                                <td><span class="pass-badge">APROBADO &bull; 106/106 &bull; 0 ERRORES</span><br><code>sha256:62e4d2bb3dd9</code></td>
+                                <td><span class="pass-badge">APROBADO &bull; 106/106 &bull; 0 ERRORES</span><br><code>sha256:5e4e98cb08e7</code></td>
                                 <td><a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="dl-link">Descargar Capacidades PDF/UA-1</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">Currículum Ejecutivo del Director (2 Págs)<br><span style="font-weight: 600; font-size: 0.78rem;">FAR 15.305 / SciENcv &bull; XMP <code>pdfuaid:part=1</code></span></th>
                                 <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>Compuerta 2: <code>veraPDF 1.30.4</code></td>
-                                <td><span class="pass-badge">APROBADO &bull; 106/106 &bull; 0 ERRORES</span><br><code>sha256:226de360aeec</code></td>
+                                <td><span class="pass-badge">APROBADO &bull; 106/106 &bull; 0 ERRORES</span><br><code>sha256:3c15590f98fd</code></td>
                                 <td><a href="docs/Webcognita_LLC_Principal_Qualifications_CV.pdf" download="Webcognita_LLC_Principal_Qualifications_CV_PDFUA1.pdf" class="dl-link">Descargar CV Principal PDF/UA-1</a></td>
                             </tr>
                             <tr>
@@ -1150,7 +1294,7 @@
                 </div>
             </div>
 
-            <div lang="he" dir="rtl">
+            <div lang="he" dir="rtl" hidden>
                 <h1 id="page-h1-he" tabindex="-1" style="font-size: 1.45rem; color: var(--accent-navy); margin-bottom: 12px;">הצהרת תאימות נגישות ותקן ISO 14289-1 (PDF/UA-1)</h1>
 
                 <style>
@@ -1259,13 +1403,13 @@
                             <tr>
                                 <th scope="row">הצהרת יכולות פדרלית ומוסדית (עמוד 1)<br><span style="font-weight: 600; font-size: 0.78rem;">US Letter &bull; XMP <code>pdfuaid:part=1</code></span></th>
                                 <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>שער 2: <code>veraPDF 1.30.4</code></td>
-                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:62e4d2bb3dd9</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:5e4e98cb08e7</code></td>
                                 <td><a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="dl-link">הורדת הצהרת יכולות PDF/UA-1</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">קורות חיים מקצועיים של המייסד (2 עמ')<br><span style="font-weight: 600; font-size: 0.78rem;">FAR 15.305 / SciENcv &bull; XMP <code>pdfuaid:part=1</code></span></th>
                                 <td><code>ISO 14289-1:2014 (PDF/UA-1)</code><br>שער 2: <code>veraPDF 1.30.4</code></td>
-                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:226de360aeec</code></td>
+                                <td><span class="pass-badge">PASS &bull; 106/106 &bull; 0 ERRORS</span><br><code>sha256:3c15590f98fd</code></td>
                                 <td><a href="docs/Webcognita_LLC_Principal_Qualifications_CV.pdf" download="Webcognita_LLC_Principal_Qualifications_CV_PDFUA1.pdf" class="dl-link">הורדת קורות חיים PDF/UA-1</a></td>
                             </tr>
                             <tr>
@@ -1311,29 +1455,29 @@
             <section id="free-pdfua-benchmark" class="benchmark-section" aria-labelledby="benchmark-heading">
                 <span class="benchmark-kicker">
                     <span lang="en">Complimentary Proof-of-Value &bull; English, Spanish &amp; Bilingual (en-US / Norte&ntilde;o-Spanish es-MX) &bull; Limit 1 Doc (&le; 10 Pages/Slides)</span>
-                    <span lang="es">Prueba Ejecutiva Sin Costo &bull; Inglés, Español o Bilingüe (en-US / Español Norteño es-MX) &bull; Límite 1 Doc (&le; 10 Págs./Diapositivas)</span>
-                    <span lang="he">בדיקת היתכנות ללא עלות &bull; אנגלית, ספרדית או דו-לשוני (<span dir="ltr">en-US / es-MX</span>) &bull; עד מסמך 1 לארגון</span>
+                    <span lang="es" hidden>Prueba Ejecutiva Sin Costo &bull; Inglés, Español o Bilingüe (en-US / Español Norteño es-MX) &bull; Límite 1 Doc (&le; 10 Págs./Diapositivas)</span>
+                    <span lang="he" hidden>בדיקת היתכנות ללא עלות &bull; אנגלית, ספרדית או דו-לשוני (<span dir="ltr">en-US / es-MX</span>) &bull; עד מסמך 1 לארגון</span>
                 </span>
                 <h2 id="benchmark-heading" style="margin-top: 4px;">
                     <span lang="en">Want Proof on Your Own Flagship PDF or Microsoft 365 File? (1 Free ISO 14289-1 / Section 508 Conversion)</span>
-                    <span lang="es">¿Quiere Prueba en su Propio PDF o Archivo Microsoft 365? (1 Conversión ISO 14289-1 / Sección 508 Gratis)</span>
-                    <span lang="he">רוצים הוכחה על קובץ ה-PDF או Microsoft 365 שלכם? (המרת ISO 14289-1 / Section 508 אחת חינם)</span>
+                    <span lang="es" hidden>¿Quiere Prueba en su Propio PDF o Archivo Microsoft 365? (1 Conversión ISO 14289-1 / Sección 508 Gratis)</span>
+                    <span lang="he" hidden>רוצים הוכחה על קובץ ה-PDF או Microsoft 365 שלכם? (המרת ISO 14289-1 / Section 508 אחת חינם)</span>
                 </h2>
                 <p style="font-size: 0.92rem;">
                     <span lang="en">Most agency and campus files&mdash;especially <strong>bilingual English / Norte&ntilde;o-Spanish</strong> forms, syllabi, and public notices&mdash;fail <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2 (Language of Parts)</code>, or <code>Anthology Ally</code> / <code>Section 508 E205.4</code> checks, causing screen readers to read Spanish paragraphs in an unintelligible English voice. Submit <strong>1 publicly posted English, Spanish, or Bilingual URL (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code>, or <code>.xlsx</code> &mdash; &le; 10 pages/slides, non-scanned)</strong>: we return a signed <strong>Before/After veraPDF / OpenXML Scorecard</strong> plus your remediated <code>0</code>-error file with automatic <code>en-US</code> &harr; <code>es-MX</code> voice-switch tagging within 1 business day (net-new translation available as a paid add-on).</span>
-                    <span lang="es">La mayoría de los archivos públicos&mdash;en especial avisos, sílabos y formularios <strong>bilingües inglés / español norteño</strong>&mdash;fallan <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2 (Idioma de las Partes)</code> o controles M365 de <code>Anthology Ally</code> / <code>Sección 508 E205.4</code>, provocando que JAWS/NVDA lean el español con fonética inglesa ininteligible. Envíe <strong>1 enlace público en inglés, español o bilingüe (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code> &mdash; &le; 10 págs./diapositivas, no escaneado)</strong>: entregamos su <strong>Reporte Forense Antes/Después</strong> + archivo remediado con cambio automático de voz <code>en-US</code> &harr; <code>es-MX</code> en 1 día hábil (traducción nueva disponible como servicio pagado).</span>
-                    <span lang="he">רוב המסמכים הציבוריים — ובמיוחד קבצים דו-לשוניים (<code>en-US</code> / ספרדית <code>es-MX</code>) — נכשלים בחוקי <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2</code> או <code>Section 508 E205.4</code>. שלחו קישור ציבורי אחד לקובץ באנגלית, ספרדית או דו-לשוני (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code>, עד 10 עמודים/שקופיות): נחזיר תוך יום עסקים <strong>דוח אימות לפני/אחרי</strong> וקובץ מתוקן עם <code>0</code> שגיאות ותיוג החלפת קול אוטומטי (תרגום חדש זמין כתוספת בתשלום).</span>
+                    <span lang="es" hidden>La mayoría de los archivos públicos&mdash;en especial avisos, sílabos y formularios <strong>bilingües inglés / español norteño</strong>&mdash;fallan <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2 (Idioma de las Partes)</code> o controles M365 de <code>Anthology Ally</code> / <code>Sección 508 E205.4</code>, provocando que JAWS/NVDA lean el español con fonética inglesa ininteligible. Envíe <strong>1 enlace público en inglés, español o bilingüe (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code> &mdash; &le; 10 págs./diapositivas, no escaneado)</strong>: entregamos su <strong>Reporte Forense Antes/Después</strong> + archivo remediado con cambio automático de voz <code>en-US</code> &harr; <code>es-MX</code> en 1 día hábil (traducción nueva disponible como servicio pagado).</span>
+                    <span lang="he" hidden>רוב המסמכים הציבוריים — ובמיוחד קבצים דו-לשוניים (<code>en-US</code> / ספרדית <code>es-MX</code>) — נכשלים בחוקי <code>ISO 14289-1 (PDF/UA-1 &sect; 7.2)</code>, <code>WCAG 3.1.2</code> או <code>Section 508 E205.4</code>. שלחו קישור ציבורי אחד לקובץ באנגלית, ספרדית או דו-לשוני (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code>, עד 10 עמודים/שקופיות): נחזיר תוך יום עסקים <strong>דוח אימות לפני/אחרי</strong> וקובץ מתוקן עם <code>0</code> שגיאות ותיוג החלפת קול אוטומטי (תרגום חדש זמין כתוספת בתשלום).</span>
                 </p>
                 <p style="font-size: 0.82rem; color: #1A365D; margin-bottom: 1rem;">
                     <span lang="en"><strong>CMMC 2.0 Level 1 Boundary (<code>AC.L1-3.1.1</code> &bull; Zero Cloud Form Database):</strong> No third-party form SaaS, cookies, or raw file uploads are used. Only a salted <code>SHA-256</code> domain digest is stored locally in your browser to enforce the 1-per-organization limit, and your request dispatches directly over TLS email to <code>contracts@webcognita.com</code>.</span>
-                    <span lang="es"><strong>Frontera CMMC 2.0 Nivel 1 (<code>AC.L1-3.1.1</code> &bull; Cero Base de Datos Externa):</strong> No usamos formularios SaaS de terceros ni carga directa de archivos. Solo se guarda un hash local <code>SHA-256</code> para aplicar el límite de 1 por institución, enviando su solicitud directo por correo TLS a <code>contracts@webcognita.com</code>.</span>
-                    <span lang="he"><strong>גבול אבטחה CMMC 2.0 Level 1 (ללא מסד נתונים חיצוני בענן):</strong> ללא שירותי טפסים חיצוניים, עוגיות או העלאת קבצים גולמיים. רק גיבוב <code>SHA-256</code> מקומי נשמר בדפדפן לאכיפת מגבלת מסמך 1 לארגון, והפנייה נשלחת ישירות ב-TLS אל <code>contracts@webcognita.com</code>.</span>
+                    <span lang="es" hidden><strong>Frontera CMMC 2.0 Nivel 1 (<code>AC.L1-3.1.1</code> &bull; Cero Base de Datos Externa):</strong> No usamos formularios SaaS de terceros ni carga directa de archivos. Solo se guarda un hash local <code>SHA-256</code> para aplicar el límite de 1 por institución, enviando su solicitud directo por correo TLS a <code>contracts@webcognita.com</code>.</span>
+                    <span lang="he" hidden><strong>גבול אבטחה CMMC 2.0 Level 1 (ללא מסד נתונים חיצוני בענן):</strong> ללא שירותי טפסים חיצוניים, עוגיות או העלאת קבצים גולמיים. רק גיבוב <code>SHA-256</code> מקומי נשמר בדפדפן לאכיפת מגבלת מסמך 1 לארגון, והפנייה נשלחת ישירות ב-TLS אל <code>contracts@webcognita.com</code>.</span>
                 </p>
 
                 <div id="bm-step1-wrap">
                     <form id="pdfua-benchmark-form" action="mailto:contracts@webcognita.com" method="POST" aria-labelledby="benchmark-heading">
                         <!-- Accessible Honeypot (CMMC / Anti-Bot) -->
-                        <div class="visually-hidden" aria-hidden="true">
+                        <div class="visually-hidden" aria-hidden="true" hidden>
                             <label for="bm-website-trap">Leave this field blank</label>
                             <input type="text" id="bm-website-trap" name="website_trap" tabindex="-1" autocomplete="off">
                         </div>
@@ -1341,13 +1485,13 @@
                         <div class="bm-field">
                             <label for="bm-name">
                                 <span lang="en">Full Name &amp; Title <span aria-hidden="true">*</span></span>
-                                <span lang="es">Nombre Completo y Cargo <span aria-hidden="true">*</span></span>
-                                <span lang="he">שם מלא ותפקיד <span aria-hidden="true">*</span></span>
+                                <span lang="es" hidden>Nombre Completo y Cargo <span aria-hidden="true">*</span></span>
+                                <span lang="he" hidden>שם מלא ותפקיד <span aria-hidden="true">*</span></span>
                             </label>
                             <span id="bm-name-hint" class="bm-hint">
                                 <span lang="en">Example: Jane Doe, Director of Digital Accessibility or Procurement Officer</span>
-                                <span lang="es">Ejemplo: María López, Directora Académica o Jefa de Adquisiciones</span>
-                                <span lang="he">לדוגמה: דניאל כהן, סמנכ"ל טכנולוגיות / מנהל נגישות דיגיטלית</span>
+                                <span lang="es" hidden>Ejemplo: María López, Directora Académica o Jefa de Adquisiciones</span>
+                                <span lang="he" hidden>לדוגמה: דניאל כהן, סמנכ"ל טכנולוגיות / מנהל נגישות דיגיטלית</span>
                             </span>
                             <input
                                 type="text"
@@ -1361,23 +1505,23 @@
                                 aria-describedby="bm-name-hint"
                                 data-error="bm-name-error"
                             >
-                            <div id="bm-name-error" class="bm-error-msg">
+                            <div id="bm-name-error" class="bm-error-msg" hidden>
                                 <span lang="en">Error: Please enter your full name and institutional role.</span>
-                                <span lang="es">Error: Ingrese su nombre completo y cargo institucional.</span>
-                                <span lang="he">שגיאה: נא להזין שם מלא ותפקיד בארגון.</span>
+                                <span lang="es" hidden>Error: Ingrese su nombre completo y cargo institucional.</span>
+                                <span lang="he" hidden>שגיאה: נא להזין שם מלא ותפקיד בארגון.</span>
                             </div>
                         </div>
 
                         <div class="bm-field">
                             <label for="bm-email">
                                 <span lang="en">Institutional or Work Email <span aria-hidden="true">*</span></span>
-                                <span lang="es">Correo Electrónico Institucional o Corporativo <span aria-hidden="true">*</span></span>
-                                <span lang="he">דוא"ל מוסדי או ארגוני <span aria-hidden="true">*</span></span>
+                                <span lang="es" hidden>Correo Electrónico Institucional o Corporativo <span aria-hidden="true">*</span></span>
+                                <span lang="he" hidden>דוא"ל מוסדי או ארגוני <span aria-hidden="true">*</span></span>
                             </label>
                             <span id="bm-email-hint" class="bm-hint">
                                 <span lang="en">Use your official <code>.gov</code>, <code>.edu</code>, <code>.mil</code>, <code>.org</code>, or corporate domain (free webmail providers are excluded; 1 complimentary conversion per organization).</span>
-                                <span lang="es">Use su dominio oficial <code>.gob</code>, <code>.gov</code>, <code>.edu</code>, <code>.org</code> o corporativo (correos personales gratuitos excluidos; 1 conversión sin costo por institución).</span>
-                                <span lang="he">הזינו כתובת דוא"ל ארגונית רשמית (כגון <code>.ac.il</code>, <code>.gov.il</code>, <code>.edu</code>, <code>.gov</code> או דומיין חברה; ספקי דוא"ל חינמיים מוחרגים).</span>
+                                <span lang="es" hidden>Use su dominio oficial <code>.gob</code>, <code>.gov</code>, <code>.edu</code>, <code>.org</code> o corporativo (correos personales gratuitos excluidos; 1 conversión sin costo por institución).</span>
+                                <span lang="he" hidden>הזינו כתובת דוא"ל ארגונית רשמית (כגון <code>.ac.il</code>, <code>.gov.il</code>, <code>.edu</code>, <code>.gov</code> או דומיין חברה; ספקי דוא"ל חינמיים מוחרגים).</span>
                             </span>
                             <input
                                 type="email"
@@ -1395,23 +1539,23 @@
                                 aria-describedby="bm-email-hint"
                                 data-error="bm-email-error"
                             >
-                            <div id="bm-email-error" class="bm-error-msg">
+                            <div id="bm-email-error" class="bm-error-msg" hidden>
                                 <span id="bm-email-error-en" lang="en">Error: Enter an institutional or corporate work email (e.g., name@agency.gov or name@college.edu).</span>
-                                <span id="bm-email-error-es" lang="es">Error: Ingrese un correo institucional o corporativo válido (no Gmail/Yahoo/Outlook gratuito).</span>
-                                <span id="bm-email-error-he" lang="he">שגיאה: נא להזין כתובת דוא"ל ארגונית/מוסדית תקפה (לא Gmail/Yahoo/Outlook פרטי).</span>
+                                <span id="bm-email-error-es" lang="es" hidden>Error: Ingrese un correo institucional o corporativo válido (no Gmail/Yahoo/Outlook gratuito).</span>
+                                <span id="bm-email-error-he" lang="he" hidden>שגיאה: נא להזין כתובת דוא"ל ארגונית/מוסדית תקפה (לא Gmail/Yahoo/Outlook פרטי).</span>
                             </div>
                         </div>
 
                         <div class="bm-field">
                             <label for="bm-org">
                                 <span lang="en">Agency, College, or Prime Contractor <span aria-hidden="true">*</span></span>
-                                <span lang="es">Agencia, Universidad o Empresa <span aria-hidden="true">*</span></span>
-                                <span lang="he">אוניברסיטה, רשות או חברה <span aria-hidden="true">*</span></span>
+                                <span lang="es" hidden>Agencia, Universidad o Empresa <span aria-hidden="true">*</span></span>
+                                <span lang="he" hidden>אוניברסיטה, רשות או חברה <span aria-hidden="true">*</span></span>
                             </label>
                             <span id="bm-org-hint" class="bm-hint">
                                 <span lang="en">Legal entity or campus name for your veraPDF Before/After Conformance Scorecard.</span>
-                                <span lang="es">Nombre oficial de su institución para el Reporte de Conformidad veraPDF.</span>
-                                <span lang="he">שם הארגון או המוסד שיופיע בדוח האימות של veraPDF.</span>
+                                <span lang="es" hidden>Nombre oficial de su institución para el Reporte de Conformidad veraPDF.</span>
+                                <span lang="he" hidden>שם הארגון או המוסד שיופיע בדוח האימות של veraPDF.</span>
                             </span>
                             <input
                                 type="text"
@@ -1425,23 +1569,23 @@
                                 aria-describedby="bm-org-hint"
                                 data-error="bm-org-error"
                             >
-                            <div id="bm-org-error" class="bm-error-msg">
+                            <div id="bm-org-error" class="bm-error-msg" hidden>
                                 <span lang="en">Error: Please enter your agency, college, or company name.</span>
-                                <span lang="es">Error: Ingrese el nombre de su agencia, institución o empresa.</span>
-                                <span lang="he">שגיאה: נא להזין את שם המוסד, הרשות או החברה.</span>
+                                <span lang="es" hidden>Error: Ingrese el nombre de su agencia, institución o empresa.</span>
+                                <span lang="he" hidden>שגיאה: נא להזין את שם המוסד, הרשות או החברה.</span>
                             </div>
                         </div>
 
                         <div class="bm-field">
                             <label for="bm-pdf-url">
                                 <span lang="en">Public HTTPS Link to 1 PDF or Microsoft 365 File (&le; 10 Pages/Slides) <span aria-hidden="true">*</span></span>
-                                <span lang="es">Enlace Público HTTPS a 1 Archivo PDF o Microsoft 365 (&le; 10 Págs./Diapositivas) <span aria-hidden="true">*</span></span>
-                                <span lang="he">קישור ציבורי HTTPS לקובץ PDF או Microsoft 365 אחד (&le; 10 עמודים/שקופיות) <span aria-hidden="true">*</span></span>
+                                <span lang="es" hidden>Enlace Público HTTPS a 1 Archivo PDF o Microsoft 365 (&le; 10 Págs./Diapositivas) <span aria-hidden="true">*</span></span>
+                                <span lang="he" hidden>קישור ציבורי HTTPS לקובץ PDF או Microsoft 365 אחד (&le; 10 עמודים/שקופיות) <span aria-hidden="true">*</span></span>
                             </label>
                             <span id="bm-pdf-url-hint" class="bm-hint">
                                 <span lang="en">Paste an <code>https://</code> link to 1 publicly posted English, Spanish, or Bilingual (<code>en-US</code> / Norte&ntilde;o-Spanish <code>es-MX</code>) syllabus, lecture deck, rubric, form, or notice (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code>, or <code>.xlsx</code>, &le; 10 pages/slides; no scanned image-only archives, CUI, or FERPA PII).</span>
-                                <span lang="es">Pegue un enlace <code>https://</code> a un archivo público en inglés, español o bilingüe <code>en-US</code> / español norteño <code>es-MX</code> (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code>, &le; 10 págs./diapositivas; sin escaneos como imagen, CUI ni PII).</span>
-                                <span lang="he">הדביקו קישור <code>https://</code> לקובץ ציבורי באנגלית, ספרדית או דו-לשוני (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code>, עד 10 עמודים/שקופיות; ללא סריקות תמונה, CUI או מידע אישי חסוי).</span>
+                                <span lang="es" hidden>Pegue un enlace <code>https://</code> a un archivo público en inglés, español o bilingüe <code>en-US</code> / español norteño <code>es-MX</code> (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code>, &le; 10 págs./diapositivas; sin escaneos como imagen, CUI ni PII).</span>
+                                <span lang="he" hidden>הדביקו קישור <code>https://</code> לקובץ ציבורי באנגלית, ספרדית או דו-לשוני (<code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code>, עד 10 עמודים/שקופיות; ללא סריקות תמונה, CUI או מידע אישי חסוי).</span>
                             </span>
                             <input
                                 type="url"
@@ -1459,10 +1603,10 @@
                                 aria-describedby="bm-pdf-url-hint"
                                 data-error="bm-pdf-url-error"
                             >
-                            <div id="bm-pdf-url-error" class="bm-error-msg">
+                            <div id="bm-pdf-url-error" class="bm-error-msg" hidden>
                                 <span lang="en">Error: Enter a valid public https:// URL pointing to the PDF or Microsoft 365 (.docx, .pptx, .xlsx) file you want audited and remediated.</span>
-                                <span lang="es">Error: Ingrese un enlace público válido que comience con https:// hacia el archivo PDF o Microsoft 365 (.docx, .pptx, .xlsx).</span>
-                                <span lang="he">שגיאה: נא להזין קישור ציבורי תקין המתחיל ב-https:// לקובץ ה-PDF או Microsoft 365.</span>
+                                <span lang="es" hidden>Error: Ingrese un enlace público válido que comience con https:// hacia el archivo PDF o Microsoft 365 (.docx, .pptx, .xlsx).</span>
+                                <span lang="he" hidden>שגיאה: נא להזין קישור ציבורי תקין המתחיל ב-https:// לקובץ ה-PDF או Microsoft 365.</span>
                             </div>
                         </div>
 
@@ -1479,21 +1623,21 @@
                                 >
                                 <label for="bm-consent">
                                     <span lang="en">I confirm this URL points to a publicly posted, non-confidential PDF or Microsoft 365 file (&le; 10 pages/slides, <code>0</code> CUI / <code>0</code> student PII) and authorize Webcognita LLC to email my <code>veraPDF</code> / <code>OpenXML</code> Scorecard, remediated <code>0</code>-error file, and a brief institutional consultation follow-up. <span aria-hidden="true">*</span></span>
-                                    <span lang="es">Confirmo que este enlace corresponde a un archivo público no confidencial (&le; 10 págs./diapositivas, <code>0</code> CUI / <code>0</code> PII estudiantil) y autorizo a Webcognita LLC a enviarme mi reporte <code>veraPDF</code> / <code>OpenXML</code>, el archivo remediado con <code>0</code> errores y seguimiento de consultoría institucional. <span aria-hidden="true">*</span></span>
-                                    <span lang="he">אני מאשר/ת כי הקישור מוביל לקובץ ציבורי שאינו חסוי (&le; 10 עמודים/שקופיות, ללא CUI או פרטים אישיים מוגנים) ומאשר/ת ל-Webcognita LLC לשלוח את דוח הביקורת, הקובץ המונגש עם <code>0</code> שגיאות ופניית המשך מקצועית קצרה. <span aria-hidden="true">*</span></span>
+                                    <span lang="es" hidden>Confirmo que este enlace corresponde a un archivo público no confidencial (&le; 10 págs./diapositivas, <code>0</code> CUI / <code>0</code> PII estudiantil) y autorizo a Webcognita LLC a enviarme mi reporte <code>veraPDF</code> / <code>OpenXML</code>, el archivo remediado con <code>0</code> errores y seguimiento de consultoría institucional. <span aria-hidden="true">*</span></span>
+                                    <span lang="he" hidden>אני מאשר/ת כי הקישור מוביל לקובץ ציבורי שאינו חסוי (&le; 10 עמודים/שקופיות, ללא CUI או פרטים אישיים מוגנים) ומאשר/ת ל-Webcognita LLC לשלוח את דוח הביקורת, הקובץ המונגש עם <code>0</code> שגיאות ופניית המשך מקצועית קצרה. <span aria-hidden="true">*</span></span>
                                 </label>
                             </div>
-                            <div id="bm-consent-error" class="bm-error-msg">
+                            <div id="bm-consent-error" class="bm-error-msg" hidden>
                                 <span lang="en">Error: Please confirm public non-confidential status and follow-up authorization to proceed.</span>
-                                <span lang="es">Error: Confirme que el archivo es público no confidencial y autorice el envío de resultados.</span>
-                                <span lang="he">שגיאה: יש לאשר שהמסמך ציבורי ולאשר קבלת תוצאות הביקורת כדי להמשיך.</span>
+                                <span lang="es" hidden>Error: Confirme que el archivo es público no confidencial y autorice el envío de resultados.</span>
+                                <span lang="he" hidden>שגיאה: יש לאשר שהמסמך ציבורי ולאשר קבלת תוצאות הביקורת כדי להמשיך.</span>
                             </div>
                         </div>
 
                         <button type="submit" id="bm-submit-btn" class="bm-submit-btn">
                             <span lang="en">Claim 1 Free PDF / M365 Conversion &amp; Forensic Scorecard &rarr;</span>
-                            <span lang="es">Solicitar 1 Conversión PDF / M365 y Reporte Forense Gratis &rarr;</span>
-                            <span lang="he">בקשת המרת PDF / M365 ודוח אימות חינם &larr;</span>
+                            <span lang="es" hidden>Solicitar 1 Conversión PDF / M365 y Reporte Forense Gratis &rarr;</span>
+                            <span lang="he" hidden>בקשת המרת PDF / M365 ודוח אימות חינם &larr;</span>
                         </button>
                     </form>
                 </div>
@@ -1502,53 +1646,53 @@
                 <div id="bm-step2-wrap" class="bm-step2-card" hidden>
                     <h3 id="bm-step2-heading" tabindex="-1" style="margin-top: 0; color: #0B1D3A;">
                         <span lang="en">Step 2 of 2: Send Your Pre-Addressed Dispatch &amp; Unlock Priority Turnaround</span>
-                        <span lang="es">Paso 2 de 2: Envíe su Solicitud Prellenada y Active Entrega Prioritaria</span>
-                        <span lang="he">שלב 2 מתוך 2: שלחו את ההודעה המוכנה והפעילו עדיפות בטיפול</span>
+                        <span lang="es" hidden>Paso 2 de 2: Envíe su Solicitud Prellenada y Active Entrega Prioritaria</span>
+                        <span lang="he" hidden>שלב 2 מתוך 2: שלחו את ההודעה המוכנה והפעילו עדיפות בטיפול</span>
                     </h3>
                     <p id="bm-step2-summary" style="font-size: 0.9rem; margin-bottom: 0.65rem;">
                         <span lang="en">Your institutional claim token <code id="bm-token-en">WCG-UA1</code> is ready (limit 1 complimentary conversion per organization). Complete sending the pre-filled email to <code>alan@webcognita.com</code> (CC: <code>contracts@webcognita.com</code>)—or copy the dispatch text below if you use browser webmail—and choose any optional follow-up channel below:</span>
-                        <span lang="es">Su folio institucional <code id="bm-token-es">WCG-UA1</code> está listo (límite de 1 conversión sin costo por institución). Envíe el correo prellenado a <code>alan@webcognita.com</code> (CC: <code>contracts@webcognita.com</code>)—o copie el texto si usa correo web—y elija cualquiera de los canales opcionales:</span>
-                        <span lang="he">קוד הזכאות הארגוני שלכם <code id="bm-token-he">WCG-UA1</code> מוכן (עד המרה אחת ללא עלות לכל ארגון). השלימו את שליחת הדוא"ל המוכן אל <code>alan@webcognita.com</code> — או העתיקו את הטקסט שלהלן אם אתם עובדים בדוא"ל דפדפן — ובחרו בכל ערוץ המשך אופציונלי:</span>
+                        <span lang="es" hidden>Su folio institucional <code id="bm-token-es">WCG-UA1</code> está listo (límite de 1 conversión sin costo por institución). Envíe el correo prellenado a <code>alan@webcognita.com</code> (CC: <code>contracts@webcognita.com</code>)—o copie el texto si usa correo web—y elija cualquiera de los canales opcionales:</span>
+                        <span lang="he" hidden>קוד הזכאות הארגוני שלכם <code id="bm-token-he">WCG-UA1</code> מוכן (עד המרה אחת ללא עלות לכל ארגון). השלימו את שליחת הדוא"ל המוכן אל <code>alan@webcognita.com</code> — או העתיקו את הטקסט שלהלן אם אתם עובדים בדוא"ל דפדפן — ובחרו בכל ערוץ המשך אופציונלי:</span>
                     </p>
                     <div class="bm-action-grid">
                         <a id="bm-mailto-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com" class="bm-submit-btn" style="text-decoration: none;">
                             <span lang="en">Open Pre-Filled Email to alan@webcognita.com</span>
-                            <span lang="es">Abrir Correo Prellenado a alan@webcognita.com</span>
-                            <span lang="he">פתיחת דוא"ל מוכן אל alan@webcognita.com</span>
+                            <span lang="es" hidden>Abrir Correo Prellenado a alan@webcognita.com</span>
+                            <span lang="he" hidden>פתיחת דוא"ל מוכן אל alan@webcognita.com</span>
                         </a>
                         <button type="button" id="bm-copy-dispatch-btn" class="bm-secondary-btn">
                             <span lang="en">Copy Request Text (Webmail Fallback)</span>
-                            <span lang="es">Copiar Texto ( Alternativa Webmail )</span>
-                            <span lang="he">העתקת נוסח הבקשה (חלופת Webmail)</span>
+                            <span lang="es" hidden>Copiar Texto ( Alternativa Webmail )</span>
+                            <span lang="he" hidden>העתקת נוסח הבקשה (חלופת Webmail)</span>
                         </button>
                     </div>
                     <hr style="border: 0; border-top: 1.5px solid #CBD5E1; margin: 1rem 0;">
                     <p style="font-size: 0.88rem; font-weight: 700; color: #0B1D3A; margin-bottom: 0.35rem;">
                         <span lang="en">Optional Fast-Track &amp; Executive Briefings (Recommended While We Audit Your PDF):</span>
-                        <span lang="es">Vía Rápida y Boletines Técnicos Opcionales (Recomendado Mientras Auditamos su PDF):</span>
-                        <span lang="he">מסלול מהיר ועדכונים מקצועיים (מומלץ בזמן שאנו מבקרים את הקובץ שלכם):</span>
+                        <span lang="es" hidden>Vía Rápida y Boletines Técnicos Opcionales (Recomendado Mientras Auditamos su PDF):</span>
+                        <span lang="he" hidden>מסלול מהיר ועדכונים מקצועיים (מומלץ בזמן שאנו מבקרים את הקובץ שלכם):</span>
                     </p>
                     <div class="bm-action-grid">
                         <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" class="bm-secondary-btn">
                             <span lang="en">Priority Same-Day Slot: 15-Min Google Meet Review &rarr;</span>
-                            <span lang="es">Prioridad el Mismo Día: Revisión 15 Min en Google Meet &rarr;</span>
-                            <span lang="he">עדיפות באותו יום: סקירת תוצאות 15 דק' ב-Google Meet &larr;</span>
+                            <span lang="es" hidden>Prioridad el Mismo Día: Revisión 15 Min en Google Meet &rarr;</span>
+                            <span lang="he" hidden>עדיפות באותו יום: סקירת תוצאות 15 דק' ב-Google Meet &larr;</span>
                         </a>
                         <a href="https://www.linkedin.com/company/146998407/" target="_blank" rel="noopener noreferrer" class="bm-secondary-btn">
                             <span lang="en">Follow Webcognita LLC on LinkedIn &rarr;</span>
-                            <span lang="es">Seguir a Webcognita LLC en LinkedIn &rarr;</span>
-                            <span lang="he">מעקב אחרי Webcognita LLC ב-LinkedIn &larr;</span>
+                            <span lang="es" hidden>Seguir a Webcognita LLC en LinkedIn &rarr;</span>
+                            <span lang="he" hidden>מעקב אחרי Webcognita LLC ב-LinkedIn &larr;</span>
                         </a>
                         <a href="https://substack.com/@alanpruitt/" target="_blank" rel="noopener noreferrer" class="bm-secondary-btn">
                             <span lang="en">Subscribe on Substack (@alanpruitt) &rarr;</span>
-                            <span lang="es">Suscribirse en Substack (@alanpruitt) &rarr;</span>
-                            <span lang="he">הרשמה ל-Substack (@alanpruitt) &larr;</span>
+                            <span lang="es" hidden>Suscribirse en Substack (@alanpruitt) &rarr;</span>
+                            <span lang="he" hidden>הרשמה ל-Substack (@alanpruitt) &larr;</span>
                         </a>
                     </div>
                     <p style="font-size: 0.8rem; color: #1A365D; margin-top: 0.85rem; margin-bottom: 0;">
                         <span lang="en">Need full-fleet coverage right away? Ask about our <strong>GPC / P-Card Micro-Purchase Diagnostic (&lt; $10,000 Fixed Price &bull; up to 250 PDFs &bull; NAICS 541690 / 541511 / 561410)</strong>.</span>
-                        <span lang="es">¿Requiere auditar toda su flota documental hoy mismo? Consulte nuestro <strong>Diagnóstico Institucional con Tarjeta P-Card (&lt; $10,000 USD Precio Fijo &bull; hasta 250 PDFs &bull; NAICS 541690 / 541511 / 561410)</strong>.</span>
-                        <span lang="he">זקוקים לביקורת מלאה לכל צי המסמכים? שאלו על <strong>אבחון צי מסמכים במחיר קבוע (&lt; $10,000 USD &bull; עד 250 קובצי PDF)</strong>.</span>
+                        <span lang="es" hidden>¿Requiere auditar toda su flota documental hoy mismo? Consulte nuestro <strong>Diagnóstico Institucional con Tarjeta P-Card (&lt; $10,000 USD Precio Fijo &bull; hasta 250 PDFs &bull; NAICS 541690 / 541511 / 561410)</strong>.</span>
+                        <span lang="he" hidden>זקוקים לביקורת מלאה לכל צי המסמכים? שאלו על <strong>אבחון צי מסמכים במחיר קבוע (&lt; $10,000 USD &bull; עד 250 קובצי PDF)</strong>.</span>
                     </p>
                 </div>
             </section>
@@ -1557,24 +1701,24 @@
             <section id="commercial-price-schedule" class="sku-schedule-section" aria-labelledby="sku-schedule-heading">
                 <span class="sku-kicker">
                     <span lang="en">Published Commercial Price Schedule (v2026.11) &bull; FAR 12.209 / FAR 13.2 GPC &amp; P-Card Ready</span>
-                    <span lang="es">Lista Comercial Publicada (v2026.11) &bull; Elegible para Tarjeta P-Card / GPC (FAR 13.2)</span>
-                    <span lang="he">מחירון מסחרי מפורסם (v2026.11) &bull; רכש מוסדי מהיר (P-Card / GPC / חשבונית Stripe)</span>
+                    <span lang="es" hidden>Lista Comercial Publicada (v2026.11) &bull; Elegible para Tarjeta P-Card / GPC (FAR 13.2)</span>
+                    <span lang="he" hidden>מחירון מסחרי מפורסם (v2026.11) &bull; רכש מוסדי מהיר (P-Card / GPC / חשבונית Stripe)</span>
                 </span>
                 <h2 id="sku-schedule-heading" style="margin-top: 4px; color: #0B1D3A;">
                     <span lang="en">Fixed-Price ISO 14289-1 (PDF/UA-1) &amp; WCAG 2.2 AA (9:1) Fleet Packages</span>
-                    <span lang="es">Paquetes a Precio Fijo ISO 14289-1 (PDF/UA-1) y WCAG 2.2 AA (Contraste 9:1)</span>
-                    <span lang="he">חבילות במחיר קבוע לביקורת והנגשת מסמכי PDF/UA-1, קורסי Canvas ואתרי WCAG 2.2 AA</span>
+                    <span lang="es" hidden>Paquetes a Precio Fijo ISO 14289-1 (PDF/UA-1) y WCAG 2.2 AA (Contraste 9:1)</span>
+                    <span lang="he" hidden>חבילות במחיר קבוע לביקורת והנגשת מסמכי PDF/UA-1, קורסי Canvas ואתרי WCAG 2.2 AA</span>
                 </h2>
                 <p style="font-size: 0.91rem; color: #0B1D3A; margin-bottom: 0.5rem;">
                     <span lang="en">Published standard commercial catalog pricing for Contracting Officers, Purchasing Agents, Deans, and IT Directors establishing fair-and-reasonable single-quote pricing under <code>FAR 13.106-3(a)(2)(ii)</code> and state/municipal micro-purchase rules. <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code> &bull; <strong>AZ APP:</strong> <code>IV0000112720</code> &bull; <strong>AZ UTRACS:</strong> <a href="https://utracs.azdot.gov/FirmProfile?bidderId=23545" target="_blank" rel="noopener noreferrer" style="color: #0B1D3A; font-weight: 700; text-decoration: underline;">SBC #23545</a> &bull; <strong>NAICS:</strong> <code>541511</code>, <code>611710</code>, <code>541690</code>, <code>561410</code> &bull; <strong>Payment:</strong> GSA SmartPay 3 GPC, State/Campus P-Card (via itemized Stripe Invoice), or Net-15 ACH.</span>
-                    <span lang="es">Precios comerciales estándar publicados para Oficiales de Contratación, Directores de TI y Decanos bajo umbrales de compra directa con tarjeta institucional (<code>P-Card</code> / <code>GPC</code>) o transferencia <code>ACH</code>. <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code> &bull; <strong>NAICS:</strong> <code>541511</code>, <code>611710</code>, <code>541690</code>, <code>561410</code>.</span>
-                    <span lang="he">מחירון קטלוגי רשמי וקבוע מראש לרכש מוסדי, אוניברסיטאות, רשויות מקומיות וחברות טכנולוגיה (תשלום בכרטיס אשראי ארגוני דרך חשבונית Stripe מפורטת או העברה בנקאית). <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code>.</span>
+                    <span lang="es" hidden>Precios comerciales estándar publicados para Oficiales de Contratación, Directores de TI y Decanos bajo umbrales de compra directa con tarjeta institucional (<code>P-Card</code> / <code>GPC</code>) o transferencia <code>ACH</code>. <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code> &bull; <strong>NAICS:</strong> <code>541511</code>, <code>611710</code>, <code>541690</code>, <code>561410</code>.</span>
+                    <span lang="he" hidden>מחירון קטלוגי רשמי וקבוע מראש לרכש מוסדי, אוניברסיטאות, רשויות מקומיות וחברות טכנולוגיה (תשלום בכרטיס אשראי ארגוני דרך חשבונית Stripe מפורטת או העברה בנקאית). <strong>SAM.gov UEI:</strong> <code>EZ34U9KNJA17</code> &bull; <strong>CAGE:</strong> <code>4ZCN6</code>.</span>
                 </p>
 
                 <h3 class="sku-category-heading">
                     <span lang="en">Part A &mdash; ISO 14289-1 (PDF/UA-1) &amp; Microsoft 365 (.docx / .pptx / .xlsx) Document Fleet Remediation</span>
-                    <span lang="es">Parte A &mdash; Auditoría y Remediación Documental ISO 14289-1 (PDF/UA-1) y Microsoft 365 (.docx / .pptx / .xlsx)</span>
-                    <span lang="he">חלק א' &mdash; ביקורת והנגשת ציי מסמכי PDF/UA-1 ו-Microsoft 365 (.docx / .pptx / .xlsx)</span>
+                    <span lang="es" hidden>Parte A &mdash; Auditoría y Remediación Documental ISO 14289-1 (PDF/UA-1) y Microsoft 365 (.docx / .pptx / .xlsx)</span>
+                    <span lang="he" hidden>חלק א' &mdash; ביקורת והנגשת ציי מסמכי PDF/UA-1 ו-Microsoft 365 (.docx / .pptx / .xlsx)</span>
                 </h3>
                 <div class="sku-grid">
                     <!-- SKU T1: $2,950 Departmental Diagnostic + 25-Doc Remediation -->
@@ -1583,45 +1727,45 @@
                             <span class="sku-code-pill">SKU: WCG-PDFUA-T1 &bull; NAICS 541690</span>
                             <h4>
                                 <span lang="en">Tier 1: Departmental .zip / Canvas .imscc Diagnostic &amp; Quick-Win Pack</span>
-                                <span lang="es">Nivel 1: Diagnóstico Departamental (.zip / Canvas .imscc) + 25 Documentos</span>
-                                <span lang="he">רמה 1: אבחון מחלקתי (.zip / Canvas .imscc) והנגשת 25 מסמכים</span>
+                                <span lang="es" hidden>Nivel 1: Diagnóstico Departamental (.zip / Canvas .imscc) + 25 Documentos</span>
+                                <span lang="he" hidden>רמה 1: אבחון מחלקתי (.zip / Canvas .imscc) והנגשת 25 מסמכים</span>
                             </h4>
                             <p class="sku-price-line">
-                                $2,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                $2,950 <span lang="en">USD Fixed</span><span lang="es" hidden>USD Fijo</span><span lang="he" hidden>USD מחיר קבוע</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">Fits $3,000&ndash;$5,000 Single-Swipe Campus &amp; Municipal P-Card Limits</span>
-                                    <span lang="es">Ideal para límites de tarjeta institucional de $3,000&ndash;$5,000 USD</span>
-                                    <span lang="he">מותאם לתקרות רכש מהיר מחלקתיות ($3,000&ndash;$5,000) &bull; אספקה תוך 5 ימי עסקים</span>
+                                    <span lang="es" hidden>Ideal para límites de tarjeta institucional de $3,000&ndash;$5,000 USD</span>
+                                    <span lang="he" hidden>מותאם לתקרות רכש מהיר מחלקתיות ($3,000&ndash;$5,000) &bull; אספקה תוך 5 ימי עסקים</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en">Multi-core <code>veraPDF 1.30.4 (-f ua1)</code> &amp; <code>OpenXML</code> baseline audit of up to <strong>150 PDFs &amp; Microsoft 365 files (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> inside any <code>.zip</code> or Canvas <code>.imscc</code> export.</span>
-                                <span lang="es">Auditoría <code>veraPDF 1.30.4 (-f ua1)</code> y <code>OpenXML</code> de hasta <strong>150 archivos PDF y Microsoft 365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> en paquete <code>.zip</code> o Canvas <code>.imscc</code>.</span>
-                                <span lang="he">סריקת עומק <code>veraPDF 1.30.4 (-f ua1)</code> ו-<code>OpenXML</code> לעד <strong>150 קובצי PDF ו-Microsoft 365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> בארכיון <code>.zip</code> או קורס <code>.imscc</code>.</span>
+                                <span lang="es" hidden>Auditoría <code>veraPDF 1.30.4 (-f ua1)</code> y <code>OpenXML</code> de hasta <strong>150 archivos PDF y Microsoft 365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> en paquete <code>.zip</code> o Canvas <code>.imscc</code>.</span>
+                                <span lang="he" hidden>סריקת עומק <code>veraPDF 1.30.4 (-f ua1)</code> ו-<code>OpenXML</code> לעד <strong>150 קובצי PDF ו-Microsoft 365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> בארכיון <code>.zip</code> או קורס <code>.imscc</code>.</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Automated <code>106/106 PDF/UA-1</code> &amp; native <code>Section 508 E205.4</code> remediation of up to 25 documents</strong> (&le; 250 pages/slides, keeping editable Word forms &amp; Excel <code>&lt;f&gt;</code> formulas 100% intact).</span>
-                                <span lang="es"><strong>Remediación <code>106/106 PDF/UA-1</code> y <code>Sección 508 E205.4</code> nativa para hasta 25 documentos</strong> (&le; 250 págs./diapositivas, preservando formularios Word y fórmulas Excel).</span>
-                                <span lang="he"><strong>תיקון אוטומטי מלא לתקן <code>PDF/UA-1</code> ו-<code>Section 508 E205.4</code> לעד 25 מסמכים/מצגות</strong> (תוך שמירה על נוסחאות Excel וטפסי Word).</span>
+                                <span lang="es" hidden><strong>Remediación <code>106/106 PDF/UA-1</code> y <code>Sección 508 E205.4</code> nativa para hasta 25 documentos</strong> (&le; 250 págs./diapositivas, preservando formularios Word y fórmulas Excel).</span>
+                                <span lang="he" hidden><strong>תיקון אוטומטי מלא לתקן <code>PDF/UA-1</code> ו-<code>Section 508 E205.4</code> לעד 25 מסמכים/מצגות</strong> (תוך שמירה על נוסחאות Excel וטפסי Word).</span>
                             </li>
                             <li>
                                 <span lang="en">Spreadsheet <code>CSV</code> Risk Register + signed 1-Page <code>PDF/UA-1</code> Executive Fleet Scorecard (5-business-day turnaround).</span>
-                                <span lang="es">Registro de riesgos en <code>CSV</code> + Reporte Ejecutivo de 1 página verificado en <code>PDF/UA-1</code> (entrega en 5 días hábiles).</span>
-                                <span lang="he">טבלת ניהול סיכונים (<code>CSV</code>) + דוח מנהלים חתום בן עמוד אחד בתקן <code>PDF/UA-1</code>.</span>
+                                <span lang="es" hidden>Registro de riesgos en <code>CSV</code> + Reporte Ejecutivo de 1 página verificado en <code>PDF/UA-1</code> (entrega en 5 días hábiles).</span>
+                                <span lang="he" hidden>טבלת ניהול סיכונים (<code>CSV</code>) + דוח מנהלים חתום בן עמוד אחד בתקן <code>PDF/UA-1</code>.</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-PDFUA-T1%5D%20Request%20%242%2C950%20Tier%201%20Fleet%20Diagnostic%20SOW%20%2F%20P-Card%20Invoice&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20Statement%20of%20Work%20(SOW)%20and%20Stripe%20P-Card%20%2F%20GPC%20Invoice%20option%20for%3A%0A-%20SKU%3A%20WCG-PDFUA-T1%20(%242%2C950%20USD%20Fixed%20%E2%80%94%20Up%20to%20150%20PDF%20%26%20M365%20Files%20Audited%20%2B%2025%20Documents%20Remediated)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Estimated%20Document%20Count%3A%20%0A-%20Preferred%20Payment%20(P-Card%20%2F%20GPC%20%2F%20ACH%20PO)%3A%20">
                                 <span lang="en">Request $2,950 Tier 1 SOW / P-Card Invoice &rarr;</span>
-                                <span lang="es">Solicitar SOW / Factura Nivel 1 ($2,950) &rarr;</span>
-                                <span lang="he">בקשת הזמנת עבודה / חשבונית רמה 1 ($2,950) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW / Factura Nivel 1 ($2,950) &rarr;</span>
+                                <span lang="he" hidden>בקשת הזמנת עבודה / חשבונית רמה 1 ($2,950) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_PDFUA1_M365_Fleet_Ledger_Specimen.html">
                                 <span lang="en">View 1-Page Specimen Fleet Scorecard (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Ver Reporte Muestra de Flota de 1 Página (HTML y PDF/UA-1)</span>
-                                <span lang="he">צפייה בדוגמת דוח מנהלים בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Ver Reporte Muestra de Flota de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>צפייה בדוגמת דוח מנהלים בן עמוד אחד (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1632,45 +1776,45 @@
                             <span class="sku-code-pill">SKU: WCG-PDFUA-T2 &bull; &lt;$10K P-CARD / &lt;$15K GPC</span>
                             <h4>
                                 <span lang="en">Tier 2: Division / Agency Turnkey PDF/UA-1 &amp; M365 Fleet Remediation</span>
-                                <span lang="es">Nivel 2: Remediación Integral PDF/UA-1 y M365 (Agencia / División)</span>
-                                <span lang="he">רמה 2: הנגשה מלאה של צי מסמכי PDF/UA-1 ו-M365 ארגוני (Turnkey)</span>
+                                <span lang="es" hidden>Nivel 2: Remediación Integral PDF/UA-1 y M365 (Agencia / División)</span>
+                                <span lang="he" hidden>רמה 2: הנגשה מלאה של צי מסמכי PDF/UA-1 ו-M365 ארגוני (Turnkey)</span>
                             </h4>
                             <p class="sku-price-line">
-                                $8,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                $8,950 <span lang="en">USD Fixed</span><span lang="es" hidden>USD Fijo</span><span lang="he" hidden>USD מחיר קבוע</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">Clears Both $10,000 State/Campus P-Card &amp; $15,000 Federal FAR 2.101 GPC Caps</span>
-                                    <span lang="es">Por debajo de $10,000 P-Card Estatal/Universitaria y $15,000 GPC Federal (FAR 2.101)</span>
-                                    <span lang="he">מתחת לתקרות הרכש המהיר ($10K P-Card מדינתי ו-$15K GPC פדרלי) &bull; כולל שחזור טפסים סרוקים</span>
+                                    <span lang="es" hidden>Por debajo de $10,000 P-Card Estatal/Universitaria y $15,000 GPC Federal (FAR 2.101)</span>
+                                    <span lang="he" hidden>מתחת לתקרות הרכש המהיר ($10K P-Card מדינתי ו-$15K GPC פדרלי) &bull; כולל שחזור טפסים סרוקים</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en">Full <code>veraPDF</code> + <code>OpenXML</code> inventory of up to <strong>500 PDFs &amp; M365 files (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong><code>106/106 PDF/UA-1</code> / <code>28 CFR &sect; 35.104</code> remediation of up to 100 documents</strong> (&le; 1,000 pages/slides).</span>
-                                <span lang="es">Inventario <code>veraPDF</code> + <code>OpenXML</code> de hasta <strong>500 archivos PDF y M365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong>remediación <code>106/106 PDF/UA-1</code> / <code>28 CFR &sect; 35.104</code> de hasta 100 documentos</strong>.</span>
-                                <span lang="he">מיפוי של עד <strong>500 קובצי PDF ו-M365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong>הנגשת <code>106/106 PDF/UA-1</code> ו-<code>WCAG 2.2 AA</code> לעד 100 מסמכים</strong>.</span>
+                                <span lang="es" hidden>Inventario <code>veraPDF</code> + <code>OpenXML</code> de hasta <strong>500 archivos PDF y M365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong>remediación <code>106/106 PDF/UA-1</code> / <code>28 CFR &sect; 35.104</code> de hasta 100 documentos</strong>.</span>
+                                <span lang="he" hidden>מיפוי של עד <strong>500 קובצי PDF ו-M365 (<code>.docx</code>, <code>.pptx</code>, <code>.xlsx</code>)</strong> + <strong>הנגשת <code>106/106 PDF/UA-1</code> ו-<code>WCAG 2.2 AA</code> לעד 100 מסמכים</strong>.</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Curriculum-as-Code Source Rebuild:</strong> Reconstruct up to <strong>15 untagged/scanned syllabi, handbooks, or public forms</strong> into clean Markdown/HTML, native accessible <code>.docx</code>, and born-accessible <code>PDF/UA-1</code>.</span>
-                                <span lang="es"><strong>Reconstrucción desde Código Fuente:</strong> Hasta <strong>15 documentos escaneados o sin etiquetas</strong> reconstruidos en Markdown/HTML, <code>.docx</code> accesible y <code>PDF/UA-1</code>.</span>
-                                <span lang="he"><strong>שחזור מקור (Curriculum-as-Code):</strong> בנייה מחדש של עד <strong>15 מסמכים סרוקים/ללא תגיות</strong> ל-HTML נגיש, <code>.docx</code> ו-<code>PDF/UA-1</code> תקני.</span>
+                                <span lang="es" hidden><strong>Reconstrucción desde Código Fuente:</strong> Hasta <strong>15 documentos escaneados o sin etiquetas</strong> reconstruidos en Markdown/HTML, <code>.docx</code> accesible y <code>PDF/UA-1</code>.</span>
+                                <span lang="he" hidden><strong>שחזור מקור (Curriculum-as-Code):</strong> בנייה מחדש של עד <strong>15 מסמכים סרוקים/ללא תגיות</strong> ל-HTML נגיש, <code>.docx</code> ו-<code>PDF/UA-1</code> תקני.</span>
                             </li>
                             <li>
                                 <span lang="en">Signed <code>28 CFR Part 35</code> (ADA Title II) &amp; <code>Revised Section 508</code> Conformance Ledger with SHA-256 verification hashes.</span>
-                                <span lang="es">Certificado de conformidad firmado para <code>28 CFR Parte 35</code> (ADA Título II) y <code>Sección 508</code> con hashes SHA-256.</span>
-                                <span lang="he">יומן תאימות חתום לתקני <code>ADA Title II</code> ו-<code>Section 508</code> כולל חתימות SHA-256 לאימות מבקרים.</span>
+                                <span lang="es" hidden>Certificado de conformidad firmado para <code>28 CFR Parte 35</code> (ADA Título II) y <code>Sección 508</code> con hashes SHA-256.</span>
+                                <span lang="he" hidden>יומן תאימות חתום לתקני <code>ADA Title II</code> ו-<code>Section 508</code> כולל חתימות SHA-256 לאימות מבקרים.</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-PDFUA-T2%5D%20Request%20%248%2C950%20Tier%202%20Turnkey%20GPC%20Fleet%20Remediation%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20FAR%2013.2%20Micro-Purchase%20SOW%20(%248%2C950%20USD)%20for%3A%0A-%20SKU%3A%20WCG-PDFUA-T2%20(Up%20to%20500%20PDFs%20Audited%20%2B%20100%20Tagged%20Remediated%20%2B%2015%20Source%20Rebuilds)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Target%20Deadline%20(e.g.%2C%2028%20CFR%20Part%2035%20%2F%20Semester%20Start)%3A%20%0A-%20Preferred%20Payment%20(GPC%20%2F%20P-Card%20%2F%20ACH%20PO)%3A%20">
                                 <span lang="en">Request $8,950 Tier 2 GPC Fleet SOW &rarr;</span>
-                                <span lang="es">Solicitar SOW Nivel 2 ($8,950 GPC) &rarr;</span>
-                                <span lang="he">בקשת הזמנת עבודה רמה 2 ($8,950 Turnkey) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW Nivel 2 ($8,950 GPC) &rarr;</span>
+                                <span lang="he" hidden>בקשת הזמנת עבודה רמה 2 ($8,950 Turnkey) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_PDFUA1_M365_Fleet_Ledger_Specimen.html">
                                 <span lang="en">View 1-Page Specimen Conformance Ledger (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Ver Certificado Muestra de Flota de 1 Página (HTML y PDF/UA-1)</span>
-                                <span lang="he">צפייה בדוגמת יומן תאימות בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Ver Certificado Muestra de Flota de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>צפייה בדוגמת יומן תאימות בן עמוד אחד (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1681,45 +1825,45 @@
                             <span class="sku-code-pill">SKU: WCG-PDFUA-T3 &bull; NAICS 541511</span>
                             <h4>
                                 <span lang="en">Tier 3: Continuous Quarterly veraPDF Conformance Shield</span>
-                                <span lang="es">Nivel 3: Escudo Trimestral Continuo de Conformidad veraPDF</span>
-                                <span lang="he">רמה 3: מעטפת תחזוקת תאימות רבעונית מתמשכת (veraPDF Shield)</span>
+                                <span lang="es" hidden>Nivel 3: Escudo Trimestral Continuo de Conformidad veraPDF</span>
+                                <span lang="he" hidden>רמה 3: מעטפת תחזוקת תאימות רבעונית מתמשכת (veraPDF Shield)</span>
                             </h4>
                             <p class="sku-price-line">
-                                $1,500 <span lang="en">/ Quarter</span><span lang="es">/ Trimestre</span><span lang="he">/ רבעון</span>
+                                $1,500 <span lang="en">/ Quarter</span><span lang="es" hidden>/ Trimestre</span><span lang="he" hidden>/ רבעון</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">($6,000 / Year Annual PO or Quarterly P-Card &bull; Cancel Anytime)</span>
-                                    <span lang="es">($6,000 / Año en orden anual o cargo trimestral P-Card)</span>
-                                    <span lang="he">($6,000 לשנה בהזמנת רכש שנתית או חיוב רבעוני &bull; ללא התחייבות קשיחה)</span>
+                                    <span lang="es" hidden>($6,000 / Año en orden anual o cargo trimestral P-Card)</span>
+                                    <span lang="he" hidden>($6,000 לשנה בהזמנת רכש שנתית או חיוב רבעוני &bull; ללא התחייבות קשיחה)</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en">Prevents compliance drift as staff upload new board packets, syllabi, grant notices, or public policies each quarter.</span>
-                                <span lang="es">Previene regresiones de accesibilidad al publicar nuevas actas de cabildo, sílabos o convocatorias cada trimestre.</span>
-                                <span lang="he">מונע שחיקת נגישות בעת העלאת פרוטוקולים, סילבוסים או טפסים חדשים לאתר מדי רבעון.</span>
+                                <span lang="es" hidden>Previene regresiones de accesibilidad al publicar nuevas actas de cabildo, sílabos o convocatorias cada trimestre.</span>
+                                <span lang="he" hidden>מונע שחיקת נגישות בעת העלאת פרוטוקולים, סילבוסים או טפסים חדשים לאתר מדי רבעון.</span>
                             </li>
                             <li>
                                 <span lang="en">Includes quarterly delta scan + <strong><code>106/106</code> <code>PDF/UA-1</code> remediation of up to 30 newly published PDFs per quarter</strong>.</span>
-                                <span lang="es">Incluye escaneo trimestral + <strong>remediación <code>106/106</code> <code>PDF/UA-1</code> de hasta 30 nuevos PDFs por trimestre</strong>.</span>
-                                <span lang="he">כולל סריקה רבעונית + <strong>הנגשת <code>106/106</code> <code>PDF/UA-1</code> לעד 30 קובצי PDF חדשים בכל רבעון</strong>.</span>
+                                <span lang="es" hidden>Incluye escaneo trimestral + <strong>remediación <code>106/106</code> <code>PDF/UA-1</code> de hasta 30 nuevos PDFs por trimestre</strong>.</span>
+                                <span lang="he" hidden>כולל סריקה רבעונית + <strong>הנגשת <code>106/106</code> <code>PDF/UA-1</code> לעד 30 קובצי PDF חדשים בכל רבעון</strong>.</span>
                             </li>
                             <li>
                                 <span lang="en">Updated quarterly Conformance MFR for DOJ <code>28 CFR Part 35</code> / OCR / Section 508 audit readiness.</span>
-                                <span lang="es">Reporte trimestral firmado listo para auditorías DOJ <code>28 CFR Parte 35</code> / OCR / Sección 508.</span>
-                                <span lang="he">תעודת תאימות רבעונית מעודכנת המוכנה לביקורות רגולטוריות.</span>
+                                <span lang="es" hidden>Reporte trimestral firmado listo para auditorías DOJ <code>28 CFR Parte 35</code> / OCR / Sección 508.</span>
+                                <span lang="he" hidden>תעודת תאימות רבעונית מעודכנת המוכנה לביקורות רגולטוריות.</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-PDFUA-T3%5D%20Request%20%241%2C500%2Fqtr%20Tier%203%20Quarterly%20Compliance%20Shield%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Statement%20of%20Work%20(SOW)%20for%3A%0A-%20SKU%3A%20WCG-PDFUA-T3%20(%241%2C500%2FQuarter%20Continuous%20veraPDF%20Conformance%20Shield)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Billing%20Preference%20(Quarterly%20P-Card%20%2F%20Annual%20%246%2C000%20PO)%3A%20">
                                 <span lang="en">Request $1,500/qtr Tier 3 Shield SOW &rarr;</span>
-                                <span lang="es">Solicitar SOW Nivel 3 ($1,500/trim) &rarr;</span>
-                                <span lang="he">בקשת הצעה לרמה 3 ($1,500 לרבעון) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW Nivel 3 ($1,500/trim) &rarr;</span>
+                                <span lang="he" hidden>בקשת הצעה לרמה 3 ($1,500 לרבעון) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_PDFUA1_M365_Fleet_Ledger_Specimen.html">
                                 <span lang="en">View 1-Page Specimen Quarterly Drift MFR (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Ver MFR Trimestral Muestra de 1 Página (HTML y PDF/UA-1)</span>
-                                <span lang="he">צפייה בדוגמת תעודה רבעונית בת עמוד אחד (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Ver MFR Trimestral Muestra de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>צפייה בדוגמת תעודה רבעונית בת עמוד אחד (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1727,8 +1871,8 @@
 
                 <h3 class="sku-category-heading" style="margin-top: 1.35rem;">
                     <span lang="en">Part B &mdash; WCAG 2.2 Level AA (9:1) Canvas LMS (.imscc) &amp; Public Web HTML Packages</span>
-                    <span lang="es">Parte B &mdash; Paquetes HTML Web y Cursos Canvas LMS (.imscc) bajo WCAG 2.2 AA (9:1)</span>
-                    <span lang="he">חלק ב' &mdash; הנגשת קורסי Canvas LMS (.imscc) ואתרי HTML ציבוריים לתקן WCAG 2.2 AA (9:1)</span>
+                    <span lang="es" hidden>Parte B &mdash; Paquetes HTML Web y Cursos Canvas LMS (.imscc) bajo WCAG 2.2 AA (9:1)</span>
+                    <span lang="he" hidden>חלק ב' &mdash; הנגשת קורסי Canvas LMS (.imscc) ואתרי HTML ציבוריים לתקן WCAG 2.2 AA (9:1)</span>
                 </h3>
                 <div class="sku-grid">
                     <!-- SKU LMS-T1: $4,950 Departmental Canvas .imscc Fleet Audit & Remediation -->
@@ -1737,45 +1881,45 @@
                             <span class="sku-code-pill">SKU: WCG-WCAG-LMS-T1 &bull; NAICS 611710 / 541511</span>
                             <h4>
                                 <span lang="en">Canvas LMS (.imscc) Departmental Fleet Audit &amp; 0-Error Remediation</span>
-                                <span lang="es">Auditoría y Remediación Departamental de Cursos Canvas LMS (.imscc)</span>
-                                <span lang="he">ביקורת והנגשה מחלקתית לחבילות קורסים ב-Canvas LMS (.imscc)</span>
+                                <span lang="es" hidden>Auditoría y Remediación Departamental de Cursos Canvas LMS (.imscc)</span>
+                                <span lang="he" hidden>ביקורת והנגשה מחלקתית לחבילות קורסים ב-Canvas LMS (.imscc)</span>
                             </h4>
                             <p class="sku-price-line">
-                                $4,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                $4,950 <span lang="en">USD Fixed</span><span lang="es" hidden>USD Fijo</span><span lang="he" hidden>USD מחיר קבוע</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">Fits &le; $5,000 Campus P-Card Limits &bull; Zero IT API Keys or Student FERPA PII</span>
-                                    <span lang="es">Dentro del límite P-Card de $5,000 USD &bull; Sin llaves API de TI ni datos FERPA</span>
-                                    <span lang="he">ללא צורך במפתחות API או מידע אישי של סטודנטים &bull; מוכן לייבוא חוזר ל-Canvas</span>
+                                    <span lang="es" hidden>Dentro del límite P-Card de $5,000 USD &bull; Sin llaves API de TI ni datos FERPA</span>
+                                    <span lang="he" hidden>ללא צורך במפתחות API או מידע אישי של סטודנטים &bull; מוכן לייבוא חוזר ל-Canvas</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en">Audit and automated remediation of up to <strong>5 Canvas Common Cartridge (<code>.imscc</code>) course exports</strong> (&le; 150 HTML pages / syllabi / assignments <strong>+ up to 35 embedded faculty Microsoft 365 files: <code>.pptx</code> lecture decks, <code>.docx</code> syllabi, &amp; <code>.xlsx</code> rubrics</strong>).</span>
-                                <span lang="es">Auditoría y remediación de hasta <strong>5 paquetes de cursos Canvas (<code>.imscc</code>)</strong> (&le; 150 páginas HTML <strong>+ hasta 35 archivos Microsoft 365 incrustados: presentaciones <code>.pptx</code>, sílabos <code>.docx</code> y rúbricas <code>.xlsx</code></strong>).</span>
-                                <span lang="he">סריקה והנגשה מלאה של עד <strong>5 חבילות קורסי Canvas (<code>.imscc</code>)</strong> (&le; 150 עמודי HTML <strong>+ עד 35 קובצי Microsoft 365 משובצים: מצגות <code>.pptx</code>, סילבוסים <code>.docx</code> וגיליונות <code>.xlsx</code></strong>).</span>
+                                <span lang="es" hidden>Auditoría y remediación de hasta <strong>5 paquetes de cursos Canvas (<code>.imscc</code>)</strong> (&le; 150 páginas HTML <strong>+ hasta 35 archivos Microsoft 365 incrustados: presentaciones <code>.pptx</code>, sílabos <code>.docx</code> y rúbricas <code>.xlsx</code></strong>).</span>
+                                <span lang="he" hidden>סריקה והנגשה מלאה של עד <strong>5 חבילות קורסי Canvas (<code>.imscc</code>)</strong> (&le; 150 עמודי HTML <strong>+ עד 35 קובצי Microsoft 365 משובצים: מצגות <code>.pptx</code>, סילבוסים <code>.docx</code> וגיליונות <code>.xlsx</code></strong>).</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Verified <code>0</code> open violations</strong> across <code>WCAG 2.2 AA (9:1 contrast)</code>, Canvas Accessibility Checker, and <code>Anthology Ally</code> M365 checks (headings, slide titles &amp; Z-order reading sequence, inline contrast, <code>img[alt]</code>, table captions/headers, and intact Excel <code>&lt;f&gt;</code> formulas).</span>
-                                <span lang="es"><strong><code>0</code> errores abiertos verificados</strong> bajo <code>WCAG 2.2 AA (contraste 9:1)</code>, el Verificador de Canvas y controles M365 de <code>Anthology Ally</code> (encabezados, títulos y orden de lectura <code>.pptx</code>, contraste, <code>alt</code>, tablas y fórmulas Excel intactas).</span>
-                                <span lang="he"><strong>אימות ל-<code>0</code> שגיאות פתוחות</strong> בתקן <code>WCAG 2.2 AA (ניגודיות 9:1)</code> ובודק Canvas / <code>Anthology Ally</code> (כותרות שקופיות וסדר קריאה ב-<code>.pptx</code>, ניגודיות, <code>alt</code> וטבלאות).</span>
+                                <span lang="es" hidden><strong><code>0</code> errores abiertos verificados</strong> bajo <code>WCAG 2.2 AA (contraste 9:1)</code>, el Verificador de Canvas y controles M365 de <code>Anthology Ally</code> (encabezados, títulos y orden de lectura <code>.pptx</code>, contraste, <code>alt</code>, tablas y fórmulas Excel intactas).</span>
+                                <span lang="he" hidden><strong>אימות ל-<code>0</code> שגיאות פתוחות</strong> בתקן <code>WCAG 2.2 AA (ניגודיות 9:1)</code> ובודק Canvas / <code>Anthology Ally</code> (כותרות שקופיות וסדר קריאה ב-<code>.pptx</code>, ניגודיות, <code>alt</code> וטבלאות).</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>2027 Canvas UI-Drift &amp; <code>WCAG 1.4.5</code> Screenshot Audit Included:</strong> Flags pasted pre-2027 UI screenshots and hard-coded sidebar directions (<em>&ldquo;click Modules on the left&rdquo;</em>) so departments solve both <code>ADA Title II</code> (Apr. 2027) and the Mid-2027 Canvas UI cutover in one pass, with drop-in <code>*_Remediated_WCAG22AA.imscc</code> cartridges + <code>CSV</code> Register + signed 1-Page <code>106/106 PDF/UA-1</code> Scorecard (7 business days).</span>
-                                <span lang="es"><strong>Incluye Auditoría de Cambio de Interfaz Canvas 2027 (<code>WCAG 1.4.5</code>):</strong> Detecta capturas de pantalla obsoletas e instrucciones fijas de menú lateral junto con paquetes <code>*_Remediated_WCAG22AA.imscc</code> listos para importar + registro <code>CSV</code> + Reporte Ejecutivo <code>PDF/UA-1</code> (7 días hábiles).</span>
-                                <span lang="he"><strong>כולל בדיקת תאימות לממשק Canvas 2027 (<code>WCAG 1.4.5</code>):</strong> איתור צילומי מסך והנחיות ניווט קשיחות לצד קובצי <code>*_Remediated_WCAG22AA.imscc</code> מוכנים לייבוא + יומן <code>CSV</code> + דוח מנהלים בתקן <code>PDF/UA-1</code> (תוך 7 ימי עסקים).</span>
+                                <span lang="es" hidden><strong>Incluye Auditoría de Cambio de Interfaz Canvas 2027 (<code>WCAG 1.4.5</code>):</strong> Detecta capturas de pantalla obsoletas e instrucciones fijas de menú lateral junto con paquetes <code>*_Remediated_WCAG22AA.imscc</code> listos para importar + registro <code>CSV</code> + Reporte Ejecutivo <code>PDF/UA-1</code> (7 días hábiles).</span>
+                                <span lang="he" hidden><strong>כולל בדיקת תאימות לממשק Canvas 2027 (<code>WCAG 1.4.5</code>):</strong> איתור צילומי מסך והנחיות ניווט קשיחות לצד קובצי <code>*_Remediated_WCAG22AA.imscc</code> מוכנים לייבוא + יומן <code>CSV</code> + דוח מנהלים בתקן <code>PDF/UA-1</code> (תוך 7 ימי עסקים).</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-WCAG-LMS-T1%5D%20Request%20%244%2C950%20Canvas%20.imscc%20WCAG%202.2%20AA%20Remediation%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20Statement%20of%20Work%20(SOW)%20and%20Stripe%20P-Card%20%2F%20GPC%20Invoice%20option%20for%3A%0A-%20SKU%3A%20WCG-WCAG-LMS-T1%20(%244%2C950%20USD%20Fixed%20%E2%80%94%20Up%20to%205%20Canvas%20.imscc%20Courses%20%2F%20150%20HTML%20Pages)%0A-%20Institution%20%2F%20Academic%20Division%3A%20%0A-%20Course%20Count%3A%20%0A-%20Preferred%20Payment%20(P-Card%20%2F%20GPC%20%2F%20ACH%20PO)%3A%20">
                                 <span lang="en">Request $4,950 Canvas .imscc SOW / Invoice &rarr;</span>
-                                <span lang="es">Solicitar SOW Canvas .imscc ($4,950) &rarr;</span>
-                                <span lang="he">בקשת הזמנת עבודה לקורסי Canvas ($4,950) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW Canvas .imscc ($4,950) &rarr;</span>
+                                <span lang="he" hidden>בקשת הזמנת עבודה לקורסי Canvas ($4,950) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_Canvas_IMSCC_Remediation_Specimen.html">
                                 <span lang="en">View 1-Page Specimen Canvas &amp; Ally Scorecard (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Ver Reporte Muestra Canvas y Ally de 1 Página (HTML y PDF/UA-1)</span>
-                                <span lang="he">צפייה בדוגמת דוח קורסי Canvas ו-Ally בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Ver Reporte Muestra Canvas y Ally de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>צפייה בדוגמת דוח קורסי Canvas ו-Ally בן עמוד אחד (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1786,45 +1930,45 @@
                             <span class="sku-code-pill">SKU: WCG-WCAG-WEB-T2 &bull; &lt;$10K P-CARD / &lt;$15K GPC</span>
                             <h4>
                                 <span lang="en">Public .gov / .edu Website HTML WCAG 2.2 AA (9:1) Remediation Sprint</span>
-                                <span lang="es">Sprint de Auditoría y Remediación Web HTML (.gov / .edu) WCAG 2.2 AA</span>
-                                <span lang="he">ספרינט ביקורת והנגשת אתרי HTML ציבוריים (.gov / .edu) לתקן WCAG 2.2 AA</span>
+                                <span lang="es" hidden>Sprint de Auditoría y Remediación Web HTML (.gov / .edu) WCAG 2.2 AA</span>
+                                <span lang="he" hidden>ספרינט ביקורת והנגשת אתרי HTML ציבוריים (.gov / .edu) לתקן WCAG 2.2 AA</span>
                             </h4>
                             <p class="sku-price-line">
-                                $6,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                $6,950 <span lang="en">USD Fixed</span><span lang="es" hidden>USD Fijo</span><span lang="he" hidden>USD מחיר קבוע</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">Clears $10K State/Municipal P-Card &amp; $15K Federal FAR 2.101 GPC &bull; Apr 2027 ADA Ready</span>
-                                    <span lang="es">Debajo de $10K P-Card Estatal/Municipal y $15K GPC Federal (FAR 2.101) &bull; Plazo ADA Abr 2027</span>
-                                    <span lang="he">מתחת לתקרות $10K P-Card ו-$15K GPC פדרלי &bull; כולל אימות חוזר לאחר הטמעה</span>
+                                    <span lang="es" hidden>Debajo de $10K P-Card Estatal/Municipal y $15K GPC Federal (FAR 2.101) &bull; Plazo ADA Abr 2027</span>
+                                    <span lang="he" hidden>מתחת לתקרות $10K P-Card ו-$15K GPC פדרלי &bull; כולל אימות חוזר לאחר הטמעה</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en">Automated &amp; forensic <code>WCAG 2.2 Level AA (9:1)</code> &amp; <code>DOJ ADA Title II (28 CFR Part 35)</code> crawl across up to <strong>250 public <code>.gov</code> / <code>.edu</code> HTML URLs</strong>.</span>
-                                <span lang="es">Rastreo y auditoría forense <code>WCAG 2.2 AA (9:1)</code> y <code>ADA Título II (28 CFR Parte 35)</code> en hasta <strong>250 URLs públicas <code>.gov</code> / <code>.edu</code></strong>.</span>
-                                <span lang="he">סריקה הנדסית מעמיקה לפי <code>WCAG 2.2 AA (9:1)</code> ו-<code>ADA Title II</code> לעד <strong>250 כתובות URL ציבוריות</strong>.</span>
+                                <span lang="es" hidden>Rastreo y auditoría forense <code>WCAG 2.2 AA (9:1)</code> y <code>ADA Título II (28 CFR Parte 35)</code> en hasta <strong>250 URLs públicas <code>.gov</code> / <code>.edu</code></strong>.</span>
+                                <span lang="he" hidden>סריקה הנדסית מעמיקה לפי <code>WCAG 2.2 AA (9:1)</code> ו-<code>ADA Title II</code> לעד <strong>250 כתובות URL ציבוריות</strong>.</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Production-ready HTML/CSS remediation patches or Git PRs</strong> resolving <code>&lt;html lang&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;main&gt;</code> landmarks, heading hierarchy, &ge; 9:1 contrast, <code>img[alt]</code>, table semantics, form <code>&lt;label&gt;</code>, and <code>&lt;iframe title&gt;</code>.</span>
-                                <span lang="es"><strong>Parches HTML/CSS o Pull Requests listos para producción</strong> corrigiendo idioma, hitos <code>&lt;main&gt;</code>, jerarquía de encabezados, contraste &ge; 9:1, tablas, formularios e <code>iframes</code>.</span>
-                                <span lang="he"><strong>תיקוני קוד HTML/CSS מוכנים לייצור (או Pull Requests)</strong> עבור שפת מסמך, <code>&lt;main&gt;</code>, היררכיית כותרות, ניגודיות, טפסים וטבלאות.</span>
+                                <span lang="es" hidden><strong>Parches HTML/CSS o Pull Requests listos para producción</strong> corrigiendo idioma, hitos <code>&lt;main&gt;</code>, jerarquía de encabezados, contraste &ge; 9:1, tablas, formularios e <code>iframes</code>.</span>
+                                <span lang="he" hidden><strong>תיקוני קוד HTML/CSS מוכנים לייצור (או Pull Requests)</strong> עבור שפת מסמך, <code>&lt;main&gt;</code>, היררכיית כותרות, ניגודיות, טפסים וטבלאות.</span>
                             </li>
                             <li>
                                 <span lang="en">Prioritized <code>CSV</code> URL Violation Register + post-deployment verification + signed 1-Page <code>106/106 PDF/UA-1</code> Scorecard &amp; <code>28 CFR Part 35</code> MFR (10 business days).</span>
-                                <span lang="es">Registro priorizado en <code>CSV</code> + re-verificación tras despliegue + Reporte Ejecutivo <code>PDF/UA-1</code> y MFR firmado (10 días hábiles).</span>
-                                <span lang="he">יומן הפרות מתועדף ב-<code>CSV</code> + סריקת אימות חוזרת + דוח מנהלים חתום בתקן <code>PDF/UA-1</code> (תוך 10 ימי עסקים).</span>
+                                <span lang="es" hidden>Registro priorizado en <code>CSV</code> + re-verificación tras despliegue + Reporte Ejecutivo <code>PDF/UA-1</code> y MFR firmado (10 días hábiles).</span>
+                                <span lang="he" hidden>יומן הפרות מתועדף ב-<code>CSV</code> + סריקת אימות חוזרת + דוח מנהלים חתום בתקן <code>PDF/UA-1</code> (תוך 10 ימי עסקים).</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-WCAG-WEB-T2%5D%20Request%20%246%2C950%20Web%20WCAG%202.2%20AA%20GPC%20Remediation%20Sprint%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20FAR%2013.2%20Micro-Purchase%20SOW%20(%246%2C950%20USD)%20for%3A%0A-%20SKU%3A%20WCG-WCAG-WEB-T2%20(Public%20.gov%20%2F%20.edu%20Web%20HTML%20WCAG%202.2%20AA%20Sprint%20%E2%80%94%20Up%20to%20250%20URLs)%0A-%20Institution%20%2F%20Municipality%20%2F%20Agency%3A%20%0A-%20Primary%20Website%20Domain%3A%20%0A-%20Preferred%20Payment%20(GPC%20%2F%20P-Card%20%2F%20ACH%20PO)%3A%20">
                                 <span lang="en">Request $6,950 Web WCAG GPC Sprint SOW &rarr;</span>
-                                <span lang="es">Solicitar SOW Sprint Web WCAG ($6,950 GPC) &rarr;</span>
-                                <span lang="he">בקשת הזמנת עבודה לספרינט Web WCAG ($6,950) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW Sprint Web WCAG ($6,950 GPC) &rarr;</span>
+                                <span lang="he" hidden>בקשת הזמנת עבודה לספרינט Web WCAG ($6,950) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_GovEdu_Web_WCAG22AA_Sprint_Specimen.html">
                                 <span lang="en">View 1-Page Specimen 250-URL Web Sprint MFR (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Ver Certificado Muestra Sprint Web de 1 Página (HTML y PDF/UA-1)</span>
-                                <span lang="he">צפייה בדוגמת תעודת ספרינט אתרי Web בת עמוד אחד (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Ver Certificado Muestra Sprint Web de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>צפייה בדוגמת תעודת ספרינט אתרי Web בת עמוד אחד (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1835,50 +1979,50 @@
                             <span class="sku-code-pill">SKU: WCG-AI-IVV-T1 &bull; NAICS 541690 / 541512</span>
                             <h4>
                                 <span lang="en">AI-Built App, Chatbot &amp; Course IV&amp;V Sign-Off &amp; Hardening</span>
-                                <span lang="es">Certificación IV&amp;V y Blindaje para Apps, Chatbots y Cursos Creados con IA</span>
-                                <span lang="he">הסמכת IV&amp;V והקשחת אבטחה ונגישות ליישומי ווב וקורסים שנבנו עם AI</span>
+                                <span lang="es" hidden>Certificación IV&amp;V y Blindaje para Apps, Chatbots y Cursos Creados con IA</span>
+                                <span lang="he" hidden>הסמכת IV&amp;V והקשחת אבטחה ונגישות ליישומי ווב וקורסים שנבנו עם AI</span>
                             </h4>
                             <p class="sku-price-line">
-                                $3,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                $3,950 <span lang="en">USD Fixed</span><span lang="es" hidden>USD Fijo</span><span lang="he" hidden>USD מחיר קבוע</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">Fits &le; $5,000 Campus / Municipal P-Card &amp; FAR 13.2 GPC &bull; Independent Go-Live Sign-Off</span>
-                                    <span lang="es">Dentro de P-Card de $5,000 USD y GPC Federal &bull; Dictamen Independiente de Salida a Producción</span>
-                                    <span lang="he">מותאם לתקרות כרטיס רכש ($5,000) &bull; אישור חיצוני בלתי-תלוי לפני עלייה לאוויר</span>
+                                    <span lang="es" hidden>Dentro de P-Card de $5,000 USD y GPC Federal &bull; Dictamen Independiente de Salida a Producción</span>
+                                    <span lang="he" hidden>מותאם לתקרות כרטיס רכש ($5,000) &bull; אישור חיצוני בלתי-תלוי לפני עלייה לאוויר</span>
                                 </span>
                                 <span class="sku-redteam-tag">
                                     <span lang="en">RED TEAM TEST</span>
-                                    <span lang="es">PRUEBA RED TEAM</span>
-                                    <span lang="he">מבדק RED TEAM</span>
+                                    <span lang="es" hidden>PRUEBA RED TEAM</span>
+                                    <span lang="he" hidden>מבדק RED TEAM</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en"><strong>Independent Third-Party Verification for AI-Generated Tools:</strong> Audits and hardens <strong>1 faculty- or staff-built AI web app, PWA, chatbot UI, or interactive module</strong> (&le; 25 views/components built in Claude Code, Lovable, Cursor, or custom HTML/JS) to <code>0</code> <code>WCAG 2.2 AA (9:1)</code> &amp; <code>Section 508</code> errors.</span>
-                                <span lang="es"><strong>Verificación Independiente para Herramientas Generadas con IA:</strong> Audita y blinda <strong>1 aplicación web, PWA, interfaz de chatbot o módulo interactivo</strong> (&le; 25 vistas creadas en Claude Code, Lovable, Cursor o HTML/JS) a <code>0</code> errores <code>WCAG 2.2 AA (9:1)</code> y <code>Sección 508</code>.</span>
-                                <span lang="he"><strong>בדיקה והסמכה חיצונית לכלי AI פנים-ארגוניים:</strong> ביקורת והקשחה של <strong>יישום ווב, PWA, ממשק צ'אטבוט או מודול לימודי אחד</strong> (&le; 25 מסכים שנבנו ב-Claude Code, Lovable או HTML/JS) ל-<code>0</code> שגיאות <code>WCAG 2.2 AA (9:1)</code>.</span>
+                                <span lang="es" hidden><strong>Verificación Independiente para Herramientas Generadas con IA:</strong> Audita y blinda <strong>1 aplicación web, PWA, interfaz de chatbot o módulo interactivo</strong> (&le; 25 vistas creadas en Claude Code, Lovable, Cursor o HTML/JS) a <code>0</code> errores <code>WCAG 2.2 AA (9:1)</code> y <code>Sección 508</code>.</span>
+                                <span lang="he" hidden><strong>בדיקה והסמכה חיצונית לכלי AI פנים-ארגוניים:</strong> ביקורת והקשחה של <strong>יישום ווב, PWA, ממשק צ'אטבוט או מודול לימודי אחד</strong> (&le; 25 מסכים שנבנו ב-Claude Code, Lovable או HTML/JS) ל-<code>0</code> שגיאות <code>WCAG 2.2 AA (9:1)</code>.</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Zero-Egress <code>FERPA</code> / <code>HIPAA</code> / <code>FAR 52.204-21</code> Security Review:</strong> Eliminates exposed client API keys, unguarded cloud PII/FCI prompt leakage, indirect prompt injection, and destructive DB calls under <code>CMMC 2.0 Level 1</code> discipline.</span>
-                                <span lang="es"><strong>Revisión de Seguridad Cero-Egreso (<code>FERPA</code> / <code>HIPAA</code> / <code>FAR 52.204-21</code>):</strong> Elimina llaves API expuestas, fugas de PII/FCI hacia la nube, inyección indirecta de prompts y llamadas destructivas bajo disciplina <code>CMMC 2.0 Nivel 1</code>.</span>
-                                <span lang="he"><strong>בקרת אבטחת מידע ופרטיות (<code>FERPA</code> / <code>HIPAA</code> / <code>CMMC L1</code>):</strong> חסימת דליפת מידע רגיש או מפתחות API לענן, הזרקת הנחיות עקיפה ופקודות מסד נתונים הרסניות.</span>
+                                <span lang="es" hidden><strong>Revisión de Seguridad Cero-Egreso (<code>FERPA</code> / <code>HIPAA</code> / <code>FAR 52.204-21</code>):</strong> Elimina llaves API expuestas, fugas de PII/FCI hacia la nube, inyección indirecta de prompts y llamadas destructivas bajo disciplina <code>CMMC 2.0 Nivel 1</code>.</span>
+                                <span lang="he" hidden><strong>בקרת אבטחת מידע ופרטיות (<code>FERPA</code> / <code>HIPAA</code> / <code>CMMC L1</code>):</strong> חסימת דליפת מידע רגיש או מפתחות API לענן, הזרקת הנחיות עקיפה ופקודות מסד נתונים הרסניות.</span>
                             </li>
                             <li>
                                 <span lang="en">Signed 1-Page <code>106/106 PDF/UA-1</code> Independent IV&amp;V Go-Live Certificate &amp; <code>28 CFR Part 35</code> / Security MFR with <code>W3C PROV-O</code> SHA-256 hashes for CIO, Provost, or Board approval (5 business days).</span>
-                                <span lang="es">Certificado Independiente IV&amp;V de 1 página en <code>106/106 PDF/UA-1</code> y MFR <code>28 CFR Parte 35</code> con hashes SHA-256 <code>W3C PROV-O</code> para aprobación de TI o Rectoría (5 días hábiles).</span>
-                                <span lang="he">תעודת הסמכת IV&amp;V חתומה בתקן <code>106/106 PDF/UA-1</code> עם חתימות SHA-256 לאישור מנמ"ר או הנהלה (תוך 5 ימי עסקים).</span>
+                                <span lang="es" hidden>Certificado Independiente IV&amp;V de 1 página en <code>106/106 PDF/UA-1</code> y MFR <code>28 CFR Parte 35</code> con hashes SHA-256 <code>W3C PROV-O</code> para aprobación de TI o Rectoría (5 días hábiles).</span>
+                                <span lang="he" hidden>תעודת הסמכת IV&amp;V חתומה בתקן <code>106/106 PDF/UA-1</code> עם חתימות SHA-256 לאישור מנמ"ר או הנהלה (תוך 5 ימי עסקים).</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-AI-IVV-T1%5D%20Request%20%243%2C950%20AI-Built%20App%20%2F%20Course%20IV%26V%20Sign-Off%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Price%20Statement%20of%20Work%20(SOW)%20and%20Stripe%20P-Card%20%2F%20GPC%20Invoice%20option%3A%0A-%20SKU%3A%20WCG-AI-IVV-T1%20(%243%2C950%20USD%20Fixed%20%E2%80%94%20AI-Built%20App%2C%20Chatbot%20%26%20Course%20IV%26V%20Sign-Off%20%26%20Hardening)%0A-%20Institution%20%2F%20School%20%2F%20Agency%3A%20%0A-%20App%20or%20Module%20URL%20%2F%20Stack%3A%20%0A-%20Preferred%20Payment%20(P-Card%20%2F%20GPC%20%2F%20ACH%20PO)%3A%20">
                                 <span lang="en">Request $3,950 AI App IV&amp;V Sign-Off SOW &rarr;</span>
-                                <span lang="es">Solicitar SOW Certificación IV&amp;V IA ($3,950) &rarr;</span>
-                                <span lang="he">בקשת הצעה להסמכת IV&amp;V לכלי AI ($3,950) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW Certificación IV&amp;V IA ($3,950) &rarr;</span>
+                                <span lang="he" hidden>בקשת הצעה להסמכת IV&amp;V לכלי AI ($3,950) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_AI_IVV_GoLive_Certificate_Specimen.html">
                                 <span lang="en">View 1-Page Specimen Sign-Off Certificate (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Ver Certificado Muestra de 1 Página (HTML y PDF/UA-1)</span>
-                                <span lang="he">צפייה בדוגמת תעודת הסמכה בת עמוד אחד (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Ver Certificado Muestra de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>צפייה בדוגמת תעודת הסמכה בת עמוד אחד (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1886,8 +2030,8 @@
 
                 <h3 class="sku-category-heading" style="margin-top: 1.35rem;">
                     <span lang="en">Part C: Webcognita Horizon Bilingual (en-US / es-MX) Screen-Reader &amp; WCAG 3.0 APCA Consulting Services</span>
-                    <span lang="es">Parte C: Servicios de Consultoría Webcognita Horizon Bilingüe (en-US / es-MX) y Contraste WCAG 3.0 APCA</span>
-                    <span lang="he">חלק ג': שירותי ייעוץ והנגשה Webcognita Horizon לדו-לשוניות (<span dir="ltr">en-US / es-MX</span>) וניגודיות WCAG 3.0 APCA</span>
+                    <span lang="es" hidden>Parte C: Servicios de Consultoría Webcognita Horizon Bilingüe (en-US / es-MX) y Contraste WCAG 3.0 APCA</span>
+                    <span lang="he" hidden>חלק ג': שירותי ייעוץ והנגשה Webcognita Horizon לדו-לשוניות (<span dir="ltr">en-US / es-MX</span>) וניגודיות WCAG 3.0 APCA</span>
                 </h3>
                 <div class="sku-grid">
                     <!-- SKU HORIZON-HSI-T1: $6,450 Forensic Auditing & Custom Bilingual / APCA Remediation -->
@@ -1896,45 +2040,45 @@
                             <span class="sku-code-pill">SKU: WCG-HORIZON-HSI-T1 &bull; NAICS 541690 / 541511</span>
                             <h4>
                                 <span lang="en">Horizon Bilingual (en-US / es-MX) &amp; WCAG 3.0 APCA Custom Remediation Sprint</span>
-                                <span lang="es">Sprint Horizon de Auditoría y Remediación Bilingüe (en-US / es-MX) y WCAG 3.0 APCA</span>
-                                <span lang="he">ספרינט ביקורת והנגשה מותאמת Horizon לדו-לשוניות (<span dir="ltr">en-US / es-MX</span>) ו-WCAG 3.0 APCA</span>
+                                <span lang="es" hidden>Sprint Horizon de Auditoría y Remediación Bilingüe (en-US / es-MX) y WCAG 3.0 APCA</span>
+                                <span lang="he" hidden>ספרינט ביקורת והנגשה מותאמת Horizon לדו-לשוניות (<span dir="ltr">en-US / es-MX</span>) ו-WCAG 3.0 APCA</span>
                             </h4>
                             <p class="sku-price-line">
-                                $6,450 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                $6,450 <span lang="en">USD Fixed</span><span lang="es" hidden>USD Fijo</span><span lang="he" hidden>USD מחיר קבוע</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">Clears $10K State/Campus P-Card &amp; $15K Federal GPC &bull; Pure Consulting &amp; Custom Remediation</span>
-                                    <span lang="es">Debajo de $10K P-Card Institucional y $15K GPC Federal &bull; 100% Servicios Profesionales</span>
-                                    <span lang="he">מתחת לתקרות $10K P-Card ו-$15K GPC פדרלי &bull; ייעוץ ותיקון קוד מותאם ללא חומרה או SaaS</span>
+                                    <span lang="es" hidden>Debajo de $10K P-Card Institucional y $15K GPC Federal &bull; 100% Servicios Profesionales</span>
+                                    <span lang="he" hidden>מתחת לתקרות $10K P-Card ו-$15K GPC פדרלי &bull; ייעוץ ותיקון קוד מותאם ללא חומרה או SaaS</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en"><strong>Forensic Auditing &amp; Custom Bilingual Phonetic Remediation (<code>WCAG 3.1.1 / 3.1.2</code>):</strong> Audits and custom-remediates up to <strong>5 bilingual Canvas <code>.imscc</code> course exports</strong> (or <strong>150 public <code>.gov</code> / <code>.edu</code> bilingual HTML pages</strong>), injecting <code>lang="es-MX"</code> voice-switch tags, restoring stripped Spanish diacritics, and converting inline math strings into natural speech for VoiceOver, NVDA, JAWS, and TalkBack.</span>
-                                <span lang="es"><strong>Auditoría Forense y Remediación Fonética Bilingüe (<code>WCAG 3.1.1 / 3.1.2</code>):</strong> Audita y remedia a medida hasta <strong>5 paquetes bilingües Canvas <code>.imscc</code></strong> (o <strong>150 páginas HTML públicas <code>.gov</code> / <code>.edu</code></strong>), insertando etiquetas <code>lang="es-MX"</code>, restaurando acentos y convirtiendo notación matemática en voz natural.</span>
-                                <span lang="he"><strong>ביקורת פורנזית ותיקון פונטי דו-לשוני (<code>WCAG 3.1.1 / 3.1.2</code>):</strong> סריקה ותיקון מותאם לעד <strong>5 חבילות קורסי Canvas <code>.imscc</code> דו-לשוניות</strong> (או <strong>150 עמודי HTML ציבוריים</strong>), כולל תיוג <code>lang="es-MX"</code>, שחזור ניקוד/טעמים והמרת נוסחאות לטקסט דבור לקוראי מסך.</span>
+                                <span lang="es" hidden><strong>Auditoría Forense y Remediación Fonética Bilingüe (<code>WCAG 3.1.1 / 3.1.2</code>):</strong> Audita y remedia a medida hasta <strong>5 paquetes bilingües Canvas <code>.imscc</code></strong> (o <strong>150 páginas HTML públicas <code>.gov</code> / <code>.edu</code></strong>), insertando etiquetas <code>lang="es-MX"</code>, restaurando acentos y convirtiendo notación matemática en voz natural.</span>
+                                <span lang="he" hidden><strong>ביקורת פורנזית ותיקון פונטי דו-לשוני (<code>WCAG 3.1.1 / 3.1.2</code>):</strong> סריקה ותיקון מותאם לעד <strong>5 חבילות קורסי Canvas <code>.imscc</code> דו-לשוניות</strong> (או <strong>150 עמודי HTML ציבוריים</strong>), כולל תיוג <code>lang="es-MX"</code>, שחזור ניקוד/טעמים והמרת נוסחאות לטקסט דבור לקוראי מסך.</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Mathematical <code>WCAG 3.0 APCA (SAPC-4g)</code> High-Glare Mobile Contrast Engineering:</strong> Upgrades sub-threshold CSS pairs passing legacy <code>4.5:1</code> checks into verified Gold Tier <code>|L<sub>c</sub>| &ge; 90</code> and <code>9:1</code> Double-Contrast Guard tokens for outdoor mobile readability.</span>
-                                <span lang="es"><strong>Ingeniería Matemática de Contraste Móvil <code>WCAG 3.0 APCA (SAPC-4g)</code>:</strong> Eleva estilos CSS débiles hacia nivel Oro <code>|L<sub>c</sub>| &ge; 90</code> y contraste <code>9:1</code> para lectura móvil bajo sol intenso.</span>
-                                <span lang="he"><strong>הנדסת ניגודיות מתמטית <code>WCAG 3.0 APCA (SAPC-4g)</code> למסכי מובייל:</strong> שדרוג צבעי CSS וטיפוגרפיה לרמת Gold (<code>|L<sub>c</sub>| &ge; 90</code> וניגודיות <code>9:1</code>) לקריאות מיטבית באור שמש חזק.</span>
+                                <span lang="es" hidden><strong>Ingeniería Matemática de Contraste Móvil <code>WCAG 3.0 APCA (SAPC-4g)</code>:</strong> Eleva estilos CSS débiles hacia nivel Oro <code>|L<sub>c</sub>| &ge; 90</code> y contraste <code>9:1</code> para lectura móvil bajo sol intenso.</span>
+                                <span lang="he" hidden><strong>הנדסת ניגודיות מתמטית <code>WCAG 3.0 APCA (SAPC-4g)</code> למסכי מובייל:</strong> שדרוג צבעי CSS וטיפוגרפיה לרמת Gold (<code>|L<sub>c</sub>| &ge; 90</code> וניגודיות <code>9:1</code>) לקריאות מיטבית באור שמש חזק.</span>
                             </li>
                             <li>
                                 <span lang="en">Drop-in custom-remediated <code>.imscc</code> / HTML deliverables + <code>CSV</code> Register + signed 1-Page <code>106/106 PDF/UA-1</code> Conformance MFR (7 business days, zero campus IT API keys, zero student PII).</span>
-                                <span lang="es">Archivos <code>.imscc</code> / HTML remediados listos para importar + registro <code>CSV</code> + MFR firmado en <code>106/106 PDF/UA-1</code> (7 días hábiles, sin llaves API ni datos FERPA).</span>
-                                <span lang="he">קבצי <code>.imscc</code> / HTML מתוקנים מוכנים להטמעה + יומן <code>CSV</code> + מזכר תאימות חתום בתקן <code>106/106 PDF/UA-1</code> (תוך 7 ימי עסקים).</span>
+                                <span lang="es" hidden>Archivos <code>.imscc</code> / HTML remediados listos para importar + registro <code>CSV</code> + MFR firmado en <code>106/106 PDF/UA-1</code> (7 días hábiles, sin llaves API ni datos FERPA).</span>
+                                <span lang="he" hidden>קבצי <code>.imscc</code> / HTML מתוקנים מוכנים להטמעה + יומן <code>CSV</code> + מזכר תאימות חתום בתקן <code>106/106 PDF/UA-1</code> (תוך 7 ימי עסקים).</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-HORIZON-HSI-T1%5D%20Request%20%246%2C450%20Horizon%20Bilingual%20%26%20APCA%20Remediation%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Fee%20Professional%20Services%20Statement%20of%20Work%20(SOW)%20(%246%2C450%20USD)%20for%3A%0A-%20SKU%3A%20WCG-HORIZON-HSI-T1%20(Horizon%20Bilingual%20en-US%2Fes-MX%20%26%20WCAG%203.0%20APCA%20Custom%20Remediation%20Sprint)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Target%20Scope%20(5%20.imscc%20Courses%20or%20150%20Web%20URLs)%3A%20%0A-%20Preferred%20Payment%20(GPC%20%2F%20P-Card%20%2F%20ACH%20PO)%3A%20">
                                 <span lang="en">Request $6,450 Horizon Bilingual &amp; APCA SOW &rarr;</span>
-                                <span lang="es">Solicitar SOW Horizon Bilingüe y APCA ($6,450) &rarr;</span>
-                                <span lang="he">בקשת הזמנת עבודה Horizon דו-לשוני ו-APCA ($6,450) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW Horizon Bilingüe y APCA ($6,450) &rarr;</span>
+                                <span lang="he" hidden>בקשת הזמנת עבודה Horizon דו-לשוני ו-APCA ($6,450) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_Horizon_Bilingual_APCA_Specimen.html">
                                 <span lang="en">View 1-Page Specimen Horizon Conformance MFR (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Ver MFR Muestra Horizon de 1 Página (HTML y PDF/UA-1)</span>
-                                <span lang="he">צפייה בדוגמת מזכר תאימות Horizon בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Ver MFR Muestra Horizon de 1 Página (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>צפייה בדוגמת מזכר תאימות Horizon בן עמוד אחד (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1945,45 +2089,45 @@
                             <span class="sku-code-pill">SKU: WCG-HORIZON-ADV-T2 &bull; NAICS 541690 / 611430</span>
                             <h4>
                                 <span lang="en">Horizon Bilingual &amp; APCA Advisory Playbook + Live Staff Training</span>
-                                <span lang="es">Manual Institucional Horizon Bilingüe y APCA + Capacitación en Vivo</span>
-                                <span lang="he">מדריך מדיניות מוסדי Horizon והדרכת צוותים חיה</span>
+                                <span lang="es" hidden>Manual Institucional Horizon Bilingüe y APCA + Capacitación en Vivo</span>
+                                <span lang="he" hidden>מדריך מדיניות מוסדי Horizon והדרכת צוותים חיה</span>
                             </h4>
                             <p class="sku-price-line">
-                                $8,950 <span lang="en">USD Fixed</span><span lang="es">USD Fijo</span><span lang="he">USD מחיר קבוע</span>
+                                $8,950 <span lang="en">USD Fixed</span><span lang="es" hidden>USD Fijo</span><span lang="he" hidden>USD מחיר קבוע</span>
                                 <span class="sku-price-sub">
                                     <span lang="en">Clears $10K State/Campus P-Card &amp; $15K Federal GPC &bull; Advisory Playbook &amp; Live Training</span>
-                                    <span lang="es">Debajo de $10K P-Card Estatal y $15K GPC Federal &bull; Manual Técnico y Taller en Vivo</span>
-                                    <span lang="he">מתחת לתקרות $10K P-Card ו-$15K GPC פדרלי &bull; ספר נהלים מותאם וסדנה מקצועית חיה</span>
+                                    <span lang="es" hidden>Debajo de $10K P-Card Estatal y $15K GPC Federal &bull; Manual Técnico y Taller en Vivo</span>
+                                    <span lang="he" hidden>מתחת לתקרות $10K P-Card ו-$15K GPC פדרלי &bull; ספר נהלים מותאם וסדנה מקצועית חיה</span>
                                 </span>
                             </p>
                         </header>
                         <ul>
                             <li>
                                 <span lang="en"><strong>Forensic Workflow Baseline Audit:</strong> Evaluates a representative cross-section of your institution&rsquo;s current LMS shells, bilingual public web pages, and PDF bulletins ahead of the April 2027 <code>DOJ ADA Title II</code> (<code>28 CFR Part 35</code>) deadline.</span>
-                                <span lang="es"><strong>Diagnóstico Forense de Flujo Editorial:</strong> Evalúa una muestra representativa de aulas LMS, páginas web bilingües y boletines PDF rumbo al plazo federal <code>ADA Título II</code> (<code>28 CFR Parte 35</code>, abril 2027).</span>
-                                <span lang="he"><strong>אבחון פורנזי של תהליכי הפקת התוכן:</strong> סקירת מדגם מייצג של קורסי LMS, עמודי ווב דו-לשוניים ומסמכי PDF לקראת יישום תקנות <code>DOJ ADA Title II</code> (אפריל 2027).</span>
+                                <span lang="es" hidden><strong>Diagnóstico Forense de Flujo Editorial:</strong> Evalúa una muestra representativa de aulas LMS, páginas web bilingües y boletines PDF rumbo al plazo federal <code>ADA Título II</code> (<code>28 CFR Parte 35</code>, abril 2027).</span>
+                                <span lang="he" hidden><strong>אבחון פורנזי של תהליכי הפקת התוכן:</strong> סקירת מדגם מייצג של קורסי LMS, עמודי ווב דו-לשוניים ומסמכי PDF לקראת יישום תקנות <code>DOJ ADA Title II</code> (אפריל 2027).</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Custom Institutional Advisory Playbook:</strong> Delivers a tailored authoring and QA playbook establishing repeatable <code>WCAG 2.2 AA (9:1)</code>, mathematical <code>WCAG 3.0 APCA</code> typography, <code>en-US / es-MX</code> language-tagging, and <code>PDF/UA-1</code> standards.</span>
-                                <span lang="es"><strong>Manual Consultivo a Medida:</strong> Entrega un protocolo institucional de autoría y control de calidad para <code>WCAG 2.2 AA (9:1)</code>, tipografía <code>WCAG 3.0 APCA</code>, etiquetado <code>en-US / es-MX</code> y <code>PDF/UA-1</code>.</span>
-                                <span lang="he"><strong>ספר נהלים והנחיות מותאם לארגון (Advisory Playbook):</strong> גיבוש מדריך עבודה מעשי לעמידה ב-<code>WCAG 2.2 AA (9:1)</code>, טיפוגרפיית <code>WCAG 3.0 APCA</code>, תיוג שפה <code>en-US / es-MX</code> ו-<code>PDF/UA-1</code>.</span>
+                                <span lang="es" hidden><strong>Manual Consultivo a Medida:</strong> Entrega un protocolo institucional de autoría y control de calidad para <code>WCAG 2.2 AA (9:1)</code>, tipografía <code>WCAG 3.0 APCA</code>, etiquetado <code>en-US / es-MX</code> y <code>PDF/UA-1</code>.</span>
+                                <span lang="he" hidden><strong>ספר נהלים והנחיות מותאם לארגון (Advisory Playbook):</strong> גיבוש מדריך עבודה מעשי לעמידה ב-<code>WCAG 2.2 AA (9:1)</code>, טיפוגרפיית <code>WCAG 3.0 APCA</code>, תיוג שפה <code>en-US / es-MX</code> ו-<code>PDF/UA-1</code>.</span>
                             </li>
                             <li>
                                 <span lang="en"><strong>Half-Day Live Virtual Staff Training:</strong> Hands-on workshop for Instructional Designers, Faculty Leads, Web Teams, or Public Information Officers + signed Readiness Assessment MFR (10 business days, zero hardware or SaaS lock-in).</span>
-                                <span lang="es"><strong>Taller Virtual Práctico en Vivo (Medio Día):</strong> Capacitación directa para diseñadores instruccionales, docentes líderes, equipos web o comunicación social + MFR de Preparación firmado (10 días hábiles).</span>
-                                <span lang="he"><strong>סדנת הדרכה מעשית חיה (חצי יום):</strong> הכשרה מקצועית למפתחי למידה, צוותי הוראה, צוותי דיגיטל ודוברות + מזכר מוכנות חתום (תוך 10 ימי עסקים).</span>
+                                <span lang="es" hidden><strong>Taller Virtual Práctico en Vivo (Medio Día):</strong> Capacitación directa para diseñadores instruccionales, docentes líderes, equipos web o comunicación social + MFR de Preparación firmado (10 días hábiles).</span>
+                                <span lang="he" hidden><strong>סדנת הדרכה מעשית חיה (חצי יום):</strong> הכשרה מקצועית למפתחי למידה, צוותי הוראה, צוותי דיגיטל ודוברות + מזכר מוכנות חתום (תוך 10 ימי עסקים).</span>
                             </li>
                         </ul>
                         <footer>
                             <a class="sku-cta-link" href="mailto:alan@webcognita.com?cc=contracts%40webcognita.com&amp;subject=%5BCLIENT%20LEAD%20%E2%80%A2%20WCG-HORIZON-ADV-T2%5D%20Request%20%248%2C950%20Horizon%20Advisory%20Playbook%20%2B%20Training%20SOW&amp;body=Webcognita%20LLC%20Procurement%20Desk%20(UEI%3A%20EZ34U9KNJA17%20%7C%20CAGE%3A%204ZCN6)%2C%0A%0APlease%20send%20a%201-Page%20Fixed-Fee%20Professional%20Services%20Statement%20of%20Work%20(SOW)%20(%248%2C950%20USD)%20for%3A%0A-%20SKU%3A%20WCG-HORIZON-ADV-T2%20(Horizon%20Bilingual%20%26%20APCA%20Advisory%20Playbook%20%2B%20Live%20Staff%20Training)%0A-%20Institution%20%2F%20Agency%3A%20%0A-%20Estimated%20Staff%20Attendees%3A%20%0A-%20Preferred%20Payment%20(GPC%20%2F%20P-Card%20%2F%20ACH%20PO)%3A%20">
                                 <span lang="en">Request $8,950 Horizon Playbook &amp; Training SOW &rarr;</span>
-                                <span lang="es">Solicitar SOW Manual y Capacitación Horizon ($8,950) &rarr;</span>
-                                <span lang="he">בקשת הזמנת עבודה למדריך והדרכת Horizon ($8,950) &larr;</span>
+                                <span lang="es" hidden>Solicitar SOW Manual y Capacitación Horizon ($8,950) &rarr;</span>
+                                <span lang="he" hidden>בקשת הזמנת עבודה למדריך והדרכת Horizon ($8,950) &larr;</span>
                             </a>
                             <a class="sku-specimen-link" href="docs/Webcognita_LLC_Horizon_APCA_Bilingual_Methodology_Brief.html">
                                 <span lang="en">Read 2-Page Horizon Methodology Brief (HTML &amp; PDF/UA-1)</span>
-                                <span lang="es">Leer Resumen Metodológico Horizon de 2 Páginas (HTML y PDF/UA-1)</span>
-                                <span lang="he">קריאת מסמך מתודולוגיית Horizon בן 2 עמודים (HTML ו-PDF/UA-1)</span>
+                                <span lang="es" hidden>Leer Resumen Metodológico Horizon de 2 Páginas (HTML y PDF/UA-1)</span>
+                                <span lang="he" hidden>קריאת מסמך מתודולוגיית Horizon בן 2 עמודים (HTML ו-PDF/UA-1)</span>
                             </a>
                         </footer>
                     </article>
@@ -1991,8 +2135,8 @@
 
                 <p style="font-size: 0.83rem; color: #0B1D3A; margin-top: 0.9rem; margin-bottom: 0; border-top: 1px solid #CBD5E1; padding-top: 0.65rem;">
                     <span lang="en"><strong>Catalog Governance (Schedule v2026.11):</strong> Webcognita LLC publishes firm-fixed commercial rates strictly for Dual-Gate production-verified capabilities (<code>WCAG 2.2 AA 9:1</code> + <code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> errors). Additional productized engineering packages are added to this public schedule as each capability completes rigorous sovereign enclave validation.</span>
-                    <span lang="es"><strong>Gobernanza del Catálogo (Versión 2026.11):</strong> Webcognita LLC publica tarifas comerciales fijas únicamente para paquetes verificados en producción bajo doble compuerta (<code>WCAG 2.2 AA 9:1</code> + <code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> errores). Nuevos paquetes productizados se incorporan tras completar validación determinista.</span>
-                    <span lang="he"><strong>מדיניות המחירון (גרסה 2026.11):</strong> Webcognita LLC מפרסמת תעריפים מסחריים קבועים אך ורק עבור חבילות הנדסיות שעברו אימות ייצור מלא בשני שערים (<code>WCAG 2.2 AA 9:1</code> ו-<code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> שגיאות), ומרחיבה את המחירון בהדרגה לאחר בדיקות איכות קפדניות.</span>
+                    <span lang="es" hidden><strong>Gobernanza del Catálogo (Versión 2026.11):</strong> Webcognita LLC publica tarifas comerciales fijas únicamente para paquetes verificados en producción bajo doble compuerta (<code>WCAG 2.2 AA 9:1</code> + <code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> errores). Nuevos paquetes productizados se incorporan tras completar validación determinista.</span>
+                    <span lang="he" hidden><strong>מדיניות המחירון (גרסה 2026.11):</strong> Webcognita LLC מפרסמת תעריפים מסחריים קבועים אך ורק עבור חבילות הנדסיות שעברו אימות ייצור מלא בשני שערים (<code>WCAG 2.2 AA 9:1</code> ו-<code>ISO 14289-1 PDF/UA-1 106/106</code>, <code>0</code> שגיאות), ומרחיבה את המחירון בהדרגה לאחר בדיקות איכות קפדניות.</span>
                 </p>
             </section>
 
@@ -2004,14 +2148,14 @@
                 <a href="https://www.webcognita.com/" class="back-link">&larr; Return to Webcognita Home</a>
             </div>
 
-            <div lang="es" style="margin-top: 1.25rem;">
+            <div lang="es" style="margin-top: 1.25rem;" hidden>
                 <h3>Contacto de Accesibilidad</h3>
                 <p><strong>Webcognita LLC &mdash; Alan Pruitt</strong><br>Correo electrónico: <a href="mailto:accessibility@webcognita.com?subject=Accesibilidad%20Digital%20-%20Webcognita" style="color: #0B1D3A; font-weight: 700;">accessibility@webcognita.com</a> &bull; Teléfono: <a href="tel:+19284211050" style="color: #0B1D3A; font-weight: 700;">(928) 421-1050</a></p>
 
                 <a href="https://www.webcognita.com/" class="back-link">&larr; Volver al Inicio de Webcognita</a>
             </div>
 
-            <div lang="he" dir="rtl" style="margin-top: 1.25rem;">
+            <div lang="he" dir="rtl" style="margin-top: 1.25rem;" hidden>
                 <h3>יצירת קשר בנושא נגישות</h3>
                 <p><strong>Webcognita LLC &mdash; Alan Pruitt</strong><br>דוא"ל: <a href="mailto:accessibility@webcognita.com?subject=Accessibility%20Conformance%20-%20Webcognita" dir="ltr" style="color: #0B1D3A; font-weight: 700;">accessibility@webcognita.com</a> &bull; טלפון: <a href="tel:+19284211050" dir="ltr" style="color: #0B1D3A; font-weight: 700;">+1 (928) 421-1050</a></p>
 
@@ -2025,7 +2169,7 @@
                     <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). All rights reserved.</p>
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; FEMA DRR (AZ/CA)</p>
                 </div>
-                <nav class="footer-nav" aria-label="Corporate Footer Navigation">
+                <nav class="footer-nav" aria-label="Corporate Footer">
                     <ul>
                         <li><a href="https://www.webcognita.com/govcon-radar/">GovCon Radar</a></li>
                         <li><a href="privacy/index.html">Privacy Policy</a></li>
@@ -2042,7 +2186,7 @@
                 </div>
             </div>
 
-            <div class="footer-container" lang="es">
+            <div class="footer-container" lang="es" hidden>
                 <div class="footer-copyright">
                     <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). Todos los derechos reservados.</p>
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; FEMA DRR (AZ/CA)</p>
@@ -2064,7 +2208,7 @@
                 </div>
             </div>
 
-            <div class="footer-container" lang="he" dir="rtl">
+            <div class="footer-container" lang="he" dir="rtl" hidden>
                 <div class="footer-copyright">
                     <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (<span dir="ltr">UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739</span>). כל הזכויות שמורות.</p>
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;" dir="ltr">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; Zero-FOCI &bull; Open-Science Scope (15 CFR &sect; 734.7)</p>
@@ -2099,6 +2243,18 @@
             if (btnEn) { btnEn.classList.toggle('active', resolved === 'en'); btnEn.setAttribute('aria-pressed', String(resolved === 'en')); }
             if (btnEs) { btnEs.classList.toggle('active', resolved === 'es'); btnEs.setAttribute('aria-pressed', String(resolved === 'es')); }
             if (btnHe) { btnHe.classList.toggle('active', resolved === 'he'); btnHe.setAttribute('aria-pressed', String(resolved === 'he')); }
+
+            document.querySelectorAll('[lang="en"], [lang="es"], [lang="he"]').forEach((el) => {
+                if (
+                    el.classList.contains('lang-btn') ||
+                    el.classList.contains('en-scope-trigger') ||
+                    el.classList.contains('en-statutory-modal') ||
+                    el.closest('.en-statutory-modal')
+                ) {
+                    return;
+                }
+                el.hidden = (el.getAttribute('lang') !== resolved);
+            });
             localStorage.setItem('webcognita_lang', resolved);
         }
 
@@ -2258,10 +2414,14 @@
                         announceError(el);
                         announced.add(el);
                     }
+                    const errNode = el.dataset && el.dataset.error ? document.getElementById(el.dataset.error) : null;
+                    if (errNode) errNode.hidden = false;
                     el.setAttribute('aria-invalid', 'true');
                     linkError(el, true);
                     flagged.add(el);
                 } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+                    const errNode = el.dataset && el.dataset.error ? document.getElementById(el.dataset.error) : null;
+                    if (errNode) errNode.hidden = true;
                     el.setAttribute('aria-invalid', 'false');
                     linkError(el, false);
                     flagged.delete(el);
@@ -2380,7 +2540,9 @@
                 } catch (_) {}
 
                 revealStep2(claimToken, mailtoHref, bodyLines, false);
-                window.location.href = mailtoHref;
+                if (!new URLSearchParams(window.location.search).has('demo')) {
+                    window.location.href = mailtoHref;
+                }
             });
 
             if (copyDispatchBtn) {

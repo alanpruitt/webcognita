@@ -144,6 +144,12 @@
       gap: 0.85rem;
     }
 
+    .top-bar :where(a, button):focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px #7E061E;
+    }
+
     .top-bar a {
       color: #FFFFFF;
       background-color: #0B1D3A;
@@ -752,12 +758,13 @@
         <a href="https://www.webcognita.com/" style="font-weight: 800; font-size: 1rem; text-decoration: none;">WEBCOGNITA LLC</a>
         <span class="badge-pill" style="margin-inline-start: 0.5rem;">SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6</span>
       </div>
-      <nav class="top-nav" aria-label="Webcognita Applications">
-        <a href="https://www.webcognita.com/">Home</a>
-        <a href="https://www.webcognita.com/capabilities-statement.html">Capabilities Statement</a>
-        <a href="https://www.webcognita.com/govcon-radar/">GovCon Radar</a>
-        <a href="https://www.webcognita.com/contact.html">Procurement Contact</a>
-        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language between English and Spanish">Español (ES)</button>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../capabilities-statement.html">Capabilities Statement</a>
+        <a href="../accessibility.html">Accessibility Statement</a>
+        <a href="../support/">Help &amp; Support</a>
+        <a href="../contact.html">Procurement Contact</a>
+        <button type="button" id="lang-toggle" class="lang-btn" lang="es" aria-pressed="false">Español (ES)</button>
       </nav>
     </div>
   </header>

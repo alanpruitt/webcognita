@@ -1,0 +1,630 @@
+# GSA OpenACR v0.1.0 Machine-Readable Accessibility Conformance Report
+title: "Webcognita LLC Digital Platforms & Compliance-as-Code Deliverables Accessibility Conformance Report"
+product:
+  name: "Webcognita LLC Digital Platforms & Compliance-as-Code Deliverables"
+  version: "2026.12"
+  description: "Public web portals (webcognita.com, hybrid-rag.dev), WCAG 2.2 AA HTML/LMS remediation packages, and ISO 14289-1:2014 (PDF/UA-1) 106/106 accessible electronic documents."
+author:
+  name: "Alan Pruitt, B.S."
+  company_name: "Webcognita LLC"
+  address: "Yuma, AZ 85364"
+  email: "alan@webcognita.com"
+  phone: "(928) 421-1050"
+  website: "https://www.webcognita.com"
+vendor:
+  name: "Alan Pruitt, B.S."
+  company_name: "Webcognita LLC"
+  address: "Yuma, AZ 85364"
+  email: "alan@webcognita.com"
+  phone: "(928) 421-1050"
+  website: "https://www.webcognita.com"
+report_date: "12/2/2026"
+last_modified_date: "12/2/2026"
+version: 1
+catalog: "2.4-edition-wcag-2.1-508-en"
+license: "CC-BY-4.0"
+evaluation_methods_used: "U.S. Access Board ICT Testing Baseline and DHS Trusted Tester v5.1.3 manual inspection protocol (keyboard-only traversal, SSA ANDI, macOS VoiceOver, Android 17 TalkBack, ChromeOS ChromeVox) combined with deterministic WCAG 2.2 Level AA HTML auditing and veraPDF 106/106 ISO 14289-1:2014 (PDF/UA-1) verification."
+notes: "OpenACR YAML uses catalog 2.4-edition-wcag-2.1-508-en for direct import compatibility with GSA acreditor.section508.gov, while the paired PDF/UA-1 ACR and SAR include all 6 additional WCAG 2.2 Level A/AA criteria (2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8)."
+feedback: "mailto:alan@webcognita.com"
+chapters:
+  success_criteria_level_a:
+    criteria:
+      - num: "1.1.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Informative graphics and SVGs carry concise programmatic names (alt or role='img' + <title>); decorative dividers/icons carry alt='' or aria-hidden='true'."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Informative graphics and SVGs carry concise programmatic names (alt or role='img' + <title>); decorative dividers/icons carry alt='' or aria-hidden='true'."
+      - num: "1.2.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+      - num: "1.2.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+      - num: "1.2.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+      - num: "1.3.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Exactly one <h1> per document with strict non-skipped descending levels (<h1> -> <h2> -> <h3>) inside <header>, <nav>, single <main>, and <footer> landmarks. Contiguous enumerations use native <ul>/<ol> markup and normalized PDF/UA-1 /Lbl + /LBody list structures."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Exactly one <h1> per document with strict non-skipped descending levels (<h1> -> <h2> -> <h3>) inside <header>, <nav>, single <main>, and <footer> landmarks. Contiguous enumerations use native <ul>/<ol> markup and normalized PDF/UA-1 /Lbl + /LBody list structures."
+      - num: "1.3.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "DOM order matches visual reading order in both portrait and landscape orientations (no orientation lock); meaningful content remains in the DOM."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "DOM order matches visual reading order in both portrait and landscape orientations (no orientation lock); meaningful content remains in the DOM."
+      - num: "1.3.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Status badges, conformance states, and links never rely on color or shape alone; every badge pairs explicit text labels ('GREEN', 'Supports', etc.) with borders."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Status badges, conformance states, and links never rely on color or shape alone; every badge pairs explicit text labels ('GREEN', 'Supports', etc.) with borders."
+      - num: "1.4.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Status badges, conformance states, and links never rely on color or shape alone; every badge pairs explicit text labels ('GREEN', 'Supports', etc.) with borders."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Status badges, conformance states, and links never rely on color or shape alone; every badge pairs explicit text labels ('GREEN', 'Supports', etc.) with borders."
+      - num: "1.4.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+      - num: "2.1.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Verified via physical keyboard-only Tab / Shift+Tab / Enter / Space / Esc traversal on macOS (M1/M2) and ChromeOS (C1); zero focus traps or unguarded single-key shortcuts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Verified via physical keyboard-only Tab / Shift+Tab / Enter / Space / Esc traversal on macOS (M1/M2) and ChromeOS (C1); zero focus traps or unguarded single-key shortcuts."
+      - num: "2.1.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Verified via physical keyboard-only Tab / Shift+Tab / Enter / Space / Esc traversal on macOS (M1/M2) and ChromeOS (C1); zero focus traps or unguarded single-key shortcuts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Verified via physical keyboard-only Tab / Shift+Tab / Enter / Space / Esc traversal on macOS (M1/M2) and ChromeOS (C1); zero focus traps or unguarded single-key shortcuts."
+      - num: "2.1.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Verified via physical keyboard-only Tab / Shift+Tab / Enter / Space / Esc traversal on macOS (M1/M2) and ChromeOS (C1); zero focus traps or unguarded single-key shortcuts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Verified via physical keyboard-only Tab / Shift+Tab / Enter / Space / Esc traversal on macOS (M1/M2) and ChromeOS (C1); zero focus traps or unguarded single-key shortcuts."
+      - num: "2.2.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Zero session countdown traps or forced redirects; focus and input events never trigger unannounced page navigation."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Zero session countdown traps or forced redirects; focus and input events never trigger unannounced page navigation."
+      - num: "2.2.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+      - num: "2.3.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Zero flashing, strobing, or >3 Hz luminance transitions exist across web pages or authored PDF/UA-1 documents."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Zero flashing, strobing, or >3 Hz luminance transitions exist across web pages or authored PDF/UA-1 documents."
+      - num: "2.4.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "First Tab stop activates a visible 'Skip to main content' link targeting <h1 tabindex='-1'> inside <main>; navigation placement and naming remain consistent."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "First Tab stop activates a visible 'Skip to main content' link targeting <h1 tabindex='-1'> inside <main>; navigation placement and naming remain consistent."
+      - num: "2.4.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Every HTML document and exported PDF carries a unique, front-loaded <title> (and PDF /DisplayDocTitle true XMP dc:title)."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Every HTML document and exported PDF carries a unique, front-loaded <title> (and PDF /DisplayDocTitle true XMP dc:title)."
+      - num: "2.4.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Sequential focus order matches visual reading sequence; :focus-visible rings render >= 3:1 solid outline with outline-offset and are never obscured by sticky headers."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Sequential focus order matches visual reading sequence; :focus-visible rings render >= 3:1 solid outline with outline-offset and are never obscured by sticky headers."
+      - num: "2.4.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Interactive controls use native <a> and <button> elements; accessible names contain visible label text verbatim and disambiguate distinct destinations."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Interactive controls use native <a> and <button> elements; accessible names contain visible label text verbatim and disambiguate distinct destinations."
+      - num: "2.5.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Zero multipoint or drag-only interactions; all interactive links and buttons meet or exceed WCAG 2.2 AA 24x24 CSS pixel minimum target size."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Zero multipoint or drag-only interactions; all interactive links and buttons meet or exceed WCAG 2.2 AA 24x24 CSS pixel minimum target size."
+      - num: "2.5.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Zero multipoint or drag-only interactions; all interactive links and buttons meet or exceed WCAG 2.2 AA 24x24 CSS pixel minimum target size."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Zero multipoint or drag-only interactions; all interactive links and buttons meet or exceed WCAG 2.2 AA 24x24 CSS pixel minimum target size."
+      - num: "2.5.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Interactive controls use native <a> and <button> elements; accessible names contain visible label text verbatim and disambiguate distinct destinations."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Interactive controls use native <a> and <button> elements; accessible names contain visible label text verbatim and disambiguate distinct destinations."
+      - num: "2.5.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+      - num: "3.1.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+      - num: "3.2.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Zero session countdown traps or forced redirects; focus and input events never trigger unannounced page navigation."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Zero session countdown traps or forced redirects; focus and input events never trigger unannounced page navigation."
+      - num: "3.2.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Zero session countdown traps or forced redirects; focus and input events never trigger unannounced page navigation."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Zero session countdown traps or forced redirects; focus and input events never trigger unannounced page navigation."
+      - num: "3.3.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+      - num: "3.3.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+      - num: "4.1.1"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Obsolete in WCAG 2.2 and satisfied automatically for HTML5/ARIA per W3C & Section 508 guidance."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Obsolete in WCAG 2.2 and satisfied automatically for HTML5/ARIA per W3C & Section 508 guidance."
+      - num: "4.1.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "No untitled <iframe> or <frame> elements exist; embedded frames carry explicit descriptive title attributes without scrolling disabled. Interactive controls use native <a> and <button> elements; accessible names contain visible label text verbatim and disambiguate distinct destinations."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "No untitled <iframe> or <frame> elements exist; embedded frames carry explicit descriptive title attributes without scrolling disabled. Interactive controls use native <a> and <button> elements; accessible names contain visible label text verbatim and disambiguate distinct destinations."
+  success_criteria_level_aa:
+    criteria:
+      - num: "1.2.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+      - num: "1.2.5"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "No uncaptioned audio/video or auto-playing audio is present; published briefings provide full text transcripts."
+      - num: "1.3.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "DOM order matches visual reading order in both portrait and landscape orientations (no orientation lock); meaningful content remains in the DOM."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "DOM order matches visual reading order in both portrait and landscape orientations (no orientation lock); meaningful content remains in the DOM."
+      - num: "1.3.5"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+      - num: "1.4.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Primary ink (#0f172a / #003366) on warm ivory/white (#fdfbf7 / #ffffff) achieves 12.20:1 to 17.40:1 contrast (exceeding WCAG AA 4.5:1); UI borders/focus rings >= 3:1."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Primary ink (#0f172a / #003366) on warm ivory/white (#fdfbf7 / #ffffff) achieves 12.20:1 to 17.40:1 contrast (exceeding WCAG AA 4.5:1); UI borders/focus rings >= 3:1."
+      - num: "1.4.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Verified at 320 CSS px viewport width and 200%-400% browser zoom; layouts reflow cleanly and tables scroll inside keyboard-focusable region wrappers."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Verified at 320 CSS px viewport width and 200%-400% browser zoom; layouts reflow cleanly and tables scroll inside keyboard-focusable region wrappers."
+      - num: "1.4.5"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Informative graphics and SVGs carry concise programmatic names (alt or role='img' + <title>); decorative dividers/icons carry alt='' or aria-hidden='true'."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Informative graphics and SVGs carry concise programmatic names (alt or role='img' + <title>); decorative dividers/icons carry alt='' or aria-hidden='true'."
+      - num: "1.4.10"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Verified at 320 CSS px viewport width and 200%-400% browser zoom; layouts reflow cleanly and tables scroll inside keyboard-focusable region wrappers."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Verified at 320 CSS px viewport width and 200%-400% browser zoom; layouts reflow cleanly and tables scroll inside keyboard-focusable region wrappers."
+      - num: "1.4.11"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Primary ink (#0f172a / #003366) on warm ivory/white (#fdfbf7 / #ffffff) achieves 12.20:1 to 17.40:1 contrast (exceeding WCAG AA 4.5:1); UI borders/focus rings >= 3:1."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Primary ink (#0f172a / #003366) on warm ivory/white (#fdfbf7 / #ffffff) achieves 12.20:1 to 17.40:1 contrast (exceeding WCAG AA 4.5:1); UI borders/focus rings >= 3:1."
+      - num: "1.4.12"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Verified at 320 CSS px viewport width and 200%-400% browser zoom; layouts reflow cleanly and tables scroll inside keyboard-focusable region wrappers."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Verified at 320 CSS px viewport width and 200%-400% browser zoom; layouts reflow cleanly and tables scroll inside keyboard-focusable region wrappers."
+      - num: "1.4.13"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+      - num: "2.4.5"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Verified via semantic HTML5/CSS inspection and automated WCAG 2.2 AA gate."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Verified via semantic HTML5/CSS inspection and automated WCAG 2.2 AA gate."
+      - num: "2.4.6"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Exactly one <h1> per document with strict non-skipped descending levels (<h1> -> <h2> -> <h3>) inside <header>, <nav>, single <main>, and <footer> landmarks."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Exactly one <h1> per document with strict non-skipped descending levels (<h1> -> <h2> -> <h3>) inside <header>, <nav>, single <main>, and <footer> landmarks."
+      - num: "2.4.7"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Sequential focus order matches visual reading sequence; :focus-visible rings render >= 3:1 solid outline with outline-offset and are never obscured by sticky headers."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Sequential focus order matches visual reading sequence; :focus-visible rings render >= 3:1 solid outline with outline-offset and are never obscured by sticky headers."
+      - num: "3.1.2"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+      - num: "3.2.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "First Tab stop activates a visible 'Skip to main content' link targeting <h1 tabindex='-1'> inside <main>; navigation placement and naming remain consistent."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "First Tab stop activates a visible 'Skip to main content' link targeting <h1 tabindex='-1'> inside <main>; navigation placement and naming remain consistent."
+      - num: "3.2.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "First Tab stop activates a visible 'Skip to main content' link targeting <h1 tabindex='-1'> inside <main>; navigation placement and naming remain consistent."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "First Tab stop activates a visible 'Skip to main content' link targeting <h1 tabindex='-1'> inside <main>; navigation placement and naming remain consistent."
+      - num: "3.3.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+      - num: "3.3.4"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Every input binds to an explicit <label for='...'>, declares autocomplete tokens where personal data is collected, and exposes text error guidance without relying on placeholders."
+      - num: "4.1.3"
+        components:
+          - name: "web"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+          - name: "electronic-documents"
+            adherence:
+              level: "supports"
+              notes: "Honors prefers-reduced-motion: reduce; zero motion-actuated-only inputs; dynamic status updates use polite ARIA live regions without stealing focus."
+  success_criteria_level_aaa:
+    disabled: true
+    notes: "Level AAA is not evaluated as a baseline requirement, though primary text contrast exceeds 12.2:1."
+  functional_performance_criteria:
+    criteria:
+      - num: "302.1"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Semantic HTML landmarks, explicit table headers (<th scope='col|row'>), programmatic names, and 106/106 tagged PDF/UA-1 support macOS VoiceOver, Android TalkBack, ChromeVox, NVDA, and JAWS."
+      - num: "302.2"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "12.20:1 to 17.40:1 text contrast, 200%-400% text zoom, and 320 CSS px reflow preserve full legibility without horizontal text clipping."
+      - num: "302.3"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Zero reliance on color alone; conformance states, links, and status indicators pair explicit text labels with structural borders."
+      - num: "302.4"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "No audio-only operational cues; text-first interfaces and full written transcripts support deaf Users."
+      - num: "302.5"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "No background audio interference; written documentation and transcripts accompany all instructional materials."
+      - num: "302.6"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Zero voice-only inputs; 100% of navigation, search, and contact workflows operate via keyboard or pointer."
+      - num: "302.7"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Full sequential keyboard navigation, zero drag-only or multipoint gestures, and >= 24x24 CSS px interactive targets."
+      - num: "302.8"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Operable via standard keyboard, switch access, or single-pointer activation without sustained hold or timed chording."
+      - num: "302.9"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Plain-language executive summaries, predictable layout hierarchy, bilingual EN/ES-MX parity where applicable, and zero cognitive CAPTCHA gates."
+  hardware:
+    disabled: true
+    notes: "Not applicable: Webcognita LLC provides pure non-taxable professional services and digital deliverables without physical hardware."
+  software:
+    disabled: true
+    notes: "Not applicable: Deliverables are web applications and ISO 14289-1 (PDF/UA-1) electronic documents."
+  support_documentation_and_services:
+    criteria:
+      - num: "602.2"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Documented in the paired Supplemental Accessibility Report (SAR), including keyboard navigation, zoom/reflow, and tagged PDF reading order."
+      - num: "602.3"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "All electronic support documentation is published as semantic WCAG 2.2 AA HTML and ISO 14289-1:2014 (PDF/UA-1) 106/106 verified PDFs."
+      - num: "602.4"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "All documentation is delivered digitally in accessible HTML, OpenACR YAML, and tagged PDF/UA-1; alternate formats are provided upon request at no additional charge."
+      - num: "603.1"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Webcognita LLC provides direct technical support on accessibility features via alan@webcognita.com and (928) 421-1050."
+      - num: "603.2"
+        components:
+          - name: "none"
+            adherence:
+              level: "supports"
+              notes: "Support services accommodate email, text/relay (TRS/VRS), and captioned virtual video briefings at zero additional cost."

@@ -415,16 +415,104 @@
             text-align: center;
             max-width: 24rem;
         }
+
+        /* FoundationCCC / Section 508 Consistent Primary Navigation & High-Contrast Focus (WCAG 2.4.1, 2.4.7, 2.4.11, 3.2.6) */
+        .skip-link {
+            position: fixed;
+            inset-inline-start: 0.5rem;
+            inset-block-start: 0.5rem;
+            background-color: #0B1D3A;
+            color: #FFFFFF !important;
+            border: 2px solid #FFFFFF;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: underline;
+            z-index: 2000;
+            transform: translateY(-220%);
+            transition: transform 0.15s ease;
+        }
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            transform: translateY(0);
+            outline: 3px solid #940925;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .skip-link { transition: none; }
+        }
+        :where(a:any-link, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+            outline: 3px solid #940925;
+            outline-offset: 3px;
+        }
+        nav.primary-nav {
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+        }
+        nav.primary-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 12px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        nav.primary-nav li {
+            margin: 0;
+        }
+        nav.primary-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #0B1D3A;
+            background-color: #FFFFFF;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        nav.primary-nav a:hover {
+            background-color: #E8EEF5;
+        }
+        nav.primary-nav a[aria-current="page"] {
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        @media print {
+            .skip-link, nav.primary-nav { display: none !important; }
+        }
+
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="container">
-        <div class="lang-switch" aria-label="Language selection">
-            <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
-            <button class="lang-btn" id="btn-es" onclick="setLanguage('es')">Español</button>
+        <div class="lang-switch" role="group" aria-label="Language selection">
+            <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true" onclick="setLanguage('en')">English</button>
+            <button type="button" class="lang-btn" id="btn-es" lang="es" aria-pressed="false" onclick="setLanguage('es')">Español</button>
         </div>
 
-        <main class="card">
+        <nav class="primary-nav" aria-label="Primary">
+            <ul role="list">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../capabilities-statement.html">Capabilities Statement</a></li>
+                <li><a href="../cac-readiness/">Workflow Estimator</a></li>
+                <li><a href="../accessibility.html">Accessibility Statement</a></li>
+                <li><a href="../support/" aria-current="page">Help &amp; Support</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-content" tabindex="-1" class="card">
             <!-- ENGLISH VIEW -->
             <div lang="en">
                 <h1 class="sr-only">Customer Support, Government Purchase Card Billing &amp; Fulfillment Policy - Webcognita LLC</h1>
@@ -521,7 +609,7 @@
             </div>
 
             <!-- SPANISH VIEW -->
-            <div lang="es">
+            <div lang="es" hidden>
                 <h1 class="sr-only">Soporte al Cliente, Facturación con Tarjeta Gubernamental P-Card y Política de Reembolsos - Webcognita LLC</h1>
                 <h2>Soporte al Cliente y Mesa de Facturación Institucional</h2>
 
@@ -590,7 +678,7 @@
                     <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). All rights reserved.</p>
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; FEMA DRR (AZ/CA)</p>
                 </div>
-                <nav class="footer-nav" aria-label="Corporate Footer Navigation">
+                <nav class="footer-nav" aria-label="Corporate Footer">
                     <ul>
                         <li><a href="https://www.webcognita.com/govcon-radar/" style="min-block-size: 44px; display: inline-flex; align-items: center;">GovCon Radar</a></li>
                         <li><a href="index.html" style="min-height: 44px; display: inline-flex; align-items: center;">Support &amp; Billing</a></li>
@@ -606,7 +694,7 @@
                 </div>
             </div>
 
-            <div class="footer-container" lang="es">
+            <div class="footer-container" lang="es" hidden>
                 <div class="footer-copyright">
                     <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). Todos los derechos reservados.</p>
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; FEMA DRR (AZ/CA)</p>
@@ -631,17 +719,17 @@
 
     <script>
         function setLanguage(lang) {
+            const resolved = (lang === 'es') ? 'es' : 'en';
             const btnEn = document.getElementById('btn-en');
             const btnEs = document.getElementById('btn-es');
-            if (lang === 'es') {
-                document.documentElement.lang = 'es';
-                btnEs.classList.add('active'); btnEn.classList.remove('active');
-                localStorage.setItem('webcognita_lang', 'es');
-            } else {
-                document.documentElement.lang = 'en';
-                btnEn.classList.add('active'); btnEs.classList.remove('active');
-                localStorage.setItem('webcognita_lang', 'en');
-            }
+            document.documentElement.lang = resolved;
+            if (btnEn) { btnEn.classList.toggle('active', resolved === 'en'); btnEn.setAttribute('aria-pressed', String(resolved === 'en')); }
+            if (btnEs) { btnEs.classList.toggle('active', resolved === 'es'); btnEs.setAttribute('aria-pressed', String(resolved === 'es')); }
+            document.querySelectorAll('[lang="en"], [lang="es"]').forEach((el) => {
+                if (el.classList.contains('lang-btn')) return;
+                el.hidden = (el.getAttribute('lang') !== resolved);
+            });
+            localStorage.setItem('webcognita_lang', resolved);
         }
 
         function copyEmailAddress(btn, lang) {
@@ -671,11 +759,11 @@
                 return (
                     '<span aria-label="Direct institutional support voice number: plus ' + p0 + ', ' + p1 + ', ' + p2 + ', ' + p3 + '. Voice calls only, no SMS or WhatsApp.">' +
                     '<span>+' + p0 + '</span>' +
-                    '<span class="decoy-trap" aria-hidden="true">000-NO-SMS-BOT-</span>' +
+                    '<span class="decoy-trap" aria-hidden="true" hidden>000-NO-SMS-BOT-</span>' +
                     '<span> &middot; (' + p1 + ') &middot; </span>' +
-                    '<span class="decoy-trap" aria-hidden="true">555-0199-</span>' +
+                    '<span class="decoy-trap" aria-hidden="true" hidden>555-0199-</span>' +
                     '<span>' + p2 + '</span>' +
-                    '<span class="decoy-trap" aria-hidden="true">-NO-WHATSAPP-</span>' +
+                    '<span class="decoy-trap" aria-hidden="true" hidden>-NO-WHATSAPP-</span>' +
                     '<span> &middot; ' + p3 + '</span>' +
                     ' <span style="font-size:0.8rem; font-weight:700;">[' + suffixLabel + ']</span>' +
                     '</span>'
@@ -686,11 +774,11 @@
             if (vaultEs) vaultEs.innerHTML = buildHoneyDom('Solo Voz — Sin SMS / Sin WhatsApp');
             if (btnEn) {
                 btnEn.textContent = 'Voice Number Verified (Voice Calls Only)';
-                btnEn.disabled = true;
+                btnEn.setAttribute('aria-disabled', 'true');
             }
             if (btnEs) {
                 btnEs.textContent = 'Número Verificado (Solo Llamadas de Voz)';
-                btnEn.disabled = true;
+                btnEn.setAttribute('aria-disabled', 'true');
             }
         }
 

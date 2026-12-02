@@ -2881,9 +2881,87 @@
                 break-inside: avoid;
             }
         }
+
+        /* FoundationCCC / Section 508 Consistent Primary Navigation & High-Contrast Focus (WCAG 2.4.1, 2.4.7, 2.4.11, 3.2.6) */
+        .skip-link {
+            position: fixed;
+            inset-inline-start: 0.5rem;
+            inset-block-start: 0.5rem;
+            background-color: #0B1D3A;
+            color: #FFFFFF !important;
+            border: 2px solid #FFFFFF;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: underline;
+            z-index: 2000;
+            transform: translateY(-220%);
+            transition: transform 0.15s ease;
+        }
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            transform: translateY(0);
+            outline: 3px solid #940925;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .skip-link { transition: none; }
+        }
+        :where(a:any-link, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+            outline: 3px solid #940925;
+            outline-offset: 3px;
+        }
+        nav.primary-nav {
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+        }
+        nav.primary-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 12px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        nav.primary-nav li {
+            margin: 0;
+        }
+        nav.primary-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #0B1D3A;
+            background-color: #FFFFFF;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        nav.primary-nav a:hover {
+            background-color: #E8EEF5;
+        }
+        nav.primary-nav a[aria-current="page"] {
+            background-color: #0B1D3A;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        @media print {
+            .skip-link, nav.primary-nav { display: none !important; }
+        }
+
+        .logo-container svg { width: 100%; height: auto; }
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <div class="container">
         <!-- Language Switcher Bar -->
@@ -2893,11 +2971,22 @@
             <button type="button" class="lang-btn" id="btn-he" lang="he" dir="rtl" aria-pressed="false" onclick="setLanguage('he')">עברית</button>
         </div>
 
+        <nav class="primary-nav" aria-label="Primary">
+            <ul role="list">
+                <li><a href="/" aria-current="page">Home</a></li>
+                <li><a href="capabilities-statement.html">Capabilities Statement</a></li>
+                <li><a href="cac-readiness/">Workflow Estimator</a></li>
+                <li><a href="accessibility.html">Accessibility Statement</a></li>
+                <li><a href="support/">Help &amp; Support</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
         <!-- Header Section -->
         <header>
             <!-- Embedded Vector Logo with Constrained Wrapper -->
             <div class="logo-container">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="100%" height="100%" role="img" aria-labelledby="wcg-hero-logo-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="368" height="96" role="img" aria-labelledby="wcg-hero-logo-title">
                     <title id="wcg-hero-logo-title">Webcognita LLC Brand Logo</title>
                     <defs>
                         <style>
@@ -2959,7 +3048,7 @@
                 </div>
             </div>
             <!-- Spanish Header -->
-            <div lang="es">
+            <div lang="es" hidden>
                 <span class="badge">Pequeña Empresa Propiedad de Veteranos (VOSB) • Google Gemini Certified Faculty</span>
                 <p class="tagline">Consultoría Técnica • Currículo-como-Código (S-A-R) • Estrategia de IA Local Aislada</p>
                 <div class="hero-proof-cta">
@@ -2992,7 +3081,7 @@
                 </div>
             </div>
             <!-- Hebrew Header (RTL + GenML 2026 & 15 CFR 734.7 Open-Science Scope Banner with Hover English Popover) -->
-            <div lang="he" dir="rtl">
+            <div lang="he" dir="rtl" hidden>
                 <style>
                     .he-scope-hover-zone { position: relative; cursor: pointer; transition: box-shadow 0.15s ease; }
                     .he-scope-hover-zone:hover, .he-scope-hover-zone:focus-within { box-shadow: 0 0 0 2px #940925; }
@@ -3138,23 +3227,23 @@
                 <div style="text-align: start; max-width: 340px;">
                     <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-navy);">
                         <span lang="en">Mobile Procurement &amp; Workshop Access</span>
-                        <span lang="es">Acceso Móvil Directo (Talleres y Consultoría)</span>
-                        <span lang="he">גישה מהירה בנייד (סדנאות וייעוץ ארכיטקטוני)</span>
+                        <span lang="es" hidden>Acceso Móvil Directo (Talleres y Consultoría)</span>
+                        <span lang="he" hidden>גישה מהירה בנייד (סדנאות וייעוץ ארכיטקטוני)</span>
                     </div>
                     <div dir="ltr" style="font-size: 0.85rem; font-weight: 700; color: var(--text-sub); margin-top: 2px;">
                         https://www.webcognita.com
                     </div>
                     <p style="font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; line-height: 1.35;">
                         <span lang="en">Scan with your mobile camera to view our NAICS capabilities, 13 live PWAs, and ADA Title II ROI calculator.</span>
-                        <span lang="es">Escanee con la cámara de su teléfono para abrir nuestro portafolio de 13 aplicaciones PWA y calculadora de ROI.</span>
-                        <span lang="he">סרקו במצלמת הטלפון לצפייה בתיק 13 יישומי ה-PWA החיים, יומן הנגישות veraPDF ומחשבון ה-ROI.</span>
+                        <span lang="es" hidden>Escanee con la cámara de su teléfono para abrir nuestro portafolio de 13 aplicaciones PWA y calculadora de ROI.</span>
+                        <span lang="he" hidden>סרקו במצלמת הטלפון לצפייה בתיק 13 יישומי ה-PWA החיים, יומן הנגישות veraPDF ומחשבון ה-ROI.</span>
                     </p>
                 </div>
             </div>
         </header>
 
         <!-- MAIN LANDMARK -->
-        <main>
+        <main id="main-content" tabindex="-1">
             <!-- GEMINI CERTIFIED FACULTY & PRINCIPAL ARCHITECT PORTRAIT CALLOUT CARD -->
             <section class="cert-card">
                 <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; flex-shrink: 0;">
@@ -3170,11 +3259,11 @@
                         <h2>Certified Google AI Leadership</h2>
                         <p style="line-height: 1.9;">All Webcognita audits, workshops, and AI strategy frameworks are architected by a <strong>Google Gemini Certified Faculty</strong> member (<a href="https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">Blockchain Receipt &rarr;</a>), <strong>Google AI Professional Certificate</strong> holder (<a href="https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">TIASZGL7JPG0 &rarr;</a>), verified <strong>Google I/O (2010&ndash;2026)</strong> participant, and <strong>Google Cloud Launchpad for Veterans</strong> cohort member—guaranteeing enterprise-grade rigor, ethical standards, and deterministic prompt engineering. <a href="https://me.developers.google.com/u/alanpruitt" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">Verify Google I/O &amp; Credentials on Google Developer Profile (g.dev/alanpruitt) &rarr;</a></p>
                     </div>
-                    <div lang="es">
+                    <div lang="es" hidden>
                         <h2>Liderazgo Certificado en IA de Google</h2>
                         <p style="line-height: 1.9;">Todas las auditorías, talleres y estrategias de IA de Webcognita están diseñados por un instructor certificado como <strong>Google Gemini Certified Faculty</strong> (<a href="https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">Recibo Blockchain &rarr;</a>), titular del <strong>Google AI Professional Certificate</strong> (<a href="https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">TIASZGL7JPG0 &rarr;</a>), participante verificado en <strong>Google I/O (2010&ndash;2026)</strong> e integrante de <strong>Google Cloud Launchpad for Veterans</strong>, garantizando rigor técnico, ética y resultados verificables. <a href="https://me.developers.google.com/u/alanpruitt" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">Verificar Google I/O y Credenciales en Google Developer Profile (g.dev/alanpruitt) &rarr;</a></p>
                     </div>
-                    <div lang="he" dir="rtl" style="text-align: start;">
+                    <div lang="he" dir="rtl" style="text-align: start;" hidden>
                         <h2>מנהיגות מוסמכת ב-Google AI</h2>
                         <p style="line-height: 1.9;">כל ביקורות הנגישות, הסדנאות והארכיטקטורות של Webcognita מתוכננות על ידי מרצה מוסמך <strong>Google Gemini Certified Faculty</strong> (<a href="https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">אישור Blockchain &larr;</a>), מחזיק תעודת <strong>Google AI Professional Certificate</strong> (<a href="https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0" target="_blank" rel="noopener noreferrer" dir="ltr" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">TIASZGL7JPG0 &rarr;</a>), משתתף מאומת ב-<strong>Google I/O (2010&ndash;2026)</strong> וחבר בתוכנית <strong>Google Cloud Launchpad for Veterans</strong> — מה שמבטיח דיוק הנדסי, אתיקה ופרומפטים דטרמיניסטיים. <a href="https://me.developers.google.com/u/alanpruitt" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">אימות בפרופיל Google Developer (g.dev/alanpruitt) &larr;</a></p>
                     </div>
@@ -3231,6 +3320,7 @@
                     <p id="naics-table-heading-en" style="font-size: 0.9rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">10 Small-Business NAICS Codes &amp; 10 Federal PSC Specializations (SAM.gov Verified):</p>
                     <div tabindex="0" role="region" aria-labelledby="naics-table-heading-en" class="table-wrapper">
                         <table class="naics-table" aria-labelledby="naics-table-heading-en" style="--label-2: 'Designation / Specialization';">
+                            <caption class=\"sr-only\">SAM.gov Verified NAICS and Federal PSC Specializations</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">NAICS / PSC</th>
@@ -3283,7 +3373,7 @@
                     </div>
                 </div>
 
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2>Declaración de Capacidades</h2>
                     <div class="cap-pdf-bar">
                         <div class="cap-pdf-bar-text">
@@ -3331,6 +3421,7 @@
                     <p id="naics-table-heading-es" style="font-size: 0.9rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">10 Códigos NAICS de Pequeña Empresa y 10 Códigos Federales PSC (Verificados en SAM.gov):</p>
                     <div tabindex="0" role="region" aria-labelledby="naics-table-heading-es" class="table-wrapper">
                         <table class="naics-table" aria-labelledby="naics-table-heading-es" style="--label-2: 'Designación y Especialidad';">
+                            <caption class=\"sr-only\">Especialidades NAICS y Códigos Federales PSC Verificados en SAM.gov</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">NAICS / PSC</th>
@@ -3383,7 +3474,7 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2>הצהרת יכולות תאגידית (Capabilities Statement)</h2>
                     <div class="cap-pdf-bar">
                         <div class="cap-pdf-bar-text">
@@ -3431,6 +3522,7 @@
                     <p id="naics-table-heading-he" style="font-size: 0.9rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">10 קודי התמחות <span dir="ltr">NAICS</span> ו-10 קודי שירות <span dir="ltr">PSC</span> (מאומתים ב-<span dir="ltr">SAM.gov</span>):</p>
                     <div tabindex="0" role="region" aria-labelledby="naics-table-heading-he" class="table-wrapper">
                         <table class="naics-table" aria-labelledby="naics-table-heading-he" style="--label-2: 'תחום התמחות הנדסי';">
+                            <caption class=\"sr-only\">קודי התמחות פדרליים NAICS ו-PSC מאומתים ב-SAM.gov</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">NAICS / PSC</th>
@@ -3510,7 +3602,7 @@
                     </div>
                 </div>
 
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2>Postura Proactiva &ldquo;Cyber-Forward&rdquo;: Defensa en Profundidad y Cero Fuga de Datos</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.65; margin-bottom: 12px;">
                         Ante el auge de brechas de datos automatizadas por IA contra agencias públicas y empresas privadas, <strong>Webcognita LLC</strong> elimina el riesgo en la cadena de suministro desde el diseño arquitectónico: <strong>si los datos del cliente nunca residen en bases de datos en la nube multiusuario, no pueden ser filtrados ni extraídos.</strong> Así protegemos simultáneamente a agencias federales y estatales, instituciones académicas (<code>FERPA</code> / <code>HECVAT</code>) y clientes comerciales.
@@ -3534,7 +3626,7 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2>תפיסת הגנת סייבר יזמית (<span dir="ltr">Cyber-Forward</span>) ואפס דליפת נתונים</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.65; margin-bottom: 12px;">
                         בעידן של מתקפות סייבר מונחות-AI ופריצות שרשרת אספקה, <strong>Webcognita LLC</strong> מבטלת את סיכוני חשיפת המידע ברמה הארכיטקטונית (ולא כתגובה בדיעבד): <strong>נתונים של לקוחות שאינם נשמרים מלכתחילה במסדי נתונים בענן מרובה-דיירים — אינם ניתנים לפריצה או לגירוד אוטומטי.</strong> כך אנו מגינים על לקוחות פדרליים, מוסדות אקדמיים וארגונים עסקיים.
@@ -3609,7 +3701,7 @@
                         Inspect Live EXW-Demo Canvas Shell (No Login Required) &rarr;
                     </a>
                 </div>
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2>Prueba Institucional en Vivo: EXW-Demo (Curso ID: 42051), DOM GraphRAG e IA Local Carbon 4</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         Inspeccione nuestro entorno demostrativo público en Canvas (sin necesidad de iniciar sesión) que muestra cómo opera una flota universitaria de 5 cursos (<strong>EXW 101, 150, 210, 245, 265</strong>) como un ecosistema unificado de <strong>Currículo-como-Código y Cumplimiento-como-Código</strong> en Git, secuenciado mediante nuestra <strong>Arquitectura Soberana de Tres Etapas (<code>Mandato &rarr; Sistema &rarr; Evidencia</code>)</strong>.
@@ -3657,7 +3749,7 @@
                         Abrir EXW-Demo en Canvas (Acceso Público Sin Login) &rarr;
                     </a>
                 </div>
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2>הוכחה מוסדית חיה: <span dir="ltr">EXW-Demo (Course ID: 42051)</span>, גרף <span dir="ltr">DOM GraphRAG</span> ומנוע <span dir="ltr">Carbon 4</span> מקומי</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         בחנו את סביבת ההדגמה הציבורית שלנו ב-Canvas (ללא צורך בהתחברות) הממחישה כיצד צי אקדמי בן 5 קורסים (<strong><span dir="ltr">EXW 101, 150, 210, 245, 265</span></strong>) פועל כמערכת מאוחדת בניהול גרסאות Git של <strong>Curriculum-as-Code ו-Compliance-as-Code</strong> בשלושה שלבים דטרמיניסטיים (<code dir="ltr">Mandate &rarr; System &rarr; Proof</code>).
@@ -3722,6 +3814,7 @@
                     </p>
                     <div tabindex="0" role="region" aria-labelledby="oer-deliverables-heading" class="table-wrapper">
                         <table class="naics-table" style="--label-2: '4-Tier Standards Alignment & Direct Package Download';">
+                            <caption class=\"sr-only\">Syndicated Zero-Textbook-Cost OER Course Datasets and 4-Tier Standards Alignment</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Syndicated OER Dataset</th>
@@ -3753,7 +3846,7 @@
                         </table>
                     </div>
                 </div>
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2 id="oer-deliverables-heading-es">Entregables Llave en Mano $0 ZTC OER, Socio Habilitador No Competitivo en los 50 Estados y Doble Inscripción K&ndash;16</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         <strong>Socio Habilitador No Competitivo en los 50 Estados (<a href="https://www.nsf.gov/funding/initiatives/ai-ready" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">NSF TechAccess: AI-Ready America</a> y Simposio de IA del Suroeste de Arizona en AWC):</strong> Webcognita LLC y Alan Pruitt <strong>no compiten</strong> contra colegios comunitarios ni universidades por subvenciones primarias de NSF AI-Ready; servimos como un <strong>Socio Habilitador No Competitivo en los 50 Estados</strong>, arquitectura de referencia abierta de Currículo-como-Código y socio de implementación para <strong>Arizona Western College</strong> (una Institución al Servicio de los Hispanos [HSI] donde el <strong>77% del alumnado es latino</strong> [<code>3.08x</code> el umbral federal HSI del 25%] y el <strong>62% son estudiantes universitarios de primera generación</strong>&mdash;<em>&ldquo;En AWC, el 77% de los estudiantes son latinos y el 62% son estudiantes de primera generación. Servimos a esta hermosa comunidad, pero los desafíos están en todas partes&rdquo;</em>, Dra. Reetika Dhawan, Presidenta de AWC, citada en <em>The Yuma Sun</em>, 11 de noviembre de 2026&mdash;impulsando el liderazgo regional del <strong>Southwest Arizona AI Symposium</strong>, el reconocimiento de Alan Pruitt como <strong>Campeón de Pequeñas Empresas de Veteranos del Año en Arizona 2025 por la U.S. SBA</strong> [<a href="https://www.azwestern.edu/sites/default/files/awc/sbdc/stories/Alan%20Pruitt.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">Caso de Éxito Oficial AWC SBDC PDF</a>], el premio <strong>Campeón del Desarrollo de Empresas Minoritarias — Defensor del Año 2023 del U.S. Department of Commerce [MBDA — Arizona MBDA Business Center, Phoenix]</strong> por su labor como <strong>Especialista en Desarrollo Económico para la Tribu Indígena Quechan</strong>, y tres etapas institucionales previas en el <strong>AWC Reskilling &amp; Technology Center</strong>: dos periodos como <strong>Consejero Empresarial del AWC SBDC</strong> reconocido con el <strong>Premio Centro de Excelencia SBDC</strong>, más el diseño curricular contextualizado bajo cumplimiento federal <strong>WIOA</strong>) y para los <strong>Centros de Coordinación AI-Ready en los 50 estados y territorios de EE. UU.</strong> Avanzamos a las cohortes regionales de <code>AI-AWARE</code> a <code>AI-READY</code> mediante inferencia local aislada (<em>air-gapped</em>) de cero huella en la nube (<strong>Google Gemma E2B/E4B</strong>, <strong>LiteRT-LM</strong>, <strong>Android AICore</strong>, <strong>Apple Silicon Ollama Carbon 4</strong>, aislamiento de tokens <code>###</code> y subagentes locales paralelos en <strong>Antigravity CLI/SDK</strong>) para educación superior, naciones tribales, agricultura del desierto (AgTech), pequeñas empresas y entornos de alta seguridad OPSEC/FERPA, mientras nuestro compilador S-A-R absorbe cambios terminológicos federales (incluyendo la gobernanza con supervisión humana para <em>superintelligence</em> / superinteligencia) mediante una sola actualización de registro JSON-LD sin reescrituras manuales.
@@ -3766,6 +3859,7 @@
                     </p>
                     <div tabindex="0" role="region" aria-labelledby="oer-deliverables-heading-es" class="table-wrapper">
                         <table class="naics-table" style="--label-2: 'Alineación de 4 Niveles y Descarga Directa';">
+                            <caption class=\"sr-only\">Datasets de Cursos Abiertos OER Sindicados y Alineación de 4 Niveles</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Dataset OER Sindicado</th>
@@ -3797,7 +3891,7 @@
                         </table>
                     </div>
                 </div>
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2 id="oer-deliverables-heading-he">ערכות קורסים פתוחות בעלות $0 ZTC (<span dir="ltr">CC BY-NC-SA 4.0</span>) ומהדר תקנים 4-שכבתי</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         <strong>שותף מיישם לא-מתחרה ב-50 מדינות ארה"ב (<a href="https://www.nsf.gov/funding/initiatives/ai-ready" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">NSF TechAccess: AI-Ready America</a>):</strong> Webcognita LLC ואלן פרואיט אינם מתחרים במכללות או באוניברסיטאות על מענקי ליבה, אלא משמשים כארכיטקטורת ייחוס פתוחה של Curriculum-as-Code וכשותף יישום טכני המעביר ארגונים ממצב <code>AI-AWARE</code> ל-<code>AI-READY</code> באמצעות הסקה מקומית באפס עקבות ענן (<strong>Google Gemma E2B/E4B</strong>, <strong>LiteRT-LM</strong>, <strong>Apple Silicon Ollama Carbon 4</strong> ותוחמי <code>###</code>).
@@ -3807,6 +3901,7 @@
                     </p>
                     <div tabindex="0" role="region" aria-labelledby="oer-deliverables-heading-he" class="table-wrapper">
                         <table class="naics-table" style="--label-2: 'יישור תקנים והורדה ישירה';">
+                            <caption class=\"sr-only\">מאגרי קורסי OER פתוחים להורדה ויישור תקנים בארבע שכבות</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">מאגר קורס OER פתוח</th>
@@ -3857,7 +3952,7 @@
                         Launch Live GAIL 2026 4-Tier Readiness PWA (gail2026.dev) &rarr;
                     </a>
                 </div>
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2>Motor de Certificación Laboral en IA y Agilidad Terminológica (Caso en Vivo NSF AI-Ready y U.S. DOL TEN 07-25)</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         <strong>Solución a la Obsolescencia Curricular en IA (<a href="https://www.dol.gov/agencies/eta/advisories/ten-07-25" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">U.S. DOL TEN No. 07-25</a> Principios 4, 5 y 7 &bull; PSC U008, U012 &bull; NAICS 541511, 611710):</strong> El principal cuello de botella para los <strong>Centros Estatales de Coordinación AI-Ready</strong>, colegios comunitarios y programas laborales WIOA es que las plataformas de IA renombran sus arquitecturas y entornos de borde más rápido de lo que los libros comerciales o cursos manuales pueden actualizarse.
@@ -3872,7 +3967,7 @@
                         Abrir PWA en Vivo de Certificación IA (gail2026.dev) &rarr;
                     </a>
                 </div>
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2>מנוע הכשרת כוח אדם ב-AI וגמישות טרמינולוגית (מקרה בוחן חי: <span dir="ltr">GAIL 2026 &amp; DOL TEN 07-25</span>)</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         <strong>פתרון להתיישנות תוכניות הכשרה בבינה מלאכותית (<a href="https://www.dol.gov/agencies/eta/advisories/ten-07-25" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">U.S. DOL TEN No. 07-25</a>):</strong> צוואר הבקבוק המרכזי של מוסדות השכלה והכשרה מקצועית הוא שפלטפורמות AI מעדכנות ומשנות שמות של ארכיטקטורות וכלי קצה מהר יותר משניתן לשכתב ספרי לימוד או קורסים ידניים.
@@ -3935,7 +4030,7 @@
                     </a>
                 </div>
 
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2>Caso Edge AI: RAG Híbrido Soberano y Seguridad de Cero Residuo ($0 CAPEX en Hardware)</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         <strong>El Cuello de Botella Real en Clínicas, Despachos, Empresas Tribales y Agencias (NAICS 541512, 541511 &bull; PSC DJ01, R425):</strong> Despachos jurídicos, clínicas de salud, empresas de veteranos y naciones tribales, oficinas municipales y departamentos universitarios solicitan constantemente la misma solución&mdash;búsqueda inteligente con citas exactas y sin alucinaciones sobre miles de PDFs privados, archivos en papel, expedientes fiscales/laborales y manuales operativos&mdash;sin saber que esa arquitectura se llama <strong>RAG Híbrido Local (<em>Local Hybrid Retrieval-Augmented Generation</em>)</strong>. Muchos consultores de IA se traban buscando plataformas externas &ldquo;arrastrar y soltar&rdquo; con rentas mensuales o servidores costosos que comprometen la privacidad <strong>OPSEC, HIPAA, FERPA y el secreto profesional</strong>.
@@ -3979,7 +4074,7 @@
                     </a>
                 </div>
 
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2>מקרה בוחן ב-Edge AI: מערכת <span dir="ltr">Sovereign Hybrid RAG</span> באפס השקעת חומרה חדשה ($0 CAPEX)</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
                         <strong>הצורך הממשי במרפאות, משרדי עורכי דין, אוניברסיטאות וארגונים (<span dir="ltr">NAICS 541512, 541511</span>):</strong> ארגונים רבים מבקשים את אותה יכולת בדיוק — אחזור מידע מיידי, מבוסס ציטוטים מדויקים וללא הזיות על פני אלפי מסמכי PDF פנימיים, חוזים ונהלים — מבלי להזרים מסמכים רגישים לשירותי SaaS חיצוניים בענן או לרכוש שרתי GPU יקרים.
@@ -4019,6 +4114,7 @@
                     </p>
                     <div tabindex="0" role="region" aria-labelledby="pwa-portfolio-heading" class="table-wrapper">
                         <table class="naics-table" style="--label-2: 'NAICS & Technical Architecture';">
+                            <caption class=\"sr-only\">Production Progressive Web Applications and Sovereign AI Architecture Portfolio</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Production Application</th>
@@ -4083,13 +4179,14 @@
                     </div>
                 </div>
 
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2 id="pwa-portfolio-heading-es">Portafolio de Software en Producción e I+D (13 Aplicaciones PWA, Mesas de Trabajo y Compiladores)</h2>
                     <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">
                         Motores de referencia y compiladores a medida (<code>FAR 52.227-14</code>) desarrollados 100% con inversión privada por Webcognita LLC bajo sus 10 códigos NAICS (<code>541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430 y 611710</code>; independientes del archivo académico <code>CC BY-NC-SA 4.0</code> en <code>alanpruitt.com</code>):
                     </p>
                     <div tabindex="0" role="region" aria-labelledby="pwa-portfolio-heading-es" class="table-wrapper">
                         <table class="naics-table" style="--label-2: 'Arquitectura Técnica y Especialidad';">
+                            <caption class=\"sr-only\">Portafolio de Aplicaciones Web Progresivas en Producción y Arquitectura Técnica</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Aplicación en Vivo</th>
@@ -4154,13 +4251,14 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2 id="pwa-portfolio-heading-he">פורטפוליו תוכנה בייצור ומו"פ (13 יישומי PWA, סביבות עבודה ומהדרים חיים)</h2>
                     <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">
                         יישומי רשת מתקדמים (PWA) ומהדרי מסמכים פעילים שפותחו במימון פרטי תחת כל 10 קודי <span dir="ltr">NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430 &amp; 611710</span>:
                     </p>
                     <div tabindex="0" role="region" aria-labelledby="pwa-portfolio-heading-he" class="table-wrapper">
                         <table class="naics-table" style="--label-2: 'ארכיטקטורה טכנית ותחום יישום';">
+                            <caption class=\"sr-only\">פורטפוליו יישומי ווב פרוגרסיביים חיים בייצור וארכיטקטורה טכנית</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">יישום חי בייצור</th>
@@ -4231,10 +4329,10 @@
                 <div lang="en">
                     <h2 class="section-title">Consulting &amp; Advisory Services</h2>
                 </div>
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2 class="section-title">Servicios de Consultoría y Despliegue</h2>
                 </div>
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2 class="section-title">שירותי ייעוץ הנדסי ופריסה מוסדית</h2>
                 </div>
 
@@ -4244,29 +4342,29 @@
                         <div class="product-header">
                             <h3 id="audit-card-title" class="product-title">
                                 <span lang="en">1-on-1 Executive AI &amp; ADA Title II Diagnostic</span>
-                                <span lang="es">Diagnóstico Ejecutivo 1 a 1 en IA y ADA Título II</span>
-                                <span lang="he">אבחון מנהלים 1-על-1 ב-AI ובנגישות דיגיטלית (WCAG 2.2 AA / PDF/UA-1)</span>
+                                <span lang="es" hidden>Diagnóstico Ejecutivo 1 a 1 en IA y ADA Título II</span>
+                                <span lang="he" hidden>אבחון מנהלים 1-על-1 ב-AI ובנגישות דיגיטלית (WCAG 2.2 AA / PDF/UA-1)</span>
                             </h3>
                             <span class="product-price">
                                 <span lang="en">NAICS 541611 / 541690 &bull; GPC &amp; Invoice</span>
-                                <span lang="es">NAICS 541611 / 541690 &bull; GPC y Factura</span>
-                                <span lang="he">NAICS 541611 / 541690 &bull; חשבונית מוסדית</span>
+                                <span lang="es" hidden>NAICS 541611 / 541690 &bull; GPC y Factura</span>
+                                <span lang="he" hidden>NAICS 541611 / 541690 &bull; חשבונית מוסדית</span>
                             </span>
                         </div>
                         <p class="product-desc">
                             <span lang="en">Personalized operational diagnostic and Statement of Work (SOW) scoping session for public agencies, higher-education divisions, healthcare practices, and business leaders—mapping workflow bottlenecks, ADA Title II / Section 508 remediation, and sovereign AI architectures with itemized Stripe Invoicing (GSA SmartPay 3 GPC, State P-Card, or ACH).</span>
-                            <span lang="es">Sesión ejecutiva de diagnóstico operativo y alcance técnico (SOW) para agencias públicas, divisiones académicas, clínicas y empresas—evaluando cuellos de botella, remediación ADA Título II / Sección 508 y arquitecturas soberanas de IA con facturación desglosada vía Stripe Invoicing (P-Card, GPC o ACH).</span>
-                            <span lang="he">פגישת אבחון תפעולי וגיבוש תכולת עבודה (SOW) לאוניברסיטאות, גופים ציבוריים, מרפאות והנהלות טכנולוגיות — מיפוי צווארי בקבוק, אוטומציית נגישות ISO 14289-1 (PDF/UA-1) ו-WCAG 2.2 AA, וארכיטקטורות Edge AI פתוחות.</span>
+                            <span lang="es" hidden>Sesión ejecutiva de diagnóstico operativo y alcance técnico (SOW) para agencias públicas, divisiones académicas, clínicas y empresas—evaluando cuellos de botella, remediación ADA Título II / Sección 508 y arquitecturas soberanas de IA con facturación desglosada vía Stripe Invoicing (P-Card, GPC o ACH).</span>
+                            <span lang="he" hidden>פגישת אבחון תפעולי וגיבוש תכולת עבודה (SOW) לאוניברסיטאות, גופים ציבוריים, מרפאות והנהלות טכנולוגיות — מיפוי צווארי בקבוק, אוטומציית נגישות ISO 14289-1 (PDF/UA-1) ו-WCAG 2.2 AA, וארכיטקטורות Edge AI פתוחות.</span>
                         </p>
                         <a href="accessibility.html#commercial-price-schedule" class="btn-stripe" style="margin-bottom: 6px;">
                             <span lang="en">View Fixed-Price PDF/UA-1 &amp; WCAG Schedule ($2,950&ndash;$8,950 GPC) &rarr;</span>
-                            <span lang="es">Ver Precios Fijos PDF/UA-1 y WCAG ($2,950&ndash;$8,950 P-Card) &rarr;</span>
-                            <span lang="he">למחירון חבילות PDF/UA-1 ו-WCAG במחיר קבוע ($2,950&ndash;$8,950) &larr;</span>
+                            <span lang="es" hidden>Ver Precios Fijos PDF/UA-1 y WCAG ($2,950&ndash;$8,950 P-Card) &rarr;</span>
+                            <span lang="he" hidden>למחירון חבילות PDF/UA-1 ו-WCAG במחיר קבוע ($2,950&ndash;$8,950) &larr;</span>
                         </a>
                         <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" aria-describedby="audit-card-title" class="btn-stripe">
                             <span lang="en">Schedule Google Meet Briefing</span>
-                            <span lang="es">Agendar Videollamada en Google Meet</span>
-                            <span lang="he">תיאום שיחת תדרוך ב-Google Meet</span>
+                            <span lang="es" hidden>Agendar Videollamada en Google Meet</span>
+                            <span lang="he" hidden>תיאום שיחת תדרוך ב-Google Meet</span>
                         </a>
                     </div>
 
@@ -4275,29 +4373,29 @@
                         <div class="product-header">
                             <h3 class="product-title">
                                 <span lang="en">Food Informatics Consulting ("Measure Twice, Cut Once")</span>
-                                <span lang="es">Consultoría en Informática de Alimentos ("Medir Dos Veces, Cortar Una")</span>
-                                <span lang="he">ייעוץ באינפורמטיקה של מזון (Food Informatics — "מדוד פעמיים, חתוך פעם אחת")</span>
+                                <span lang="es" hidden>Consultoría en Informática de Alimentos ("Medir Dos Veces, Cortar Una")</span>
+                                <span lang="he" hidden>ייעוץ באינפורמטיקה של מזון (Food Informatics — "מדוד פעמיים, חתוך פעם אחת")</span>
                             </h3>
                             <span class="product-price">
                                 <span lang="en">NAICS 541715 / 541690</span>
-                                <span lang="es">NAICS 541715 / 541690</span>
-                                <span lang="he">NAICS 541715 / 541690</span>
+                                <span lang="es" hidden>NAICS 541715 / 541690</span>
+                                <span lang="he" hidden>NAICS 541715 / 541690</span>
                             </span>
                         </div>
                         <p class="product-desc">
                             <span lang="en">Applying artificial intelligence and on-device machine vision to the retail and consumer-health food domain (grounded in Krupitzer &amp; Stein, 2021, <em>Foods</em>, 10(11), 2889). We transcribe existing restaurant menus into structured Markdown data and generate research-grade, gram-level dish reformulation proposals aligned with published targets (T2DM, GLP-1 Supportive, DASH, Prenatal, and Celiac / Gluten-Free exclusions), complete with transparent nutrient estimates, kitchen-team before/after reports, and strict professional-scope safeguards (informatics and formulation analysis, not medical nutrition therapy).</span>
-                            <span lang="es">Aplicación de inteligencia artificial y visión artificial en el dispositivo al sector gastronómico y de salud del consumidor (basado en Krupitzer y Stein, 2021, <em>Foods</em>, 10(11), 2889). Transcribimos menús de restaurantes en datos estructurados en Markdown y generamos propuestas de reformulación por platillo a nivel de gramos (contextos DM2, apoyo GLP-1, DASH, nutrición prenatal y libre de gluten/celiaquía), con estimaciones transparentes, reportes comparativos para el equipo de cocina y límites éticos claros (análisis informático y de formulación, no terapia médica nutricional).</span>
-                            <span lang="he">יישום בינה מלאכותית וראייה ממוחשבת מקומית על המכשיר בתחום המזון ובריאות הצרכן (מבוסס על Krupitzer &amp; Stein, 2021). אנו מתמללים תפריטי מסעדות קיימים לנתוני Markdown מובנים ומפיקים הצעות רפורמולציה ברמת הגרם (בהקשרי T2DM, תמיכת GLP-1, DASH, תזונה טרום-לידתית וללא גלוטן), כולל השוואות לפני/אחרי לצוותי מטבח וגבולות אתיים ברורים (ניתוח אינפורמטיקה ופורמולציה, לא טיפול תזונתי רפואי).</span>
+                            <span lang="es" hidden>Aplicación de inteligencia artificial y visión artificial en el dispositivo al sector gastronómico y de salud del consumidor (basado en Krupitzer y Stein, 2021, <em>Foods</em>, 10(11), 2889). Transcribimos menús de restaurantes en datos estructurados en Markdown y generamos propuestas de reformulación por platillo a nivel de gramos (contextos DM2, apoyo GLP-1, DASH, nutrición prenatal y libre de gluten/celiaquía), con estimaciones transparentes, reportes comparativos para el equipo de cocina y límites éticos claros (análisis informático y de formulación, no terapia médica nutricional).</span>
+                            <span lang="he" hidden>יישום בינה מלאכותית וראייה ממוחשבת מקומית על המכשיר בתחום המזון ובריאות הצרכן (מבוסס על Krupitzer &amp; Stein, 2021). אנו מתמללים תפריטי מסעדות קיימים לנתוני Markdown מובנים ומפיקים הצעות רפורמולציה ברמת הגרם (בהקשרי T2DM, תמיכת GLP-1, DASH, תזונה טרום-לידתית וללא גלוטן), כולל השוואות לפני/אחרי לצוותי מטבח וגבולות אתיים ברורים (ניתוח אינפורמטיקה ופורמולציה, לא טיפול תזונתי רפואי).</span>
                         </p>
                         <a href="https://flavorarchitect.dev/food-informatics" target="_blank" rel="noopener noreferrer" class="btn-stripe">
                             <span lang="en">Explore Food Informatics Consulting &amp; Menu Intake &rarr;</span>
-                            <span lang="es">Explorar Consultoría en Informática de Alimentos &rarr;</span>
-                            <span lang="he">למידע נוסף על ייעוץ Food Informatics &larr;</span>
+                            <span lang="es" hidden>Explorar Consultoría en Informática de Alimentos &rarr;</span>
+                            <span lang="he" hidden>למידע נוסף על ייעוץ Food Informatics &larr;</span>
                         </a>
                         <a href="docs/Webcognita_LLC_Food_Informatics_Reformulation_Specimen.html" class="btn-specimen-secondary">
                             <span lang="en">View 1-Page Specimen Dish Reformulation Sheet (HTML &amp; PDF/UA-1)</span>
-                            <span lang="es">Ver Propuesta Muestra de Reformulación de 1 Página (HTML y PDF/UA-1)</span>
-                            <span lang="he">צפייה בדוגמת גיליון רפורמולציית מנה בן עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            <span lang="es" hidden>Ver Propuesta Muestra de Reformulación de 1 Página (HTML y PDF/UA-1)</span>
+                            <span lang="he" hidden>צפייה בדוגמת גיליון רפורמולציית מנה בן עמוד אחד (HTML ו-PDF/UA-1)</span>
                         </a>
                     </div>
 
@@ -4306,29 +4404,29 @@
                         <div class="product-header">
                             <h3 id="rag-card-title" class="product-title">
                                 <span lang="en">Sovereign Hybrid RAG &amp; Zero-Residue Edge Deployment</span>
-                                <span lang="es">Despliegue de RAG Híbrido Soberano y Seguridad Cero Residuo</span>
-                                <span lang="he">פריסת Sovereign Hybrid RAG מקומית על חומרת מדף קיימת</span>
+                                <span lang="es" hidden>Despliegue de RAG Híbrido Soberano y Seguridad Cero Residuo</span>
+                                <span lang="he" hidden>פריסת Sovereign Hybrid RAG מקומית על חומרת מדף קיימת</span>
                             </h3>
                             <span class="product-price">
                                 <span lang="en">NAICS 541512 &bull; $0 New CAPEX</span>
-                                <span lang="es">NAICS 541512 &bull; $0 Nuevo CAPEX</span>
-                                <span lang="he">NAICS 541512 &bull; $0 חומרה חדשה</span>
+                                <span lang="es" hidden>NAICS 541512 &bull; $0 Nuevo CAPEX</span>
+                                <span lang="he" hidden>NAICS 541512 &bull; $0 חומרה חדשה</span>
                             </span>
                         </div>
                         <p class="product-desc">
                             <span lang="en">Turnkey private document intelligence, zero-knowledge archival, and zero-laptop mobile cross-border field retrieval engineered directly onto your organization&rsquo;s existing off-the-shelf Apple Silicon workstations, smartphones, and multifunction office scanners—achieving enterprise-grade hybrid retrieval (<code>SQLite FTS5 BM25</code> + local vectors + <code>Reciprocal Rank Fusion</code>, inspectable live via <a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> and <a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>), Airplane-Mode <code>WCGVLT01</code> <code>AES-256-GCM</code> Travel Vaults with 1-tap <code>Border Lock</code>, and zero-residue security without spending a single dollar in new hardware CAPEX or monthly SaaS subscriptions.</span>
-                            <span lang="es">Inteligencia documental privada, bóveda de conocimiento cero y consulta móvil transfronteriza sin cargar laptop desplegada directamente sobre las computadoras Apple Silicon, teléfonos y escáneres multifuncionales que su organización ya posee—logrando búsqueda híbrida empresarial (<code>SQLite FTS5 BM25</code> + vectores locales + <code>Reciprocal Rank Fusion</code>, inspeccionable en vivo en <a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> y <a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>), paquetes cifrados <code>WCGVLT01</code> <code>AES-256-GCM</code> en Modo Avión con <code>Bloqueo Fronterizo</code> en 1 toque y cero residuo sin gastar un solo dólar en hardware nuevo (CAPEX) ni en rentas mensuales SaaS.</span>
-                            <span lang="he">מודיעין מסמכים פרטי ואחזור היברידי מבוסס ציטוטים המותקן ישירות על תחנות העבודה, הסמארטפונים והסורקים הקיימים של הארגון — שילוב <code>SQLite FTS5 BM25</code> + וקטורים מקומיים + <code>Reciprocal Rank Fusion</code> בקוד פתוח (להדגמה חיה ב-<a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> וב-<a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>) ללא הוצאה על שרתים חדשים או מנויי SaaS חודשיים.</span>
+                            <span lang="es" hidden>Inteligencia documental privada, bóveda de conocimiento cero y consulta móvil transfronteriza sin cargar laptop desplegada directamente sobre las computadoras Apple Silicon, teléfonos y escáneres multifuncionales que su organización ya posee—logrando búsqueda híbrida empresarial (<code>SQLite FTS5 BM25</code> + vectores locales + <code>Reciprocal Rank Fusion</code>, inspeccionable en vivo en <a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> y <a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>), paquetes cifrados <code>WCGVLT01</code> <code>AES-256-GCM</code> en Modo Avión con <code>Bloqueo Fronterizo</code> en 1 toque y cero residuo sin gastar un solo dólar en hardware nuevo (CAPEX) ni en rentas mensuales SaaS.</span>
+                            <span lang="he" hidden>מודיעין מסמכים פרטי ואחזור היברידי מבוסס ציטוטים המותקן ישירות על תחנות העבודה, הסמארטפונים והסורקים הקיימים של הארגון — שילוב <code>SQLite FTS5 BM25</code> + וקטורים מקומיים + <code>Reciprocal Rank Fusion</code> בקוד פתוח (להדגמה חיה ב-<a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> וב-<a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>) ללא הוצאה על שרתים חדשים או מנויי SaaS חודשיים.</span>
                         </p>
                         <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" aria-describedby="rag-card-title" class="btn-stripe">
                             <span lang="en">Schedule Google Meet Briefing</span>
-                            <span lang="es">Agendar Videollamada en Google Meet</span>
-                            <span lang="he">תיאום שיחת תדרוך ב-Google Meet</span>
+                            <span lang="es" hidden>Agendar Videollamada en Google Meet</span>
+                            <span lang="he" hidden>תיאום שיחת תדרוך ב-Google Meet</span>
                         </a>
                         <a href="docs/Webcognita_LLC_Sovereign_Hybrid_RAG_Acceptance_Specimen.html" class="btn-specimen-secondary">
                             <span lang="en">View 1-Page Specimen Zero-Egress Acceptance MFR (HTML &amp; PDF/UA-1)</span>
-                            <span lang="es">Ver MFR Muestra de Aceptación Cero-Egreso de 1 Página (HTML y PDF/UA-1)</span>
-                            <span lang="he">צפייה בדוגמת תעודת קבלת מערכת Zero-Egress בת עמוד אחד (HTML ו-PDF/UA-1)</span>
+                            <span lang="es" hidden>Ver MFR Muestra de Aceptación Cero-Egreso de 1 Página (HTML y PDF/UA-1)</span>
+                            <span lang="he" hidden>צפייה בדוגמת תעודת קבלת מערכת Zero-Egress בת עמוד אחד (HTML ו-PDF/UA-1)</span>
                         </a>
                     </article>
                 </div>
@@ -4340,11 +4438,11 @@
                     <h2>TL;DR Summary</h2>
                     <p>Webcognita LLC (EIN: 81-0809739) provides technical consulting, Curriculum-as-Code architecture, and Generative AI integration strategies. It specializes in bridging complex technical systems with instructional design, WCAG 2.2 AA (9:1) / ADA Title II accessibility standards, and proactive implementation of the voluntary federal <strong>U.S. Department of Labor (DOL) ETA Advisory TEN No. 07-25 AI Literacy Framework</strong> (5 Foundational Content Areas &amp; 7 Community College Delivery Design Principles).</p>
                 </div>
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2>Resumen Ejecutivo</h2>
                     <p>Webcognita LLC (EIN: 81-0809739) ofrece consultoría técnica especializada, arquitectura de Currículo-como-Código y estrategias de Inteligencia Artificial Generativa. Nos enfocamos en resolver cuellos de botella operativos e implementar de forma proactiva el marco federal voluntario <strong>U.S. DOL ETA Advisory TEN No. 07-25</strong> (5 Áreas de Contenido Fundamental y 7 Principios de Diseño para Colegios Comunitarios), combinando tecnología local segura con estándares internacionales de accesibilidad (WCAG 2.2 AA 9:1).</p>
                 </div>
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2>תקציר מנהלים (TL;DR)</h2>
                     <p>Webcognita LLC (<span dir="ltr">EIN: 81-0809739</span>) מספקת ייעוץ הנדסי, ארכיטקטורת Curriculum-as-Code ואסטרטגיות הטמעה של בינה מלאכותית יוצרת ו-Edge AI. החברה מתמחה בגישור בין מערכות תוכנה דטרמיניסטיות להנדסת למידה, תקני נגישות בינלאומיים (<code>WCAG 2.2 AA 9:1</code> ו-<code>ISO 14289-1 PDF/UA-1</code>), ויישום מעשי של מסגרת אוריינות ה-AI הפדרלית <strong>U.S. DOL ETA Advisory TEN No. 07-25</strong>.</p>
                 </div>
@@ -4369,7 +4467,7 @@
                         <strong>Corporate Independence, Private Facility &amp; Sovereign Background IP Notice:</strong> Webcognita LLC operates 100% independently from its private commercial headquarters at <strong>1906 S 6th Ave, Yuma, AZ 85364</strong> (<strong>Standard Operating Hours: Monday&ndash;Friday, 8:00 AM &ndash; 5:00 PM MST / Arizona</strong>) on privately owned Apple Silicon compute hardware. Neither Arizona Western College nor The University of Arizona holds any equity, license restriction, shared facility, staff, or operational control over Webcognita LLC; public academic showcases (<code>EXW-Demo 42051</code>, <code>$0 ZTC</code> <code>CC BY-NC-SA 4.0</code> OER datasets, and volunteer Food Informatics R&amp;D workbenches) are open-licensed reference implementations powered by Webcognita LLC&rsquo;s privately owned Background IP (<a href="https://alanpruitt.com/ip-oer/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">IP &amp; OER Licensing Rider</a>).
                     </p>
                 </div>
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2 class="section-title">Acerca de Webcognita LLC y Nuestra Historia de Origen en IA</h2>
                     <p class="about-text" style="margin-bottom: 10px;">
                         Constituida en Arizona el <strong>23 de agosto de 2011</strong> (<code>AZ ACC ID: L17046120</code>) y bajo la propiedad y dirección exclusiva del veterano de Contrainteligencia del USMC y del Ejército de EE. UU. <strong>Alan Lee Pruitt, B.S.</strong> (<code>Razón Social en SAM.gov: WEBCOGNITA LLC</code> &bull; <code>UEI: EZ34U9KNJA17 [Activa]</code> &bull; <code>CAGE: 4ZCN6</code> &bull; <strong>Certificado Ejecutivo en Gestión de Organizaciones Públicas, Sin Fines de Lucro y Organizacional, Thunderbird School of Global Management, Phoenix, AZ, 2017&ndash;2018 &mdash; Becario Nacional Team RWB Eagle Leader Fellowship</strong>), <strong>Webcognita LLC (<code>VOSB</code>)</strong> une más de 15 años de gobernanza federal en licitaciones y subvenciones con ingeniería de sistemas de IA en producción&mdash;desde el <strong>Premio Nacional NADO 2021</strong> (planeación regional con Copiloto IA de código abierto en GitHub) hasta una <strong>incubadora empresarial 2024&ndash;2025 junto al SBDC de AWC</strong> nacida del programa <strong>Creative Arts del Southern Arizona VA Health Care System (<code>SAVAHCS</code>, 1.er Lugar en Artes Visuales 2025)</strong>, seleccionada como <strong>1 de solo 12 emprendedores veteranos a nivel nacional</strong> en el <a href="https://warriorrising.org/business-showers/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">2025 Warrior Rising Salt Lake City Business Shower</a> (evento apoyado por la U.S. SBA) y distinguida como <strong>Caso de Éxito AWC SBDC 2025</strong> y <strong>Campeón de Pequeñas Empresas de Veteranos de Arizona 2025 de la U.S. SBA</strong>.
@@ -4386,7 +4484,7 @@
                         <strong>Aviso de Independencia Corporativa, Sede Privada y Propiedad Intelectual Soberana:</strong> Webcognita LLC opera con independencia total desde su sede privada en <strong>1906 S 6th Ave, Yuma, AZ 85364</strong> (<strong>Horario Estándar de Operación: Lunes a Viernes, 8:00 AM &ndash; 5:00 PM MST / Arizona</strong>) con infraestructura propia Apple Silicon, sin instalaciones compartidas ni control institucional por parte de Arizona Western College ni de The University of Arizona (<a href="https://alanpruitt.com/es/ip-oer/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">Anexo de Propiedad Intelectual y OER</a>).
                     </p>
                 </div>
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2 class="section-title">אודות Webcognita LLC וציר ההתפתחות ההנדסי שלנו (2010&ndash;2026)</h2>
                     <p class="about-text" style="margin-bottom: 10px;">
                         החברה נוסדה במדינת אריזונה ב-<strong>23 באוגוסט 2011</strong> (<code>AZ ACC #L17046120</code>) ונמצאת בבעלות ובניהול מלאים של <strong>אלן לי פרואיט (Alan Lee Pruitt, B.S.)</strong>, יוצא חיל הנחתים (USMC) ומודיעין הצבא האמריקאי (<span dir="ltr">SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6</span>, בוגר תוכנית המנהלים של <strong>Thunderbird School of Global Management</strong>). <strong>Webcognita LLC (<code>VOSB</code>)</strong> משלבת למעלה מ-15 שנות ניסיון בניהול מענקים ותקינה ציבורית עם הנדסת מערכות בינה מלאכותית בייצור — החל מהופעת הבכורה בכנס <strong>Google I/O 2010</strong>, דרך <strong>פרס ההשפעה הלאומי NADO 2021</strong> (תכנון אזורי בסיוע מודל קוד פתוח מוקדם ב-GitHub), ועד לזכייה בתואר <strong>אלוף העסקים הקטנים של יוצאי צבא באריזונה לשנת 2025 מטעם ה-U.S. SBA</strong> והשתתפות בכנס <strong>Google I/O 2026</strong>.
@@ -4430,7 +4528,7 @@
                     </div>
                 </div>
 
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2 class="section-title">Capacidades y Servicios Principales</h2>
                     <div class="capabilities-list">
                         <div class="capability-card">
@@ -4456,7 +4554,7 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2 class="section-title">יכולות ליבה ותחומי מומחיות</h2>
                     <div class="capabilities-list">
                         <div class="capability-card">
@@ -4494,7 +4592,7 @@
                         <strong>Cleared Security Pedigree &amp; Technical Trust:</strong> Principal is a United States Marine Corps (Honorable, Jan 1980&ndash;Nov 1992) &amp; United States Army, National Guard, Army Reserve Counterintelligence Agent (Honorable, Nov 1992&ndash;Sep 2001) and former California Licensed Private Investigator (Lic. No. 17984, 2001&ndash;2004, Qualified Manager &amp; Owner of Alan Pruitt PI) with a documented background holding a Top Secret / SCI (SI/TK) clearance and leading elite Technical Surveillance Countermeasures (TSCM) operations. This foundational pedigree ensures absolute alignment with federal data sovereignty, strict operational security (OPSEC), and rapid corporate clearability for classified or sensitive task orders.
                     </p>
                 </div>
-                <div lang="es">
+                <div lang="es" hidden>
                     <h2>El Sello de Webcognita</h2>
                     <p style="margin-bottom: 10px;">
                         Trabajamos desde la confianza y la precisión técnica. En lugar de vender software genérico, estructuramos procesos a la medida que resuelven cuellos de botella reales, garantizan el cumplimiento normativo y generan resultados inmediatos para empresas, clínicas del sector salud e instituciones de ambos lados de la frontera.
@@ -4503,7 +4601,7 @@
                         <strong>Pedigrí de Seguridad Habilitada y Confianza Técnica:</strong> El Director Principal es Veterano de Contrainteligencia del USMC y del Ejército de EE. UU., con trayectoria documentada manteniendo habilitación Top Secret / SCI (SI/TK) y dirigiendo operaciones de élite de Contramedidas de Vigilancia Técnica (TSCM). Esta base garantiza alineación absoluta con la soberanía federal de datos, estricta seguridad operativa (OPSEC) y rápida habilitación corporativa para órdenes de trabajo sensibles o clasificadas.
                     </p>
                 </div>
-                <div lang="he" dir="rtl">
+                <div lang="he" dir="rtl" hidden>
                     <h2>מה מייחד את Webcognita</h2>
                     <p style="margin-bottom: 10px;">
                         Webcognita פועלת במפגש שבין דיוק הנדסי לעיצוב ממוקד-אדם. במקום תבניות גנריות או מנויי SaaS יקרים, אנו בונים תהליכי עבודה בניהול גרסאות המבטיחים סקיילביליות ארוכת טווח, עמידה רגולטורית דטרמיניסטית ותוצאות מדידות למוסדות אקדמיים, ארגוני בריאות וחברות טכנולוגיה.
@@ -4519,18 +4617,18 @@
                 <!-- Section Header -->
                 <div class="badge">
                     <span lang="en">Institutional Impact Modeling</span>
-                    <span lang="es">Modelo de Impacto Institucional</span>
-                    <span lang="he">מודל השפעה וחיסכון מוסדי</span>
+                    <span lang="es" hidden>Modelo de Impacto Institucional</span>
+                    <span lang="he" hidden>מודל השפעה וחיסכון מוסדי</span>
                 </div>
                 <h2 id="calculator-heading" class="widget-title">
                     <span lang="en">ADA Title II Compliance & ROI Calculator</span>
-                    <span lang="es">Calculadora de ROI y Mitigación ADA Título II</span>
-                    <span lang="he">מחשבון ROI להנגשה אוטומטית (WCAG 2.2 AA / ADA Title II)</span>
+                    <span lang="es" hidden>Calculadora de ROI y Mitigación ADA Título II</span>
+                    <span lang="he" hidden>מחשבון ROI להנגשה אוטומטית (WCAG 2.2 AA / ADA Title II)</span>
                 </h2>
                 <p class="widget-subtitle">
                     <span lang="en">Estimate traditional manual remediation liabilities versus budget and hours recaptured through Curriculum-as-Code automated pipelines.</span>
-                    <span lang="es">Estime el costo laboral de la remediación manual frente a la recuperación de presupuesto mediante pipelines automatizados de Curriculum-as-Code.</span>
-                    <span lang="he">העריכו את עלות ההנגשה הידנית המסורתית לעומת שעות העבודה והתקציב הנחסכים באמצעות צינורות אוטומטיים של Curriculum-as-Code.</span>
+                    <span lang="es" hidden>Estime el costo laboral de la remediación manual frente a la recuperación de presupuesto mediante pipelines automatizados de Curriculum-as-Code.</span>
+                    <span lang="he" hidden>העריכו את עלות ההנגשה הידנית המסורתית לעומת שעות העבודה והתקציב הנחסכים באמצעות צינורות אוטומטיים של Curriculum-as-Code.</span>
                 </p>
 
                 <!-- Calculator Card -->
@@ -4541,8 +4639,8 @@
                         <div class="field-group">
                             <label for="course-count" class="field-label">
                                 <span lang="en">Fleet Course Shells</span>
-                                <span lang="es">Cursos en la Flota</span>
-                                <span lang="he">מספר קורסים בצי</span>
+                                <span lang="es" hidden>Cursos en la Flota</span>
+                                <span lang="he" hidden>מספר קורסים בצי</span>
                             </label>
                             <input type="number" id="course-count" name="course-count" value="120" min="1" max="5000" step="1" class="field-input">
                         </div>
@@ -4551,8 +4649,8 @@
                         <div class="field-group">
                             <label for="hours-per-shell" class="field-label">
                                 <span lang="en">Manual Hours / Shell</span>
-                                <span lang="es">Horas Manuales / Curso</span>
-                                <span lang="he">שעות ידניות לקורס</span>
+                                <span lang="es" hidden>Horas Manuales / Curso</span>
+                                <span lang="he" hidden>שעות ידניות לקורס</span>
                             </label>
                             <input type="number" id="hours-per-shell" name="hours-per-shell" value="12" min="1" max="100" step="1" class="field-input">
                         </div>
@@ -4561,8 +4659,8 @@
                         <div class="field-group">
                             <label for="hourly-rate" class="field-label">
                                 <span lang="en">Blended Labor ($/Hr)</span>
-                                <span lang="es">Costo Laboral ($/Hora)</span>
-                                <span lang="he">עלות שעת עבודה ($/שעה)</span>
+                                <span lang="es" hidden>Costo Laboral ($/Hora)</span>
+                                <span lang="he" hidden>עלות שעת עבודה ($/שעה)</span>
                             </label>
                             <input type="number" id="hourly-rate" name="hourly-rate" value="45" min="10" max="250" step="5" class="field-input">
                         </div>
@@ -4578,14 +4676,14 @@
                         <div class="result-card">
                             <p class="result-label">
                                 <span lang="en">Manual Remediation Cost</span>
-                                <span lang="es">Responsabilidad Manual Total</span>
-                                <span lang="he">עלות הנגשה ידנית כוללת</span>
+                                <span lang="es" hidden>Responsabilidad Manual Total</span>
+                                <span lang="he" hidden>עלות הנגשה ידנית כוללת</span>
                             </p>
                             <p id="stat-manual-cost" class="result-val" dir="ltr">$64,800</p>
                             <p class="result-sub">
                                 <span id="stat-manual-hours" lang="en">1,440 total staff hours</span>
-                                <span id="stat-manual-hours-es" lang="es">1,440 horas de personal</span>
-                                <span id="stat-manual-hours-he" lang="he">1,440 שעות צוות בסה"כ</span>
+                                <span id="stat-manual-hours-es" lang="es" hidden>1,440 horas de personal</span>
+                                <span id="stat-manual-hours-he" lang="he" hidden>1,440 שעות צוות בסה"כ</span>
                             </p>
                         </div>
 
@@ -4593,14 +4691,14 @@
                         <div class="result-card">
                             <p class="result-label">
                                 <span lang="en">Staff Hours Reclaimed</span>
-                                <span lang="es">Horas Docentes Reclamadas</span>
-                                <span lang="he">שעות צוות שנחסכו</span>
+                                <span lang="es" hidden>Horas Docentes Reclamadas</span>
+                                <span lang="he" hidden>שעות צוות שנחסכו</span>
                             </p>
                             <p id="stat-hours-reclaimed" class="result-val" dir="ltr" style="color: #065f46;">1,224 hrs</p>
                             <p class="result-sub">
                                 <span lang="en">85% automated pipeline reduction</span>
-                                <span lang="es">85% de reducción por automatización</span>
-                                <span lang="he">85% הפחתה באמצעות אוטומציית CI/CD</span>
+                                <span lang="es" hidden>85% de reducción por automatización</span>
+                                <span lang="he" hidden>85% הפחתה באמצעות אוטומציית CI/CD</span>
                             </p>
                         </div>
 
@@ -4608,14 +4706,14 @@
                         <div class="result-card">
                             <p class="result-label">
                                 <span lang="en">Net Budget Recaptured</span>
-                                <span lang="es">Presupuesto Recuperado</span>
-                                <span lang="he">תקציב נטו שנחסך</span>
+                                <span lang="es" hidden>Presupuesto Recuperado</span>
+                                <span lang="he" hidden>תקציב נטו שנחסך</span>
                             </p>
                             <p id="stat-budget-recaptured" class="result-val" dir="ltr" style="color: #065f46;">$55,080</p>
                             <p class="result-sub">
                                 <span lang="en">Capital redeployable to core mission</span>
-                                <span lang="es">Capital reasignable a la misión principal</span>
-                                <span lang="he">תקציב הפנוי להשקעה בליבת ההוראה והמחקר</span>
+                                <span lang="es" hidden>Capital reasignable a la misión principal</span>
+                                <span lang="he" hidden>תקציב הפנוי להשקעה בליבת ההוראה והמחקר</span>
                             </p>
                         </div>
                     </div>
@@ -4625,19 +4723,19 @@
                         <div>
                             <p class="banner-text-title">
                                 <span lang="en">Ready to audit your fleet using these baseline parameters?</span>
-                                <span lang="es">¿Listo para auditar su flota con estos parámetros?</span>
-                                <span lang="he">מוכנים לבחון את צי הקורסים שלכם לפי נתוני הבסיס הללו?</span>
+                                <span lang="es" hidden>¿Listo para auditar su flota con estos parámetros?</span>
+                                <span lang="he" hidden>מוכנים לבחון את צי הקורסים שלכם לפי נתוני הבסיס הללו?</span>
                             </p>
                             <p class="banner-text-sub">
                                 <span lang="en">Initiate an executive advisory consultation with Webcognita LLC.</span>
-                                <span lang="es">Inicie una consulta ejecutiva con Webcognita LLC.</span>
-                                <span lang="he">תאמו שיחת ייעוץ מנהלים עם Webcognita LLC.</span>
+                                <span lang="es" hidden>Inicie una consulta ejecutiva con Webcognita LLC.</span>
+                                <span lang="he" hidden>תאמו שיחת ייעוץ מנהלים עם Webcognita LLC.</span>
                             </p>
                         </div>
                         <a id="roi-consult-btn" href="#" class="btn-widget">
                             <span lang="en">Request Fleet Audit</span>
-                            <span lang="es">Solicitar Auditoría de Flota</span>
-                            <span lang="he">בקשת אבחון צי קורסים</span>
+                            <span lang="es" hidden>Solicitar Auditoría de Flota</span>
+                            <span lang="he" hidden>בקשת אבחון צי קורסים</span>
                         </a>
                     </div>
                 </div>
@@ -4648,18 +4746,18 @@
                 <!-- Section Header -->
                 <div class="badge">
                     <span lang="en">Institutional Self-Assessment</span>
-                    <span lang="es">Diagnóstico Institucional</span>
-                    <span lang="he">אבחון עצמי מוסדי</span>
+                    <span lang="es" hidden>Diagnóstico Institucional</span>
+                    <span lang="he" hidden>אבחון עצמי מוסדי</span>
                 </div>
                 <h2 id="pour-heading" class="widget-title">
                     <span lang="en">12-Point POUR-Audit Diagnostic Matrix</span>
-                    <span lang="es">Matriz de Diagnóstico POUR: ADA Título II</span>
-                    <span lang="he">מטריצת אבחון 12 נקודות (POUR-Audit: WCAG 2.2 AA)</span>
+                    <span lang="es" hidden>Matriz de Diagnóstico POUR: ADA Título II</span>
+                    <span lang="he" hidden>מטריצת אבחון 12 נקודות (POUR-Audit: WCAG 2.2 AA)</span>
                 </h2>
                 <p class="widget-subtitle">
                     <span lang="en">Evaluate the technical accessibility maturity and ADA Title II readiness of your institutional Canvas course fleet.</span>
-                    <span lang="es">Evalúe el nivel de madurez técnica y accesibilidad de su flota de cursos Canvas antes del límite federal de cumplimiento.</span>
-                    <span lang="he">בחנו את רמת הבשלות הטכנית והנגישות הדיגיטלית של צי הקורסים והמסמכים המוסדיים שלכם.</span>
+                    <span lang="es" hidden>Evalúe el nivel de madurez técnica y accesibilidad de su flota de cursos Canvas antes del límite federal de cumplimiento.</span>
+                    <span lang="he" hidden>בחנו את רמת הבשלות הטכנית והנגישות הדיגיטלית של צי הקורסים והמסמכים המוסדיים שלכם.</span>
                 </p>
 
                 <div>
@@ -4673,8 +4771,8 @@
                                 <span class="category-dot dot-perceivable" aria-hidden="true"></span>
                                 <h3 class="category-title">
                                     <span lang="en">1. Perceivable</span>
-                                    <span lang="es">1. Perceptible (Perceivable)</span>
-                                    <span lang="he">1. נתפס (Perceivable)</span>
+                                    <span lang="es" hidden>1. Perceptible (Perceivable)</span>
+                                    <span lang="he" hidden>1. נתפס (Perceivable)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4682,24 +4780,24 @@
                                     <input type="checkbox" name="pour-check" value="Semantic Headings" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Strict H2-H4 hierarchy (no skipped heading levels)</span>
-                                        <span lang="es">Jerarquía estricta H2-H4 sin saltos de nivel</span>
-                                        <span lang="he">היררכיית כותרות H2-H4 רציפה ללא דילוגי רמות</span>
+                                        <span lang="es" hidden>Jerarquía estricta H2-H4 sin saltos de nivel</span>
+                                        <span lang="he" hidden>היררכיית כותרות H2-H4 רציפה ללא דילוגי רמות</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="High Contrast" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Minimum 4.5:1 text & UI contrast ratio</span>
-                                        <span lang="es">Contraste mínimo 4.5:1 en texto normal</span>
-                                        <span lang="he">יחס ניגודיות מינימלי של 4.5:1 בטקסט ובממשק</span>
+                                        <span lang="es" hidden>Contraste mínimo 4.5:1 en texto normal</span>
+                                        <span lang="he" hidden>יחס ניגודיות מינימלי של 4.5:1 בטקסט ובממשק</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="DOM Transcripts" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Semantic DOM transcripts for complex visual assets</span>
-                                        <span lang="es">Transcripciones DOM para diagramas complejos</span>
-                                        <span lang="he">תיאורי DOM סמנטיים לתרשימים ונכסים חזותיים</span>
+                                        <span lang="es" hidden>Transcripciones DOM para diagramas complejos</span>
+                                        <span lang="he" hidden>תיאורי DOM סמנטיים לתרשימים ונכסים חזותיים</span>
                                     </span>
                                 </label>
                             </div>
@@ -4711,8 +4809,8 @@
                                 <span class="category-dot dot-operable" aria-hidden="true"></span>
                                 <h3 class="category-title">
                                     <span lang="en">2. Operable</span>
-                                    <span lang="es">2. Operable (Operable)</span>
-                                    <span lang="he">2. ניתן לתפעול (Operable)</span>
+                                    <span lang="es" hidden>2. Operable (Operable)</span>
+                                    <span lang="he" hidden>2. ניתן לתפעול (Operable)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4720,24 +4818,24 @@
                                     <input type="checkbox" name="pour-check" value="Keyboard Nav" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">100% keyboard navigable (zero focus traps)</span>
-                                        <span lang="es">Navegación completa por teclado (sin trampas)</span>
-                                        <span lang="he">ניווט מקלדת מלא של 100% ללא מלכודות פוקוס</span>
+                                        <span lang="es" hidden>Navegación completa por teclado (sin trampas)</span>
+                                        <span lang="he" hidden>ניווט מקלדת מלא של 100% ללא מלכודות פוקוס</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="44px Targets" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Minimum 44 × 44px touch & target size perimeters</span>
-                                        <span lang="es">Áreas de contacto táctil mínimas de 44x44px</span>
-                                        <span lang="he">אזורי לחיצה ומגע בגודל מינימלי של 44x44 פיקסלים</span>
+                                        <span lang="es" hidden>Áreas de contacto táctil mínimas de 44x44px</span>
+                                        <span lang="he" hidden>אזורי לחיצה ומגע בגודל מינימלי של 44x44 פיקסלים</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="Focus Visible" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">High-contrast 2px :focus-visible outlines</span>
-                                        <span lang="es">Anillos visibles :focus-visible de 2px</span>
-                                        <span lang="he">מסגרת מיקוד בולטת (:focus-visible) בעובי 2px</span>
+                                        <span lang="es" hidden>Anillos visibles :focus-visible de 2px</span>
+                                        <span lang="he" hidden>מסגרת מיקוד בולטת (:focus-visible) בעובי 2px</span>
                                     </span>
                                 </label>
                             </div>
@@ -4749,8 +4847,8 @@
                                 <span class="category-dot dot-understandable" aria-hidden="true"></span>
                                 <h3 class="category-title">
                                     <span lang="en">3. Understandable</span>
-                                    <span lang="es">3. Comprensible (Understandable)</span>
-                                    <span lang="he">3. מובן (Understandable)</span>
+                                    <span lang="es" hidden>3. Comprensible (Understandable)</span>
+                                    <span lang="he" hidden>3. מובן (Understandable)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4758,24 +4856,24 @@
                                     <input type="checkbox" name="pour-check" value="Predictable Layouts" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Consistent navigation & layout across course modules</span>
-                                        <span lang="es">Estructura uniforme entre módulos de cursos</span>
-                                        <span lang="he">ניווט ומבנה עקביים לאורך כל יחידות הלמידה</span>
+                                        <span lang="es" hidden>Estructura uniforme entre módulos de cursos</span>
+                                        <span lang="he" hidden>ניווט ומבנה עקביים לאורך כל יחידות הלמידה</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="Error Scaffolding" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Clinical Framing Protocol scaffolding (Pattern/Rule/Solve)</span>
-                                        <span lang="es">Instrucciones de evaluación con Patrón/Regla/Solución</span>
-                                        <span lang="he">הנחיה מובנית בפרוטוקול Pattern / Rule / Solve</span>
+                                        <span lang="es" hidden>Instrucciones de evaluación con Patrón/Regla/Solución</span>
+                                        <span lang="he" hidden>הנחיה מובנית בפרוטוקול Pattern / Rule / Solve</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="Language Tags" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Explicit document & sub-element lang attributes</span>
-                                        <span lang="es">Atributos lang declarados en el HTML raíz</span>
-                                        <span lang="he">הגדרת תכונות שפה (lang) וכיווניות (dir) תקניות</span>
+                                        <span lang="es" hidden>Atributos lang declarados en el HTML raíz</span>
+                                        <span lang="he" hidden>הגדרת תכונות שפה (lang) וכיווניות (dir) תקניות</span>
                                     </span>
                                 </label>
                             </div>
@@ -4787,8 +4885,8 @@
                                 <span class="category-dot dot-robust" aria-hidden="true"></span>
                                 <h3 class="category-title">
                                     <span lang="en">4. Robust</span>
-                                    <span lang="es">4. Robusto (Robust)</span>
-                                    <span lang="he">4. עמיד ותקני (Robust)</span>
+                                    <span lang="es" hidden>4. Robusto (Robust)</span>
+                                    <span lang="he" hidden>4. עמיד ותקני (Robust)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4796,24 +4894,24 @@
                                     <input type="checkbox" name="pour-check" value="Headless CI/CD" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Automated Axe-core / Playwright CI/CD test gates</span>
-                                        <span lang="es">Pruebas automatizadas Axe-core en Git CI/CD</span>
-                                        <span lang="he">שערי בדיקה אוטומטיים של Axe-core / veraPDF ב-CI/CD</span>
+                                        <span lang="es" hidden>Pruebas automatizadas Axe-core en Git CI/CD</span>
+                                        <span lang="he" hidden>שערי בדיקה אוטומטיים של Axe-core / veraPDF ב-CI/CD</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="Aria Live" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">aria-live="polite" regions on interactive tools</span>
-                                        <span lang="es">Regiones aria-live en herramientas dinámicas</span>
-                                        <span lang="he">אזורי aria-live="polite" ברכיבים אינטראקטיביים</span>
+                                        <span lang="es" hidden>Regiones aria-live en herramientas dinámicas</span>
+                                        <span lang="he" hidden>אזורי aria-live="polite" ברכיבים אינטראקטיביים</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
                                     <input type="checkbox" name="pour-check" value="Canvas REST SSoT" class="checklist-checkbox">
                                     <span class="checklist-text">
                                         <span lang="en">Git SSoT deploying direct to Canvas REST API</span>
-                                        <span lang="es">Despliegue directo a Canvas REST API (Cero Drift)</span>
-                                        <span lang="he">מקור אמת ב-Git הנפרס ישירות ל-Canvas API ללא סטייה</span>
+                                        <span lang="es" hidden>Despliegue directo a Canvas REST API (Cero Drift)</span>
+                                        <span lang="he" hidden>מקור אמת ב-Git הנפרס ישירות ל-Canvas API ללא סטייה</span>
                                     </span>
                                 </label>
                             </div>
@@ -4829,20 +4927,20 @@
                                 <div>
                                     <p id="pour-status-label" class="banner-text-title" style="font-size: 0.95rem;">
                                         <span lang="en">Assessment Pending</span>
-                                        <span lang="es">Auditoría No Iniciada</span>
-                                        <span lang="he">ממתין לאבחון</span>
+                                        <span lang="es" hidden>Auditoría No Iniciada</span>
+                                        <span lang="he" hidden>ממתין לאבחון</span>
                                     </p>
                                     <p id="pour-risk-label" class="banner-text-sub">
                                         <span lang="en">Select current active criteria in your course fleet.</span>
-                                        <span lang="es">Marque los criterios activos en su campus.</span>
-                                        <span lang="he">סמנו את הקריטריונים הפעילים כיום בארגון שלכם.</span>
+                                        <span lang="es" hidden>Marque los criterios activos en su campus.</span>
+                                        <span lang="he" hidden>סמנו את הקריטריונים הפעילים כיום בארגון שלכם.</span>
                                     </p>
                                 </div>
                             </div>
                             <a id="pour-intake-btn" href="#" class="btn-widget">
                                 <span lang="en">Submit Audit for Review</span>
-                                <span lang="es">Enviar Resultados para Consulta</span>
-                                <span lang="he">שליחת תוצאות לבדיקה</span>
+                                <span lang="es" hidden>Enviar Resultados para Consulta</span>
+                                <span lang="he" hidden>שליחת תוצאות לבדיקה</span>
                             </a>
                         </div>
                     </div>
@@ -4973,8 +5071,8 @@
                             riskHe = 'נדרש מעבר מלא לארכיטקטורת מקור אמת יחיד (SSoT).';
                         }
 
-                        statusLabel.innerHTML = '<span lang="en">' + statusEn + '</span><span lang="es">' + statusEs + '</span><span lang="he">' + statusHe + '</span>';
-                        riskLabel.innerHTML = '<span lang="en">' + riskEn + '</span><span lang="es">' + riskEs + '</span><span lang="he">' + riskHe + '</span>';
+                        statusLabel.innerHTML = '<span lang="en">' + statusEn + '</span><span lang="es" hidden>' + statusEs + '</span><span lang="he" hidden>' + statusHe + '</span>';
+                        riskLabel.innerHTML = '<span lang="en">' + riskEn + '</span><span lang="es" hidden>' + riskEs + '</span><span lang="he" hidden>' + riskHe + '</span>';
 
                         const activeStatus = docLang === 'es' ? statusEs : (docLang === 'he' ? statusHe : statusEn);
                         const checkedList = checkedBoxes.map(cb => cb.value).join(', ') || 'None';
@@ -5097,7 +5195,7 @@
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; FEMA DRR (AZ/CA)</p>
                 </div>
 
-                <nav class="footer-nav" aria-label="Corporate Footer Navigation">
+                <nav class="footer-nav" aria-label="Corporate Footer">
                     <ul>
                         <li>
                             <a href="https://www.webcognita.com/govcon-radar/" style="min-block-size: 44px; display: inline-flex; align-items: center;">GovCon Radar</a>
@@ -5140,7 +5238,7 @@
                 </div>
             </div>
 
-            <div class="footer-container" lang="es">
+            <div class="footer-container" lang="es" hidden>
                 <div class="footer-copyright">
                     <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739). Todos los derechos reservados.</p>
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; FEMA DRR (AZ/CA)</p>
@@ -5189,7 +5287,7 @@
                 </div>
             </div>
 
-            <div class="footer-container" lang="he" dir="rtl">
+            <div class="footer-container" lang="he" dir="rtl" hidden>
                 <div class="footer-copyright">
                     <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (<span dir="ltr">UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739</span>). כל הזכויות שמורות.</p>
                     <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;" dir="ltr">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; Zero-FOCI</p>
@@ -5264,6 +5362,17 @@
                 btnHe.setAttribute('aria-pressed', resolved === 'he' ? 'true' : 'false');
             }
 
+            document.querySelectorAll('[lang="en"], [lang="es"], [lang="he"]').forEach((el) => {
+                if (
+                    el.classList.contains('lang-btn') ||
+                    el.classList.contains('en-scope-trigger') ||
+                    el.classList.contains('en-statutory-modal') ||
+                    el.closest('.en-statutory-modal')
+                ) {
+                    return;
+                }
+                el.hidden = (el.getAttribute('lang') !== resolved);
+            });
             localStorage.setItem('webcognita_lang', resolved);
             window.dispatchEvent(new CustomEvent('webcognita:langchange', { detail: { lang: resolved } }));
         }
