@@ -1597,6 +1597,7 @@
           unlockDlg.close();
 
           window.__WCG_PRELOADED_CORPUS__ = payload.fullCorpus;
+          window.__WCG_PRELOADED_IPB__ = payload.ipbWatchboard || null;
           const mainEl = document.getElementById('main-content');
           mainEl.outerHTML = payload.mainHtml;
 
@@ -1616,6 +1617,7 @@
             lockBtn.textContent = 'Border Lock (Clear RAM)';
             lockBtn.addEventListener('click', () => {
               window.__WCG_PRELOADED_CORPUS__ = null;
+              window.__WCG_PRELOADED_IPB__ = null;
               window.location.reload();
             });
             nav.appendChild(lockBtn);

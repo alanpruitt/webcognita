@@ -107,6 +107,7 @@
         shellEl.remove();
         shellEl = null;
         window.__WCG_PRELOADED_CORPUS__ = bundle.fullCorpus;
+        window.__WCG_PRELOADED_IPB__ = bundle.ipbWatchboard || null;
         (0, eval)(bundle.bcmJs);
         if (window.WebcognitaBcmWorkbench && window.WebcognitaBcmWorkbench !== loaderApi) {
           window.WebcognitaBcmRealWorkbench = window.WebcognitaBcmWorkbench;
