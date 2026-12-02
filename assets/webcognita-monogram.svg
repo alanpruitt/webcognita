@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800" role="img" aria-labelledby="wcg-monogram-svg-title">
+  <title id="wcg-monogram-svg-title">Webcognita LLC Monogram</title>
+  <rect x="0" y="0" width="400" height="400" fill="#fdfbf7"/>
+  <g transform="translate(66, 66)">
+    <polygon points="24,48 56,48 96,174 64,174" fill="#003366"/>
+    <polygon points="64,174 96,174 134,82 106,82" fill="#08455e"/>
+    <polygon points="106,82 134,82 174,196 144,196" fill="#003366"/>
+    <polygon points="144,196 174,196 244,48 212,48" fill="#004957"/>
+    <polygon points="182,48 198,48 158,136 142,136" fill="#08455e" opacity="0.88"/>
+  </g>
+</svg>
