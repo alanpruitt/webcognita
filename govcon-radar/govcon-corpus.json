@@ -17,6 +17,8 @@
         "app.az.gov",
         "adoa",
         "iv0000112720",
+        "utracs",
+        "23545",
         "unspsc",
         "nigp",
         "small business",
@@ -28,7 +30,7 @@
         "active",
         "ring 3"
       ],
-      "summary": "Active Webcognita LLC State of Arizona supplier record (APP Supplier ID: IV0000112720). Under A.R.S. 41-2535(B), AZ state purchases $10,001–$100,000 are statutorily restricted to Small Businesses (<100 FTE or <$4M).",
+      "summary": "Active Webcognita LLC State of Arizona supplier record (APP Supplier ID: IV0000112720, Small Business designation verified 2026-12-01 via ADOT UTRACS SBC #23545 precedent). Under A.R.S. 41-2535(B), AZ state purchases $10,001–$100,000 are statutorily restricted to registered Small Businesses (<100 FTE or <$4M).",
       "isPortal": true
     },
     {
