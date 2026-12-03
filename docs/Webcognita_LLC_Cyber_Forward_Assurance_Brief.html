@@ -19,7 +19,7 @@
     "url": "https://www.webcognita.com/docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.html",
     "inLanguage": "en-US",
     "datePublished": "2026-11-29",
-    "dateModified": "2026-11-30",
+    "dateModified": "2026-12-03",
     "author": {
       "@type": "Person",
       "name": "Alan Pruitt, B.S.",
@@ -655,7 +655,7 @@
         </div>
         <div class="mfr-item">
           <dt class="mfr-label">Statutory &amp; Security Alignment</dt>
-          <dd class="mfr-val"><code>CMMC 2.0 L1</code> (<code>15/15 FAR 52.204-21</code>) &bull; <code>NDAA Sec. 889</code> (<code>FAR 52.204-25</code>) &bull; <code>FERPA</code> / <code>HIPAA</code> / <code>AZDOA</code></dd>
+          <dd class="mfr-val"><code>CMMC 2.0 L1</code> (<code>15/15 FAR 52.204-21</code>) &bull; <code>OMB M-23-02</code> / <code>CNSA 2.0</code> (<code>PQC</code>) &bull; <code>NDAA Sec. 889</code> &bull; <code>FERPA</code> / <code>HIPAA</code></dd>
         </div>
         <div class="mfr-item">
           <dt class="mfr-label">Brief ID, RFC 9116 Disclosure &amp; Companion MFR</dt>
@@ -699,11 +699,11 @@
               <td><span class="gate-pass">ISOLATED</span></td>
             </tr>
             <tr>
-              <th scope="row">4. NIST Cryptographic Hygiene</th>
-              <td><code>FIPS 197</code>, <code>NIST SP 800-132</code>, Transit/At-Rest</td>
-              <td><code>FileVault XTS-AES-128</code> enclave storage + <code>NIST AES-256-GCM</code> (<code>PBKDF2 600K</code>) authenticated client vaults</td>
-              <td>Zero plaintext staging files; portable deliverables decrypt strictly in volatile client RAM</td>
-              <td><span class="gate-pass">AES-256-GCM</span></td>
+              <th scope="row">4. Post-Quantum &amp; NIST Crypto</th>
+              <td><code>OMB M-23-02</code>, <code>CNSA 2.0</code>, <code>FIPS 197 / 203</code></td>
+              <td><code>NIST AES-256-GCM</code> (<code>PBKDF2 600K</code>) local vaults + <code>FIPS 203 ML-KEM-768</code> (<code>OpenSSH</code> / <code>TLS 1.3</code>) key exchange</td>
+              <td>Neutralizes Harvest-Now-Decrypt-Later (<code>HNDL</code>): zero public-cloud SaaS traffic to harvest; quantum-safe at rest</td>
+              <td><span class="gate-pass">PQC + AES-256</span></td>
             </tr>
             <tr>
               <th scope="row">5. Supply-Chain &amp; Zero Telemetry</th>
@@ -739,7 +739,7 @@
         </div>
       </div>
 
-      <p class="scope-disclaimer"><strong>Proactive Fiduciary Principle (&ldquo;If We Do Not Hold It on a Server, It Cannot Be Breached&rdquo;):</strong> Webcognita LLC intentionally avoids multi-tenant SaaS databases and cloud prompt relays. Sensitive FCI, student FERPA records, clinical HIPAA datasets, and proprietary commercial documents remain under sovereign local control from intake through verified delivery.</p>
+      <p class="scope-disclaimer"><strong>Proactive Fiduciary &amp; Post-Quantum Principle (&ldquo;If It Never Traverses Cloud SaaS, It Cannot Be Harvested Now or Decrypted Later&rdquo;):</strong> Webcognita LLC avoids multi-tenant SaaS databases and cloud prompt relays. Sensitive FCI, student FERPA records, clinical HIPAA datasets, and commercial files stay on local <code>NIST AES-256-GCM</code> storage (<code>CNSA 2.0</code>) with <code>FIPS 203 ML-KEM-768</code> tunnels, leaving zero public-cloud traffic for adversaries to harvest.</p>
 
       <div class="sig-grid">
         <section class="sig-card" aria-label="Webcognita Certifying Principal Attestation">
