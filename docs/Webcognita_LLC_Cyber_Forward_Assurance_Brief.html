@@ -19,7 +19,7 @@
     "url": "https://www.webcognita.com/docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.html",
     "inLanguage": "en-US",
     "datePublished": "2026-11-29",
-    "dateModified": "2026-12-03",
+    "dateModified": "2026-12-04",
     "author": {
       "@type": "Person",
       "name": "Alan Pruitt, B.S.",
@@ -655,7 +655,7 @@
         </div>
         <div class="mfr-item">
           <dt class="mfr-label">Statutory &amp; Security Alignment</dt>
-          <dd class="mfr-val"><code>CMMC 2.0 L1</code> (<code>15/15 FAR 52.204-21</code>) &bull; <code>OMB M-23-02</code> / <code>CNSA 2.0</code> (<code>PQC</code>) &bull; <code>NDAA Sec. 889</code> &bull; <code>FERPA</code> / <code>HIPAA</code></dd>
+          <dd class="mfr-val"><code>CMMC 2.0 L1</code> (<code>15/15 FAR 52.204-21</code>) &bull; <code>CISA BOD 18-01 / 20-01</code> &bull; <code>OMB M-23-02</code> / <code>CNSA 2.0</code> (<code>PQC</code>) &bull; <code>Sec. 889</code></dd>
         </div>
         <div class="mfr-item">
           <dt class="mfr-label">Brief ID, RFC 9116 Disclosure &amp; Companion MFR</dt>
@@ -726,15 +726,15 @@
       <h2>2. Deterministic Pre-Release Security, Privacy &amp; Accessibility CI/CD Gates</h2>
       <div class="prov-box">
         <div class="prov-row">
-          <span class="prov-key">Gate A &mdash; Vulnerability Disclosure &amp; Header Hygiene (CISA BOD 20-01 / RFC 9116):</span>
-          <span class="prov-hash">https://www.webcognita.com/.well-known/security.txt &bull; CSP + strict-origin-when-cross-origin</span>
+          <span class="prov-key">Gate A: Domain Anti-BEC &amp; Disclosure (CISA BOD 18-01 / 20-01 &bull; RFC 8460 / 9116):</span>
+          <span class="prov-hash">DMARC p=reject; adkim=s &bull; 2048-bit DKIM &bull; DNSSEC &bull; TLS-RPT &bull; /.well-known/security.txt</span>
         </div>
         <div class="prov-row">
-          <span class="prov-key">Gate B &mdash; Pre-Commit OPSEC, PII/FCI &amp; Third-Party Dependency Sentinel:</span>
+          <span class="prov-key">Gate B: Pre-Commit OPSEC, PII/FCI &amp; Third-Party Dependency Sentinel:</span>
           <span class="prov-hash">0 external JS trackers &bull; 0 server-side secrets &bull; deterministic SHA-256 artifact provenance</span>
         </div>
         <div class="prov-row">
-          <span class="prov-key">Gate C &mdash; Dual-Gate Section 508 / WCAG 2.2 AA (9:1) + ISO 14289-1 (PDF/UA-1):</span>
+          <span class="prov-key">Gate C: Dual-Gate Section 508 / WCAG 2.2 AA (9:1) + ISO 14289-1 (PDF/UA-1):</span>
           <span class="prov-hash">pour_audit.py (0 HTML errors) + veraPDF 1.30.4 (106/106 PDF/UA-1 rules, 0 errors)</span>
         </div>
       </div>
