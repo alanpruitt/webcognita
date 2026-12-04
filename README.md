@@ -87,12 +87,12 @@ Webcognita LLC operationalizes instructional, clinical, and regulatory mandates 
   - **Bachelor of Science in Management (B.S., `1999`)** — *University of Phoenix — Phoenix, AZ*
 - **Cleared Security Pedigree & Counterintelligence Leadership:**
   - **United States Marine Corps (`USMC`, Honorable, Jan 1980–Nov 1992) & United States Army, National Guard, Army Reserve Counterintelligence Agent (Honorable, Nov 1992–Sep 2001)**, and former **California Licensed Private Investigator (`Lic. No. 17984`, 2001–2004, Qualified Manager & Owner of Alan Pruitt PI)**, with a documented background holding a **Top Secret / SCI (`SI/TK`) security clearance** and serving as Team Chief for an elite 15-person **Technical Surveillance Countermeasures (`TSCM`)** unit—ensuring strict `OPSEC`, zero-trust data governance, and rapid corporate clearability for sensitive task orders.
-- **Verified 4-Credential Google Stack ([`g.dev/alanpruitt`](https://me.developers.google.com/u/alanpruitt)):**
+- **Verified 5-Credential Google Stack ([`g.dev/alanpruitt`](https://me.developers.google.com/u/alanpruitt)):**
   - **[Google Gemini Certified Faculty](https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2)** (*Google for Education* • Valid May 2026–May 2029 • Blockchain ID: `0x34c3d7bd20b5efdc084292c895494d7c69212ee9532bc3541b4a085c10bff36e`)
   - **[Google Prompting Essentials Specialization](https://www.coursera.org/account/accomplishments/specialization/O9RXI0U3M59A)** (*Coursera `O9RXI0U3M59A`* — Software Versioning, Solution Design & CaC)
   - **[Google AI Professional Certificate](https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0)** (*Coursera `TIASZGL7JPG0`* — Web/PWA Application Design & Responsible AI)
   - **[Applying Project Management in the Real World](https://www.coursera.org/account/accomplishments/verify/U4TEVAXZBRNC)** (*Coursera `U4TEVAXZBRNC`* — Project Scoping, Chartering & Quality Management)
-  - Accepted Cohort Member, **Google Cloud Launchpad for Veterans**
+  - **[Google Launchpad for Veterans — Gen AI Leader Edition](https://www.webcognita.com/docs/Google_Launchpad_for_Veterans_GenAI_Leader_Certificate.pdf)** (*Google Cloud Learning Services [`CLS`]* • Nov 12–13, 2026, signed by Managing Director Gary Eimermann)
 - **6 Major Federal, National & Military Honors:**
   1. **2025 Arizona Veteran Small Business Champion of the Year** — *U.S. Small Business Administration (`SBA` Arizona District)* ([Official AWC SBDC Success Story PDF](https://www.azwestern.edu/sites/default/files/awc/sbdc/stories/Alan%20Pruitt.pdf)).
   2. **2023 Champion of Minority Business Development — Advocate of the Year** — *U.S. Department of Commerce, Minority Business Development Agency (`MBDA` Arizona Center)* (for work as Economic Development Specialist for the Quechan Indian Tribe).
