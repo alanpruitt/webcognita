@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.2.0-public",
-  "generatedOn": "2026-11-29",
+  "generatedOn": "2026-12-04",
   "title": "Webcognita Federal, Defense & Arizona SLED Public OSINT Benchmark",
   "cleanRoomNotice": "100% public-domain federal (.gov/.mil) and Arizona SLED procurement metadata synthesized independently by Webcognita LLC. Not affiliated with or endorsed by the U.S. Department of War/Defense, U.S. SBA, or Arizona APEX Accelerator.",
   "nodes": [
@@ -298,6 +298,50 @@
       ],
       "summary": "Free DoD-sponsored CMMC Level 1/2 readiness check (projectspectrum.io) and Warfighting Acquisition University (waru.edu, formerly DAU) Zero-Trust and Continuous ATO training.",
       "isPortal": true
+    },
+    {
+      "id": "CYB-05",
+      "category": "DOD_CYBER_FAR",
+      "title": "NSA PP-26-4956, CNSA 2.0 & OMB M-23-02 — Immediate Post-Quantum Cryptography (PQC) Mandate",
+      "jurisdiction": "National Security Systems (NSS), Defense Industrial Base (DIB), DHS & Federal Agencies",
+      "platform": "NSA Cybersecurity (PP-26-4956, Dec 2, 2026) • NIST FIPS 203/204 & OMB M-23-02",
+      "thresholds": "Immediate PQC Acceleration (Dec 2026) • Jan 1, 2027 New NSS CNSA 2.0 Gate • Annual OMB M-23-02 CBOM Inventory",
+      "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/",
+      "tags": [
+        "nsa",
+        "pp-26-4956",
+        "4662430",
+        "cnsa 2.0",
+        "cnsa",
+        "post-quantum",
+        "pqc",
+        "fips 203",
+        "fips 204",
+        "ml-kem",
+        "ml-dsa",
+        "lms",
+        "xmss",
+        "omb m-23-02",
+        "m-23-02",
+        "nsm-10",
+        "hndl",
+        "harvest now decrypt later",
+        "super intelligence",
+        "eo 14434",
+        "aes-256-gcm",
+        "sha-384",
+        "sha-512",
+        "cbom",
+        "cryptographic agility",
+        "541511",
+        "541512",
+        "541519",
+        "541690",
+        "compliant",
+        "ring 9"
+      ],
+      "summary": "Issued Dec 2, 2026 following frontier Super Intelligence (SI / EO 14434) mathematical disclosures and active adversary Harvest-Now-Decrypt-Later (HNDL) collection, NSA PP-26-4956 directs NSS, DIB, and critical-infrastructure operators and vendors to immediately inventory public-key dependencies (OMB M-23-02 CBOM), enforce CNSA 2.0 symmetric/hash baselines (AES-256 + SHA-384/SHA-512), deploy NIST FIPS 203 ML-KEM key establishment and FIPS 204 ML-DSA / LMS / XMSS firmware roots of trust ahead of the Jan 1, 2027 NSS acquisition gate, and embed cryptographic agility into vendor SOWs.",
+      "isPortal": false
     },
     {
       "id": "DOD-01",
@@ -918,6 +962,11 @@
       "id": "G13",
       "pillar": "Arizona SLED Statutes",
       "label": "Arizona Statutory Warranties: DHS E-Verify Active (Company ID #3119395 per A.R.S. 41-4401), No Uyghur Forced Labor (A.R.S. 35-394), & <10 FTE Rule (A.R.S. 35-393.01)"
+    },
+    {
+      "id": "G14",
+      "pillar": "Cyber & Supply Chain",
+      "label": "Post-Quantum & CNSA 2.0 Cryptographic Agility (NSA PP-26-4956 / OMB M-23-02): Pinned FIPS 203 ML-KEM-768 SSH/TLS, WCGVLT02 AES-256-GCM + PBKDF2-SHA-512 + SHA-384, & Zero-HNDL 127.0.0.1 Local AI"
     }
   ]
 }

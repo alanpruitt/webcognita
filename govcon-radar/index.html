@@ -1294,7 +1294,7 @@
         <a href="../capabilities-statement.html">1-Page Capabilities Statement</a>
         <a href="https://hybrid-rag.dev/">Hybrid-RAG.dev</a>
         <a href="../support/index.html">GPC &amp; P-Card Support</a>
-        <button type="button" id="btn-principal-unlock" class="top-sync-btn" title="Unlock encrypted WCGVLT01 Principal Command Bunker in browser RAM">Principal Vault</button>
+        <button type="button" id="btn-principal-unlock" class="top-sync-btn" title="Unlock encrypted WCGVLT02 CNSA 2.0 Principal Command Bunker in browser RAM">Principal Vault</button>
       </nav>
     </div>
   </header>
@@ -1303,7 +1303,7 @@
     <section class="hero">
       <h1 id="page-title">Federal, Defense &amp; Arizona SLED Hybrid RAG Reference Benchmark</h1>
       <p style="margin: 0;">
-        Engineered by <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; Yuma, AZ) as a zero-egress client-side <strong>Hybrid RAG reference navigator</strong> spanning <strong>28 canonical Federal, Department of Defense, and State of Arizona procurement portals &amp; statutory authorities</strong> (<code>EO 14434</code>, <code>FAR 2.101</code>, <code>FAR 52.219-2</code> Yuma City LSA, <code>MCAS Yuma / MCIWEST M00681</code>, <code>MICC-YPG W9124R</code>, <code>FAR 9.104-1</code>, <code>CMMC 2.0 Level 1</code>, <code>DOJ 28 CFR Part 35</code>, and <code>NAICS / NIGP / PSC / GSA SIN</code> crosswalks).
+        Engineered by <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; Yuma, AZ) as a zero-egress client-side <strong>Hybrid RAG reference navigator</strong> spanning <strong>29 canonical Federal, Department of Defense, and State of Arizona procurement portals &amp; statutory authorities</strong> (<code>EO 14434</code>, <code>NSA PP-26-4956 / CNSA 2.0 PQC</code>, <code>FAR 2.101</code>, <code>FAR 52.219-2</code> Yuma City LSA, <code>MCAS Yuma / MCIWEST M00681</code>, <code>MICC-YPG W9124R</code>, <code>FAR 9.104-1</code>, <code>CMMC 2.0 Level 1</code>, <code>DOJ 28 CFR Part 35</code>, and <code>NAICS / NIGP / PSC / GSA SIN</code> crosswalks).
       </p>
       <div class="plain-callout">
         <strong>In Plain English:</strong> Every search below runs <strong>100% inside your browser using Okapi BM25 lexical ranking fused with semantic concept vectors via Reciprocal Rank Fusion (RRF, k=60)</strong>. Zero queries leave your device and every contrast pair meets or exceeds <code>9:1</code> WCAG 2.2 AA accessibility.
@@ -1315,7 +1315,7 @@
       <button type="button" role="tab" id="tab-router" aria-selected="false" tabindex="-1">2. Threshold &amp; Vehicle Router</button>
       <button type="button" role="tab" id="tab-crosswalk" aria-selected="false" tabindex="-1">3. NAICS / NIGP / PSC / SIN Crosswalk</button>
       <button type="button" role="tab" id="tab-readiness" aria-selected="false" tabindex="-1">4. FAR 9.104-1 &amp; CMMC L1 Self-Check</button>
-      <button type="button" role="tab" id="tab-statutes" aria-selected="false" tabindex="-1">5. Statutes &amp; OSINT Deck (14)</button>
+      <button type="button" role="tab" id="tab-statutes" aria-selected="false" tabindex="-1">5. Statutes &amp; OSINT Deck (15)</button>
       <button type="button" role="tab" id="tab-usaspending" aria-selected="false" tabindex="-1">6. Live USAspending.gov API</button>
     </div>
 
@@ -1326,8 +1326,8 @@
             <div class="control-well">
               <form id="rag-form" class="search-box">
                 <div>
-                  <label for="rag-query" class="field-label">Search All 28 Canonical Benchmark Nodes (14 Core Portals + 14 Statutory &amp; OSINT Reference Cards):</label>
-                  <input id="rag-query" name="q" class="search-input" type="search" placeholder="e.g., MCAS Yuma, M00681, MICC-YPG, W9124R, FAR 52.219-2, LSA, SAM.gov, PIEE, CMMC, Arizona APP..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                  <label for="rag-query" class="field-label">Search All 29 Canonical Benchmark Nodes (14 Core Portals + 15 Statutory &amp; OSINT Reference Cards):</label>
+                  <input id="rag-query" name="q" class="search-input" type="search" placeholder="e.g., CNSA 2.0, PP-26-4956, ML-KEM, MCAS Yuma, M00681, MICC-YPG, FAR 52.219-2, CMMC..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
                 </div>
                 <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
                   <button type="submit" class="btn-primary">Run Hybrid RRF</button>
@@ -1338,6 +1338,7 @@
 
             <div class="chip-row" aria-label="Quick Example Queries">
               <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Instant Queries:</span>
+              <button type="button" class="btn-secondary preset-q" data-q="NSA PP-26-4956 CNSA 2.0 Post-Quantum PQC FIPS 203 ML-KEM OMB M-23-02 HNDL Super Intelligence EO 14434">Post-Quantum (CNSA 2.0 / PP-26-4956)</button>
               <button type="button" class="btn-secondary preset-q" data-q="FAR 52.219-2 19.202-3 Labor Surplus Area LSA Yuma City MCAS Yuma M00681 MICC-YPG W9124R FEMA 26.205 52.226-3 Small Business">Yuma LSA (FAR 52.219-2)</button>
               <button type="button" class="btn-secondary preset-q" data-q="FAR Part 13 Simplified Acquisition 350000 15000 Micro-Purchase Small Business Set-Aside">SAP &amp; Micro-Purchase (FAR 13)</button>
               <button type="button" class="btn-secondary preset-q" data-q="EO 14434 Super Intelligence 15 U.S.C. 9401">EO 14434 Super Intelligence (SI)</button>
@@ -1438,8 +1439,8 @@
               <button type="button" id="btn-copy-audit" class="btn-primary">Copy Markdown Summary</button>
             </div>
           </div>
-          <p>Interactive 13-gate pre-award verification aligned with <code>FAR Subpart 9.1</code>, <code>FAR 52.204-21</code>, and <code>NDAA Section 889</code>.</p>
-          <div id="readiness-summary" style="font-weight: 800; color: #0B1D3A;" aria-live="polite">Readiness Score: 0 / 13 Gates Verified (0%)</div>
+          <p>Interactive 14-gate pre-award verification aligned with <code>FAR Subpart 9.1</code>, <code>FAR 52.204-21</code>, <code>NSA PP-26-4956 / CNSA 2.0</code>, and <code>NDAA Section 889</code>.</p>
+          <div id="readiness-summary" style="font-weight: 800; color: #0B1D3A;" aria-live="polite">Readiness Score: 0 / 14 Gates Verified (0%)</div>
           <div class="progress-track" role="progressbar" aria-labelledby="readiness-summary" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readiness-bar-wrap">
             <div id="readiness-bar" class="progress-fill" style="width: 0%;"></div>
           </div>
@@ -1449,13 +1450,13 @@
 
       <div role="tabpanel" id="panel-statutes" aria-labelledby="tab-statutes" hidden="until-found">
         <div class="panel-inner">
-          <h2 style="margin-top: 0; color: #0B1D3A;">Statutory Authorities, Cybersecurity Baselines &amp; Federal OSINT Deck (14)</h2>
+          <h2 style="margin-top: 0; color: #0B1D3A;">Statutory Authorities, Cybersecurity Baselines &amp; Federal OSINT Deck (15)</h2>
           <div class="control-well">
             <label for="statutes-filter" class="field-label">Filter Statutory &amp; OSINT Reference Deck:</label>
-            <input id="statutes-filter" class="search-input" type="search" placeholder="e.g., FAR 52.219-2, LSA, FAR 2.101, 52.204-21, 800-171, EO 14434, TEN 07-25..." autocomplete="off">
+            <input id="statutes-filter" class="search-input" type="search" placeholder="e.g., CNSA 2.0, PP-26-4956, ML-KEM, FAR 52.219-2, LSA, 52.204-21, EO 14434, TEN 07-25..." autocomplete="off">
           </div>
           <div id="statutes-telemetry" class="telemetry-bar" aria-live="polite">
-            <span>Showing 14 statutory &amp; OSINT reference authorities</span>
+            <span>Showing 15 statutory &amp; OSINT reference authorities</span>
             <span>Included in Tab 1 Global Hybrid Search</span>
           </div>
           <div id="statutes-results" class="cards-grid" aria-live="polite"></div>
@@ -1517,15 +1518,15 @@
   </main>
 
   <dialog id="principal-unlock-dialog" closedby="any" aria-labelledby="unlock-dlg-title">
-    <h2 id="unlock-dlg-title" style="margin: 0 0 0.4rem 0; font-size: 1.15rem; color: #0B1D3A; background-color: #FFFFFF;">Unlock Sovereign Command Bunker (WCGVLT01)</h2>
+    <h2 id="unlock-dlg-title" style="margin: 0 0 0.4rem 0; font-size: 1.15rem; color: #0B1D3A; background-color: #FFFFFF;">Unlock Sovereign Command Bunker (WCGVLT02 &bull; CNSA 2.0)</h2>
     <p style="margin: 0 0 0.85rem 0; font-size: 0.86rem; color: #0B1D3A; background-color: #FFFFFF;">
-      Authorized Principal access only. Decrypts the full <code>AES-256-GCM</code> capture corpus and triage console strictly in browser RAM (<code>600,000</code> PBKDF2-HMAC-SHA256 rounds; zero cloud egress).
+      Authorized Principal access only. Decrypts the full <code>AES-256-GCM</code> capture corpus and triage console strictly in browser RAM (<code>600,000</code> <code>PBKDF2-HMAC-SHA-512</code> rounds; zero cloud egress).
     </p>
-    <form id="principal-unlock-form">
+    <form id="principal-unlock-form" method="post" action="#">
       <label for="bunker-username" class="sr-only">Vault Identifier</label>
       <input type="text" id="bunker-username" name="username" value="webcognita-contracting-vault" autocomplete="username" readonly class="sr-only" tabindex="-1">
       <label for="bunker-passphrase" class="field-label">Contracting Vault Passphrase:</label>
-      <input type="password" id="bunker-passphrase" name="password" class="search-input" autocomplete="current-password" placeholder="Enter WCGVLT01 passphrase" required style="margin-bottom: 0.75rem;">
+      <input type="password" id="bunker-passphrase" name="password" class="search-input" autocomplete="current-password" placeholder="Enter WCGVLT02 passphrase" required style="margin-bottom: 0.75rem;">
       <div style="display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap;">
         <button type="button" id="bunker-cancel-btn" class="btn-secondary">Cancel</button>
         <button type="submit" id="bunker-submit-btn" class="btn-primary">Decrypt in RAM</button>
@@ -1538,8 +1539,7 @@
     (() => {
       'use strict';
 
-      // --- WCGVLT01 In-RAM Command Bunker Decryptor (`PBKDF2-HMAC-SHA256` 600,000 iter + `AES-256-GCM`) ---
-      const MAGIC = 'WCGVLT01';
+      // --- WCGVLT02 Crypto-Agile In-RAM Command Bunker Decryptor (`PBKDF2-HMAC-SHA-512` 600,000 iter + `AES-256-GCM`) ---
       const ITERATIONS = 600000;
       const unlockDlg = document.getElementById('principal-unlock-dialog');
       const unlockBtn = document.getElementById('btn-principal-unlock');
@@ -1552,8 +1552,10 @@
         const resp = await fetch(url, { cache: 'no-store' });
         if (!resp.ok) throw new Error('Encrypted bunker artifact unavailable (' + resp.status + ').');
         const buf = new Uint8Array(await resp.arrayBuffer());
-        if (buf.byteLength < 37 || new TextDecoder('ascii').decode(buf.subarray(0, 8)) !== MAGIC) {
-          throw new Error('Invalid WCGVLT01 envelope.');
+        const hdr = buf.byteLength >= 37 ? new TextDecoder('ascii').decode(buf.subarray(0, 8)) : '';
+        const hashAlg = hdr === 'WCGVLT02' ? 'SHA-512' : (hdr === 'WCGVLT01' ? 'SHA-256' : null);
+        if (!hashAlg) {
+          throw new Error('Invalid WCGVLT02 envelope.');
         }
         const baseKey = await window.crypto.subtle.importKey(
           'raw',
@@ -1563,7 +1565,7 @@
           ['deriveKey']
         );
         const aesKey = await window.crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: buf.subarray(8, 24), iterations: ITERATIONS, hash: 'SHA-256' },
+          { name: 'PBKDF2', salt: buf.subarray(8, 24), iterations: ITERATIONS, hash: hashAlg },
           baseKey,
           { name: 'AES-GCM', length: 256 },
           false,
@@ -1666,7 +1668,7 @@
       const CONCEPT_CLUSTERS = {
         accessibility: ['wcag', 'section', '508', 'ada', 'title', 'ii', '28', 'cfr', '35', 'pdf'],
         defense: ['dod', 'piee', 'cmmc', 'dfars', 'dla', 'assist', 'spectrum', 'ypg', 'micc', 'w9124r', 'atec', 'trax', 'ymtss', 'mcas', 'mciwest', 'm00681', 'm67854', 'm67004', 'mawts', 'vmx', 'usmc'],
-        cyber: ['cmmc', '52.204-21', '800-171', 'fci', 'cui', '889'],
+        cyber: ['cmmc', '52.204-21', '800-171', 'fci', 'cui', '889', 'pqc', 'cnsa', 'ml-kem', '203', '204', 'pp-26-4956', 'hndl', 'm-23-02'],
         lsa_priority: ['lsa', '52.219-2', '19.202-3', '52.226-3', '26.205', 'surplus', 'labor', 'yuma', 'fema'],
         ai_curriculum: ['ai', 'si', 'super', 'intelligence', '14434', '9401', 'ten', '07-25', 'curriculum', '611710', '541511'],
         rd_grants: ['sbir', 'sttr', 'fast', '541715', 'gsa', 'fema']

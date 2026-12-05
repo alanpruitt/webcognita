@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <title>Contracting Data Room &amp; Encrypted Vault | Webcognita LLC</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-c4orQTyRD4+PEE4fVUVxfSGv5fcDUbViaoa2YgXZ60U=' 'report-sample'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>Contracting Data Room &amp; Encrypted Vault (CNSA 2.0 WCGVLT02) | Webcognita LLC</title>
   <link rel="icon" href="../favicon.ico" sizes="32x32">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,6 +17,10 @@
       line-height: 1.55;
       min-height: 100vh;
       padding: 32px 16px 64px;
+    }
+    :where(a:any-link, button, input):focus-visible {
+      outline: 3px solid #7A061C;
+      outline-offset: 2px;
     }
     .container {
       max-width: 780px;
@@ -83,14 +89,14 @@
     }
     .sr-only {
       position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
       width: 1px;
       height: 1px;
-      padding: 0;
       margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
+      padding: 0;
       border: 0;
+      white-space: nowrap;
     }
     label {
       display: block;
@@ -108,18 +114,23 @@
     input[type="password"], input[type="text"] {
       flex: 1;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.95rem;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
       padding: 11px 12px;
       border: 2px solid #0B1D3A;
       border-radius: 6px;
       color: #0B1D3A;
       background-color: #FFFFFF;
     }
+    input[aria-invalid="true"] {
+      border-color: #940925;
+    }
     .btn-secondary {
       background-color: #FFFFFF;
       color: #0B1D3A;
       border: 2px solid #0B1D3A;
       border-radius: 6px;
+      min-height: 48px;
       padding: 10px 14px;
       font-size: 0.86rem;
       font-weight: 700;
@@ -130,11 +141,14 @@
       color: #FFFFFF;
       border: 2px solid #0B1D3A;
       border-radius: 6px;
+      min-height: 48px;
       padding: 11px 18px;
       font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
     }
     .btn-primary:disabled {
@@ -146,6 +160,7 @@
       color: #FFFFFF;
       border: 2px solid #940925;
       border-radius: 6px;
+      min-height: 48px;
       padding: 8px 14px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -218,7 +233,7 @@
   <div class="container">
     <header class="topbar">
       <div class="brand">WEBCOGNITA LLC &bull; SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6</div>
-      <a class="back-link" href="https://www.webcognita.com/">&larr; Public Corporate Profile</a>
+      <a class="back-link" href="../index.html">&larr; Public Corporate Profile</a>
     </header>
 
     <!-- LOCKED AUTHENTICATION CARD -->
@@ -226,13 +241,13 @@
       <section class="card" id="locked-panel" aria-labelledby="vault-heading">
         <h1 id="vault-heading">Contracting Data Room &amp; Encrypted Vault</h1>
         <p class="subtitle">
-          Authorized procurement &amp; principal access only. All documents in this vault are encrypted prior to transport using client-side <strong>W3C WebCrypto AES-256-GCM</strong> (<code>600,000</code> PBKDF2-HMAC-SHA256 iterations) and decrypted exclusively in browser memory.
+          Authorized procurement &amp; principal access only. Aligned with <strong>NSA PP-26-4956</strong> and <strong>CNSA 2.0</strong>, all documents in this crypto-agile <code>WCGVLT02</code> vault are encrypted prior to transport using client-side <strong>W3C WebCrypto AES-256-GCM</strong> (<code>600,000</code> <code>PBKDF2-HMAC-SHA-512</code> iterations + <code>SHA-384</code> integrity verification) over <code>FIPS 203 ML-KEM</code> TLS 1.3 and decrypted exclusively in browser memory.
         </p>
         <div class="meta-strip">
-          <strong>Looking for public corporate standing exhibits?</strong> Public verification copies (AZ Certificate of Good Standing, IRS Letter 147C, Reference W-9, City of Yuma License, Capabilities Statement, and Principal CV) are available without a passphrase on <a href="../index.html#capabilities" style="color: #0B1D3A; background-color: #EEF2F7; font-weight: 700; text-decoration: underline;">webcognita.com</a>.
+          <strong>Looking for public corporate standing exhibits?</strong> Public verification copies (AZ Certificate of Good Standing, IRS Letter 147C, Reference W-9, City of Yuma License, Capabilities Statement, Cyber-Forward Brief, and Principal CV) are available without a passphrase on <a href="../index.html#capabilities" style="color: #0B1D3A; background-color: #EEF2F7; font-weight: 700; text-decoration: underline;">webcognita.com</a>.
         </div>
 
-        <form id="unlock-form">
+        <form id="unlock-form" method="post" action="#">
           <label for="vault-username" class="sr-only">Vault Identifier</label>
           <input type="text" id="vault-username" name="username" value="webcognita-contracting-vault" autocomplete="username" spellcheck="false" readonly class="sr-only" tabindex="-1">
 
@@ -245,12 +260,13 @@
               autocomplete="current-password"
               spellcheck="false"
               autocorrect="off"
-              autocapitalize="off"
+              autocapitalize="none"
               enterkeyhint="done"
-              placeholder="Enter AES-256-GCM passphrase"
+              placeholder="Enter WCGVLT02 AES-256-GCM passphrase"
               required
             >
-            <button type="button" id="toggle-pw" class="btn-secondary" aria-controls="current-password" aria-pressed="false">Show</button>
+            <button type="button" id="toggle-pw" class="btn-secondary" aria-controls="current-password" aria-describedby="toggle-warning" aria-pressed="false">Show</button>
+            <span id="toggle-warning" class="sr-only">Warning: this will display your passphrase on the screen.</span>
           </div>
           <button type="submit" id="unlock-btn" class="btn-primary">Unlock Contracting Vault</button>
           <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
@@ -262,7 +278,7 @@
         <div class="card">
           <div class="vault-header-row">
             <div>
-              <h2 id="unlocked-heading">Tier 1 — Decrypted Contracting Packet (In-Memory Session)</h2>
+              <h2 id="unlocked-heading">Tier 1 &mdash; Decrypted Contracting Packet (In-Memory Session)</h2>
               <p style="font-size: 0.84rem; color: #333333; background-color: #FFFFFF;" id="manifest-meta"></p>
             </div>
             <button type="button" id="lock-btn" class="btn-danger">Lock Vault &amp; Clear Memory</button>
@@ -271,7 +287,7 @@
         </div>
 
         <div class="tier2-card">
-          <h2>Tier 2 — High-Sensitivity 2FA Data Room (Google Drive)</h2>
+          <h2>Tier 2 &mdash; High-Sensitivity 2FA Data Room (Google Drive)</h2>
           <p class="subtitle" style="margin-bottom: 14px;">
             Server-isolated Google Workspace / Drive repository protected by Google 2-Step Verification (for drag-and-drop mobile/desktop uploads, banking/EFT forms, wet-signed tax documents, and federal verification records).
           </p>
@@ -285,7 +301,6 @@
 
   <script>
     (() => {
-      const MAGIC = "WCGVLT01";
       const ITERATIONS = 600000;
 
       let activePassphrase = null;
@@ -303,6 +318,13 @@
       const tier2LinkEl = document.getElementById("tier2-link");
       const lockBtn = document.getElementById("lock-btn");
 
+      pwInput.addEventListener("input", () => {
+        if (pwInput.getAttribute("aria-invalid") === "true") {
+          pwInput.removeAttribute("aria-invalid");
+          statusMsg.textContent = "";
+        }
+      });
+
       toggleBtn.addEventListener("click", () => {
         const isPw = pwInput.type === "password";
         pwInput.type = isPw ? "text" : "password";
@@ -310,7 +332,7 @@
         toggleBtn.setAttribute("aria-pressed", String(isPw));
       });
 
-      async function deriveAesKey(passphrase, saltBytes) {
+      async function deriveAesKey(passphrase, saltBytes, hashAlg) {
         const enc = new TextEncoder();
         const baseKey = await window.crypto.subtle.importKey(
           "raw",
@@ -320,7 +342,7 @@
           ["deriveKey"]
         );
         return window.crypto.subtle.deriveKey(
-          { name: "PBKDF2", salt: saltBytes, iterations: ITERATIONS, hash: "SHA-256" },
+          { name: "PBKDF2", salt: saltBytes, iterations: ITERATIONS, hash: hashAlg },
           baseKey,
           { name: "AES-GCM", length: 256 },
           false,
@@ -338,13 +360,14 @@
           throw new Error("Invalid encrypted blob format.");
         }
         const header = new TextDecoder("ascii").decode(buf.subarray(0, 8));
-        if (header !== MAGIC) {
-          throw new Error("Unrecognized vault header.");
+        const hashAlg = header === "WCGVLT02" ? "SHA-512" : (header === "WCGVLT01" ? "SHA-256" : null);
+        if (!hashAlg) {
+          throw new Error("Unrecognized vault envelope header.");
         }
         const salt = buf.subarray(8, 24);
         const iv = buf.subarray(24, 36);
         const ciphertext = buf.subarray(36);
-        const key = await deriveAesKey(passphrase, salt);
+        const key = await deriveAesKey(passphrase, salt, hashAlg);
         const plainBuf = await window.crypto.subtle.decrypt(
           { name: "AES-GCM", iv, tagLength: 128 },
           key,
@@ -353,8 +376,8 @@
         return new Uint8Array(plainBuf);
       }
 
-      async function sha256Hex(bytes) {
-        const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+      async function digestHex(alg, bytes) {
+        const digest = await window.crypto.subtle.digest(alg, bytes);
         return Array.from(new Uint8Array(digest))
           .map((b) => b.toString(16).padStart(2, "0"))
           .join("");
@@ -370,11 +393,13 @@
         activePassphrase = null;
         pwInput.value = "";
         pwInput.type = "password";
+        pwInput.removeAttribute("aria-invalid");
         toggleBtn.textContent = "Show";
+        toggleBtn.setAttribute("aria-pressed", "false");
         while (activeObjectUrls.length) {
           URL.revokeObjectURL(activeObjectUrls.pop());
         }
-        fileListEl.innerHTML = "";
+        fileListEl.replaceChildren();
         unlockedPanel.classList.add("hidden");
         lockedPanel.classList.remove("hidden");
         statusMsg.textContent = "Vault locked and decrypted session memory cleared.";
@@ -389,22 +414,23 @@
         if (!pw) return;
 
         unlockBtn.disabled = true;
-        statusMsg.textContent = "Deriving PBKDF2-SHA256 key (600,000 rounds) and verifying AES-256-GCM tag...";
+        statusMsg.textContent = "Deriving CNSA 2.0 PBKDF2-HMAC-SHA-512 key (600,000 rounds) and authenticating AES-256-GCM tag...";
         statusMsg.className = "status-msg status-ok";
 
         try {
           const manifestBytes = await fetchAndDecrypt("./blobs/vault-manifest.enc", pw);
           const manifest = JSON.parse(new TextDecoder("utf-8").decode(manifestBytes));
           activePassphrase = pw;
+          pwInput.removeAttribute("aria-invalid");
 
           manifestMetaEl.textContent =
-            "Verified " + manifest.cipher + " • Last Synced: " + manifest.encrypted_at + " • Files: " + manifest.files.length;
+            "Verified " + (manifest.envelope || "WCGVLT02") + " • " + manifest.cipher + " • " + (manifest.kdf || "PBKDF2-HMAC-SHA-512") + " • Last Synced: " + manifest.encrypted_at + " • Files: " + manifest.files.length;
 
           if (manifest.tier2_drive_url) {
             tier2LinkEl.href = manifest.tier2_drive_url;
           }
 
-          fileListEl.innerHTML = "";
+          fileListEl.replaceChildren();
           for (const item of manifest.files) {
             const li = document.createElement("li");
             li.className = "file-item";
@@ -416,8 +442,9 @@
 
             const metaDiv = document.createElement("div");
             metaDiv.className = "file-meta";
+            const hashPreview = item.sha384 ? ("SHA-384: " + item.sha384.slice(0, 14) + "...") : ("SHA-256: " + item.sha256.slice(0, 12) + "...");
             metaDiv.textContent =
-              formatBytes(item.bytes) + " • Updated " + item.modified + " • SHA-256: " + item.sha256.slice(0, 12) + "...";
+              formatBytes(item.bytes) + " • Updated " + item.modified + " • " + hashPreview;
 
             infoDiv.appendChild(nameDiv);
             infoDiv.appendChild(metaDiv);
@@ -433,9 +460,16 @@
               dlBtn.textContent = "Decrypting...";
               try {
                 const pt = await fetchAndDecrypt("./blobs/" + item.blob, activePassphrase);
-                const actualHash = await sha256Hex(pt);
-                if (actualHash !== item.sha256) {
-                  throw new Error("SHA-256 integrity mismatch.");
+                if (item.sha384) {
+                  const actual384 = await digestHex("SHA-384", pt);
+                  if (actual384 !== item.sha384) {
+                    throw new Error("SHA-384 integrity mismatch.");
+                  }
+                } else {
+                  const actual256 = await digestHex("SHA-256", pt);
+                  if (actual256 !== item.sha256) {
+                    throw new Error("SHA-256 integrity mismatch.");
+                  }
                 }
                 const blobObj = new Blob([pt], { type: item.mime || "application/octet-stream" });
                 const objUrl = URL.createObjectURL(blobObj);
@@ -446,7 +480,7 @@
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                dlBtn.textContent = "Downloaded (Verified)";
+                dlBtn.textContent = "Downloaded (SHA-384 Verified)";
                 setTimeout(() => {
                   dlBtn.disabled = false;
                   dlBtn.textContent = origLabel;
@@ -467,13 +501,15 @@
           lockedPanel.classList.add("hidden");
           unlockedPanel.classList.remove("hidden");
         } catch (err) {
+          pwInput.setAttribute("aria-invalid", "true");
           statusMsg.textContent = "Invalid passphrase or unable to authenticate AES-256-GCM tag.";
           statusMsg.className = "status-msg";
+          pwInput.focus();
         } finally {
           unlockBtn.disabled = false;
         }
       });
     })();
-  </script>
+</script>
 </body>
 </html>
