@@ -35,7 +35,7 @@ Webcognita LLC serves as a **non-competing 50-state technical enabling partner**
 | **Federal EIN** | `81-0809739` |
 | **Socioeconomic Status** | Veteran-Owned Small Business (`VOSB`) |
 | **Principal & Key Personnel** | **Alan Lee Pruitt, B.S.** (*Executive Certificate in Non-Profit/Public/Organizational Management, Thunderbird School of Global Management — Phoenix, AZ, 2017–2018 • Team RWB Eagle Leader Fellow*; *B.S. in Management, University of Phoenix — Phoenix, AZ, 1999* • **ORCID:** [`0009-0002-5038-7111`](https://orcid.org/0009-0002-5038-7111)) |
-| **Primary NAICS Code** | **`541511`** — Custom Computer Programming Services (*Curriculum-as-Code & Compliance-as-Code Compilers*) |
+| **Primary NAICS Code** | **`541511`** — Custom Computer Programming Services (*Curriculum-as-Code, Compliance-as-Code & iiRDS 1.3 Compilers*) |
 | **Additional NAICS Codes** | **`541512`** (*Computer Systems Design / Edge AI*) • **`561410`** (*PDF/UA-1, `M365 .docx/.pptx/.xlsx`, `iiRDS` & `eOMSI` Docs*) • **`541715`** (*Life Sciences & Food Informatics R&D*) • **`611710`** (*Educational Support & OER*) • **`541690`** (*Technical, AI IV&V Red-Team, Food Informatics & ADA Title II Consulting*) |
 | **Federal Product Service Codes (PSC)** | `U008` (*Curriculum Development*) • `U012` (*IT/AI Training*) • `DA01` (*Application Dev*) • `DJ01` (*Security & Compliance*) • `R612` (*Information Retrieval / `iiRDS` Hybrid RAG*) • `R425` (*Engineering/Technical*) • `AN12` (*Applied Health R&D*) |
 | **Service Footprint & Languages** | Nationwide (`50 U.S. States & Territories`) + Bi-National `AZ–CA–Sonora` Borderlands (`English` & `Norteño-Spanish`) |
