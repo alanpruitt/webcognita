@@ -1,4 +1,4 @@
-const CACHE_NAME = 'webcognita-govcon-radar-v2.7.0-iirds-aas';
+const CACHE_NAME = 'webcognita-govcon-radar-v2.8.0-compliance-as-code-iirds';
 const ASSETS = [
   '/govcon-radar/',
   '/govcon-radar/index.html',

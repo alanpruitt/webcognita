@@ -858,7 +858,7 @@
       "jurisdiction": "Transatlantic Industrial OEMs (EU 2023/1230) & U.S. DoD / Federal Assets (UFGS 01 78 24 eOMSI, S1000D, Section 508)",
       "platform": "iiRDS Consortium (tekom) • IDTA AAS Submodel ('Intelligent Information for Use') • W3C RDF / SKOS / PROV-O",
       "thresholds": "Jan 20, 2027 EU Machinery Reg (2023/1230) & EN 301 549 Cliff • U.S. Section 508, DoD eOMSI & 106/106 PDF/UA-1 • NAICS 561410, 541511, 541512",
-      "url": "https://iirds.org/",
+      "url": "https://webcognita.com/#iirds",
       "tags": [
         "iirds",
         "iirds v1.3",
@@ -897,9 +897,13 @@
         "r612",
         "t001",
         "compliant",
-        "ring 9"
+        "ring 9",
+        "compliance-as-code",
+        "faraim",
+        "fema-drr",
+        "mcp"
       ],
-      "summary": "Unites European and North American Digital Twin technical documentation in one deterministic custom compiler: (1) iiRDS v1.3 (Intelligent Information Request and Delivery Standard) + IDTA Asset Administration Shell (AAS 'Intelligent Information for Use') W3C RDF metadata enforces six hard pre-retrieval gates (Variant, Revision, Applicability, Access Rights, Released-only status, and Active Fault Code) before air-gapped 127.0.0.1 MCP Hybrid RAG scores any token; (2) W3C SKOS Language Twin binds English and Spanish safety-critical terms to invariant concept URIs; and (3) dual rendition emits XML-valid 9:1 XHTML5 Digital Twin topics plus veraPDF-verified 106/106 ISO 14289-1 (PDF/UA-1) manuals satisfying the Jan 20, 2027 EU Machinery Regulation (2023/1230) / EN 301 549, U.S. Section 508, UFGS 01 78 24 DoD eOMSI, and S1000D / MIL-STD-40051 IETMs.",
+      "summary": "Unites European and North American Digital Twin technical documentation in one deterministic custom compiler: (1) iiRDS v1.3 (Intelligent Information Request and Delivery Standard) + IDTA Asset Administration Shell (AAS 'Intelligent Information for Use') W3C RDF metadata enforces six hard pre-retrieval gates (Variant, Revision, Applicability, Access Rights, Released-only status, and Active Fault Code) before air-gapped 127.0.0.1 MCP Hybrid RAG scores any token; (2) W3C SKOS Language Twin binds English and Spanish safety-critical terms to invariant concept URIs; and (3) dual rendition emits XML-valid 9:1 XHTML5 Digital Twin topics plus veraPDF-verified 106/106 ISO 14289-1 (PDF/UA-1) manuals satisfying the Jan 20, 2027 EU Machinery Regulation (2023/1230) / EN 301 549, U.S. Section 508, UFGS 01 78 24 DoD eOMSI, and S1000D / MIL-STD-40051 IETMs. Live Compliance-as-Code reference deployments: Webcognita FAA/sUAS/CTO iiRDS 1.3 Engine (https://faraim.webcognita.com/ — 796 SSoT units) and FEMA Disaster Response Registry iiRDS 1.3 Engine (https://drr.webcognita.com/ — 208 SSoT units) with unified HTTP REST API and Model Context Protocol (MCP) servers.",
       "isPortal": false
     },
     {
