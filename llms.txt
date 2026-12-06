@@ -91,6 +91,6 @@
 - [Community College Faculty Adoption Studio & Assignment Transformer (`alanpruitt.com/cac-studio/`)](https://alanpruitt.com/cac-studio/): Separate non-commercial `CC BY-NC-SA 4.0` open academic companion hosted on `alanpruitt.com` enabling individual instructors to test-drive 1 assignment in 30 seconds (`9:1` WCAG 2.2 AA Canvas HTML export).
 
 ## Compliance-as-Code: Sovereign iiRDS 1.3 Intelligent Delivery & Air-Gapped Edge RAG
-- [iiRDS 1.3 Architecture Overview](https://webcognita.com/#iirds): Schema-validated iiRDS 1.3 packages combining W3C RDF/XML, JSON-LD, SKOS taxonomies, and iiRDS/H SHA-256 handover manifests with local Gemma inference.
+- [iiRDS 1.3 Architecture Overview](https://webcognita.com/#iirds): Schema-validated iiRDS 1.3 packages combining W3C RDF/XML, JSON-LD, SKOS taxonomies, and iiRDS/H SHA-256 handover manifests with local Gemma inference, unified HTTP REST APIs (`/api/iirds/*`), and Model Context Protocol (`MCP`) servers (`POST /mcp` & `--stdio`) for AI agents.
 - [Aviation, sUAS & CTO Regulatory Engine](https://faraim.webcognita.com/): 796 validated SSoT units (14 CFR Parts 1-107, 49 CFR 830, FAA AIM, Part 65 CTO) with Night Cockpit Mode and live 3-tab RDF/JSON-LD/SHA-256 inspector.
 - [FEMA Disaster Response Registry & EOC Engine](https://drr.webcognita.com/): 208 validated SSoT units (44 CFR Parts 201-208, FEMA NIMS RTLT, ICS-211 checklists) with EOC Night-Ops Mode and live 3-tab RDF/JSON-LD/SHA-256 inspector.
