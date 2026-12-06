@@ -949,6 +949,35 @@
       ],
       "summary": "Prohibits set-aside fronts (>50% paid to non-SSEs on services) and disallowable >70% pass-through markups without documented technical/QA Added Value.",
       "isPortal": false
+    },
+    {
+      "id": "rfp-trigger-iirds-compliance-as-code",
+      "category": "Compliance-as-Code Capture Play",
+      "title": "RFP Trigger Crosswalk: DDIL / Offline Edge, Zero-Hallucination RAG, No Vendor Lock-In & S1000D / DITA / XML -> iiRDS 1.3",
+      "authority": "FAR Part 11 (Open Standards) • OMB M-24-10 • EO 14434 • IEC PAS 63485 (iiRDS 1.3) • S-A-R v2.2",
+      "platform": "Webcognita Compliance-as-Code Engine (iiRDS 1.3 + HTTP REST + MCP + Air-Gapped Gemma RAG)",
+      "url": "https://webcognita.com/#iirds",
+      "tags": [
+        "ddil",
+        "offline",
+        "field-delivery",
+        "zero-hallucination",
+        "rag",
+        "no-vendor-lock-in",
+        "open-standards",
+        "s1000d",
+        "dita",
+        "xml",
+        "iirds",
+        "compliance-as-code",
+        "mcp",
+        "sha256",
+        "541511",
+        "541512",
+        "541690",
+        "561410"
+      ],
+      "summary": "Translates U.S. Federal, DoD, and SLED RFP requirements into Webcognita LLC's deterministic Compliance-as-Code (iiRDS 1.3) architecture: (1) 'DDIL / Offline Field Delivery' -> zero-Wi-Fi edge PWAs and local Gemma runtimes (https://faraim.webcognita.com/ & https://drr.webcognita.com/); (2) 'Zero-Hallucination / Grounded RAG' -> pre-retrieval role/variant gating + iiRDS/H SHA-256 cryptographic provenance manifests; (3) 'No Vendor Lock-In / Open Standards' -> W3C RDF/XML + JSON-LD + SKOS portable .iirds ZIP containers with HTTP REST and MCP endpoints; (4) 'S1000D / DITA / XML Technical Manuals' -> automated transformation into validated iiRDS 1.3 + WCAG 2.2 AA / PDF/UA-1 Digital Twin packages."
     }
   ],
   "crosswalk": [
