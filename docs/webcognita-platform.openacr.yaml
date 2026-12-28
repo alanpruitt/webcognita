@@ -264,11 +264,11 @@ chapters:
           - name: "web"
             adherence:
               level: "supports"
-              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es' or lang='es-MX' attributes."
           - name: "electronic-documents"
             adherence:
               level: "supports"
-              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es' or lang='es-MX' attributes."
       - num: "3.2.1"
         components:
           - name: "web"
@@ -476,11 +476,11 @@ chapters:
           - name: "web"
             adherence:
               level: "supports"
-              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es' or lang='es-MX' attributes."
           - name: "electronic-documents"
             adherence:
               level: "supports"
-              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es-MX' or lang='he' attributes."
+              notes: "Root <html lang='...'> and PDF /Lang (en-US) are declared on 100% of documents; inline non-English phrases carry explicit lang='es' or lang='es-MX' attributes."
       - num: "3.2.3"
         components:
           - name: "web"

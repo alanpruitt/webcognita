@@ -151,23 +151,8 @@
             margin: 0 auto;
         }
 
-        html[lang="en"] :is([lang="es"], [lang="he"]):not(.lang-btn) { display: none !important; }
-        html[lang="es"] :is([lang="en"], [lang="he"]):not(.lang-btn) { display: none !important; }
-        html[lang="he"] :is([lang="en"], [lang="es"]):not(.lang-btn, .en-scope-trigger, .en-statutory-modal, .en-statutory-modal *) { display: none !important; }
-
-        html[dir="rtl"] .plain-english-box {
-            border-left: 1px solid var(--accent-blue);
-            border-right: 6px solid var(--accent-navy);
-            border-radius: 8px 0 0 8px;
-        }
-        html[dir="rtl"] ul {
-            padding-left: 0;
-            padding-inline-start: 20px;
-        }
-        html[dir="rtl"] :where(code, .voice-display-vault) {
-            direction: ltr;
-            unicode-bidi: isolate;
-        }
+        html[lang="en"] [lang="es"]:not(.lang-btn) { display: none !important; }
+        html[lang="es"] [lang="en"]:not(.lang-btn) { display: none !important; }
 
         .sr-only {
             position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
@@ -417,12 +402,12 @@
             padding: 8px 12px;
             margin-bottom: 14px;
         }
-        nav.primary-nav ul {
+        nav.primary-nav > ul {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 6px 12px;
+            gap: 6px 10px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -430,7 +415,8 @@
         nav.primary-nav li {
             margin: 0;
         }
-        nav.primary-nav a {
+        nav.primary-nav a,
+        nav.primary-nav details.nav-dropdown > summary {
             display: inline-flex;
             align-items: center;
             min-block-size: 44px;
@@ -443,14 +429,66 @@
             font-weight: 800;
             text-decoration: underline;
             text-underline-offset: 3px;
+            cursor: pointer;
+            list-style: none;
         }
-        nav.primary-nav a:hover {
+        nav.primary-nav details.nav-dropdown > summary::-webkit-details-marker {
+            display: none;
+        }
+        nav.primary-nav details.nav-dropdown > summary::after {
+            content: " \25BE";
+            display: inline-block;
+            margin-inline-start: 5px;
+            font-size: 0.78rem;
+            text-decoration: none;
+        }
+        nav.primary-nav details.nav-dropdown[open] > summary::after {
+            content: " \25B4";
+        }
+        nav.primary-nav a:hover,
+        nav.primary-nav details.nav-dropdown > summary:hover,
+        nav.primary-nav details.nav-dropdown[open] > summary {
             background-color: #E8EEF5;
         }
         nav.primary-nav a[aria-current="page"] {
             background-color: #0B1D3A;
             color: #FFFFFF;
             text-decoration: none;
+        }
+        nav.primary-nav li.nav-dropdown-item {
+            position: relative;
+        }
+        nav.primary-nav ul.nav-submenu {
+            list-style: none;
+            margin: 6px 0 0 0;
+            padding: 6px;
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(11, 29, 58, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-inline-size: 225px;
+            text-align: start;
+        }
+        nav.primary-nav ul.nav-submenu a {
+            display: flex;
+            inline-size: 100%;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            font-size: 0.84rem;
+            text-decoration: underline;
+        }
+        @media (min-width: 560px) {
+            nav.primary-nav ul.nav-submenu {
+                position: absolute;
+                inset-block-start: calc(100% + 6px);
+                inset-inline-end: 0;
+                z-index: 60;
+                margin-top: 0;
+            }
         }
         @media print {
             .skip-link, nav.primary-nav { display: none !important; }
@@ -461,20 +499,29 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="container">
-        <div class="lang-switch" dir="ltr" role="group" aria-label="Language selection">
+        <div class="lang-switch" role="group" aria-label="Language selection">
             <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">English</button>
             <button type="button" class="lang-btn" id="btn-es" lang="es" aria-pressed="false">Español</button>
-            <button type="button" class="lang-btn" id="btn-he" lang="he" dir="rtl" aria-pressed="false">עברית</button>
         </div>
 
         <nav class="primary-nav" aria-label="Primary">
             <ul role="list">
-                <li><a href="/">Home</a></li>
-                <li><a href="capabilities-statement.html">Capabilities Statement</a></li>
-                <li><a href="cac-readiness/">Workflow Estimator</a></li>
-                <li><a href="accessibility.html">Accessibility Statement</a></li>
-                <li><a href="support/">Help &amp; Support</a></li>
-                <li><a href="contact.html" aria-current="page">Contact</a></li>
+                <li><a href="/"><span lang="en">Home</span><span lang="es" hidden>Inicio</span></a></li>
+                <li><a href="capabilities-statement.html"><span lang="en">Capabilities Statement</span><span lang="es" hidden>Declaraci&oacute;n de Capacidades</span></a></li>
+                <li><a href="cac-readiness/"><span lang="en">Workflow Estimator</span><span lang="es" hidden>Estimador de Flujo</span></a></li>
+                <li><a href="accessibility.html"><span lang="en">Accessibility Statement</span><span lang="es" hidden>Declaraci&oacute;n de Accesibilidad</span></a></li>
+                <li class="nav-dropdown-item">
+                    <details class="nav-dropdown">
+                        <summary><span lang="en">Briefings &amp; Research</span><span lang="es" hidden>Informes e Investigaci&oacute;n</span></summary>
+                        <ul class="nav-submenu" role="list">
+                            <li><a href="https://alanpruitt.com/curriculum-as-code/" target="_blank" rel="noopener noreferrer"><span lang="en">CaC Origin</span><span lang="es" hidden>Origen CaC</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/essays/" target="_blank" rel="noopener noreferrer"><span lang="en">Essays</span><span lang="es" hidden>Ensayos</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/research-log/" target="_blank" rel="noopener noreferrer"><span lang="en">Research Log</span><span lang="es" hidden>Bit&aacute;cora de Investigaci&oacute;n</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/" target="_blank" rel="noopener noreferrer"><span lang="en">Research Observatory (alanpruitt.com)</span><span lang="es" hidden>Observatorio (alanpruitt.com)</span></a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="contact.html" aria-current="page"><span lang="en">Contact</span><span lang="es" hidden>Contacto</span></a></li>
             </ul>
         </nav>
 
@@ -628,133 +675,6 @@
                 <a href="https://www.webcognita.com/" class="back-link">&larr; Volver al Inicio de Webcognita</a>
             </div>
 
-            <div lang="he" dir="rtl" hidden>
-                <h1 class="sr-only">מדריך קשר מוסדי ורכש - Webcognita LLC</h1>
-                <h2>מדריך יצירת קשר מוסדי ופרקטיקת מו"פ</h2>
-
-                <style>
-                    .he-scope-hover-zone { position: relative; cursor: pointer; transition: box-shadow 0.15s ease; }
-                    .he-scope-hover-zone:hover, .he-scope-hover-zone:focus-within { box-shadow: 0 0 0 2px #940925; }
-                    .en-scope-trigger { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 4px 10px; margin-inline-start: 6px; margin-block-start: 4px; border-radius: 6px; border: 1.5px solid #0B1D3A; background-color: #FFFFFF; color: #0B1D3A; font-size: 0.75rem; font-weight: 800; cursor: pointer; text-decoration: underline; }
-                    .en-scope-trigger:hover, .en-scope-trigger:focus-visible { background-color: #0B1D3A; color: #FFFFFF; }
-                    .en-statutory-modal { position: fixed; inset: auto; margin: 0; width: min(38rem, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; background-color: #FFFFFF; color: #0B1D3A; border: 2.5px solid #0B1D3A; border-inline-start: 6px solid #940925; border-radius: 12px; padding: 18px 20px; box-shadow: 0 18px 42px rgba(11, 29, 58, 0.3); text-align: start; z-index: 9999; }
-                    .en-statutory-modal::backdrop { display: none !important; background: transparent !important; pointer-events: none !important; }
-                    @supports not selector(:popover-open) { .en-statutory-modal:not(.is-fallback-open) { display: none; } }
-                    .en-statutory-close { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 6px 14px; border-radius: 6px; border: 1.5px solid #0B1D3A; background-color: #0B1D3A; color: #FFFFFF; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-                    .en-statutory-close:hover, .en-statutory-close:focus-visible { background-color: #940925; border-color: #940925; color: #FFFFFF; }
-                </style>
-                <div id="cnt-he-banner" class="plain-english-box he-scope-hover-zone">
-                    <strong>ברוכים הבאים לבאי כנס <a href="https://machinelearning.co.il/lp-events/genml-2026/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">GenML 2026 (15 בדצמבר)</a> — הבהרת תחולה רגולטורית (<span dir="ltr">15 CFR &sect; 734.7 &bull; Zero-FOCI</span>):</strong>
-                    <strong>Webcognita LLC</strong> היא חברה אמריקאית רשומה בבעלות 100% של יוצא צבא ארה"ב (<code dir="ltr">SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6</code>). הרצאות ושיתופי פעולה אקדמיים/מסחריים בינלאומיים מוגבלים למדע פתוח שפורסם לציבור (<code dir="ltr">15 CFR &sect; 734.7</code>, <code dir="ltr">CC BY-NC-SA 4.0</code>) ולתוכנות מדף מסחריות (<code dir="ltr">COTS / EAR99</code>: <code dir="ltr">Apache 2.0 Gemma 4</code>, <code dir="ltr">WCAG 2.2 AA</code> ו-<code dir="ltr">ISO 14289-1 PDF/UA-1</code>) — ללא מידע מבוקר יצוא (<code dir="ltr">ITAR/EAR</code>), ללא <code dir="ltr">FCI/CUI</code>, וללא בעלות זרה או קבלנות משנה זרה בחוזי ממשל אמריקאיים.
-                    <button type="button" id="cnt-en-notice-btn" class="en-scope-trigger" lang="en" dir="ltr" popovertarget="cnt-en-statutory-modal" popovertargetaction="show" aria-expanded="false">Hover / View in English (15 CFR &sect; 734.7)</button>
-                </div>
-                <div id="cnt-en-statutory-modal" role="region" class="en-statutory-modal" popover="auto" lang="en" dir="ltr" aria-labelledby="cnt-en-statutory-title">
-                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; border-bottom: 1.5px solid #D1D5DB; padding-bottom: 8px;">
-                        <p id="cnt-en-statutory-title" style="margin: 0; font-size: 0.96rem; font-weight: 800; color: #0B1D3A; background-color: #FFFFFF;">
-                            U.S. Statutory, FAR &amp; Export-Control Scope Notice (15 CFR &sect; 734.7 &bull; Zero-FOCI)
-                        </p>
-                        <button type="button" id="cnt-en-statutory-close" class="en-statutory-close" popovertarget="cnt-en-statutory-modal" popovertargetaction="hide">Close (Esc)</button>
-                    </div>
-                    <p style="margin: 0 0 8px 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
-                        <strong>1. 100% U.S.-Domiciled VOSB (Zero-FOCI):</strong> <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; <code>1906 S 6th Ave, Yuma, AZ 85364, USA</code>) is wholly owned and controlled by a U.S. citizen and USMC / U.S. Army Counterintelligence veteran, with zero foreign ownership, control, or subcontracting on U.S. federal or SLED contracts.
-                    </p>
-                    <p style="margin: 0 0 8px 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
-                        <strong>2. Published Open-Science &amp; COTS Boundary (GenML 2026 — Dec. 15):</strong> International briefings and research discussions are strictly scoped to published <strong>Open-Science (<code>15 CFR &sect; 734.7</code>, <code>CC BY-NC-SA 4.0</code>)</strong> and <strong>commercial off-the-shelf (<code>COTS / EAR99</code>)</strong> standards (<code>Apache 2.0 Google Gemma 4</code>, <code>WCAG 2.2 AA</code>, <code>ISO 14289-1 PDF/UA-1</code>).
-                    </p>
-                    <p style="margin: 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
-                        <strong>3. CMMC 2.0 Level 1 Enclave Separation:</strong> Zero <code>ITAR</code> technical data, zero non-public <code>EAR</code> technology, and zero <code>FCI/CUI</code> (<code>FAR 52.204-21</code>) exist on this public web property or cross U.S. borders.
-                    </p>
-                </div>
-                <script>
-                    (function() {
-                        const zone = document.getElementById('cnt-he-banner');
-                        const modal = document.getElementById('cnt-en-statutory-modal');
-                        const trigger = document.getElementById('cnt-en-notice-btn');
-                        const closeBtn = document.getElementById('cnt-en-statutory-close');
-                        if (!zone || !modal || !trigger) return;
-                        let openTimer = null, closeTimer = null, pinnedByClick = false, touchTs = 0;
-                        const isOpen = () => { try { if (modal.matches(':popover-open')) return true; } catch (e) {} return modal.classList.contains('is-fallback-open'); };
-                        const placeBelowZone = () => {
-                            const r = zone.getBoundingClientRect();
-                            const w = Math.min(608, window.innerWidth - 24);
-                            modal.style.width = w + 'px';
-                            modal.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, Math.round(r.left + (r.width - w) / 2))) + 'px';
-                            modal.style.top = Math.max(12, Math.min(window.innerHeight - 240, Math.round(r.bottom + 6))) + 'px';
-                        };
-                        const openModal = () => { clearTimeout(closeTimer); placeBelowZone(); if (!isOpen()) { if (typeof modal.showPopover === 'function') modal.showPopover(); else modal.classList.add('is-fallback-open'); trigger.setAttribute('aria-expanded', 'true'); } };
-                        const hideModal = () => { if (isOpen()) { if (typeof modal.hidePopover === 'function') modal.hidePopover(); else modal.classList.remove('is-fallback-open'); trigger.setAttribute('aria-expanded', 'false'); } };
-                        const scheduleClose = () => { if (pinnedByClick) return; clearTimeout(openTimer); clearTimeout(closeTimer); closeTimer = setTimeout(() => { if (!pinnedByClick) hideModal(); }, 260); };
-                        zone.addEventListener('touchstart', () => { touchTs = Date.now(); }, { passive: true });
-                        zone.addEventListener('mouseenter', () => { if (Date.now() - touchTs < 600) return; clearTimeout(closeTimer); openTimer = setTimeout(openModal, 60); });
-                        zone.addEventListener('mouseleave', () => { if (Date.now() - touchTs < 600) return; scheduleClose(); });
-                        modal.addEventListener('mouseenter', () => { clearTimeout(closeTimer); });
-                        modal.addEventListener('mouseleave', () => { if (Date.now() - touchTs < 600) return; scheduleClose(); });
-                        modal.addEventListener('beforetoggle', (ev) => { if (ev.newState === 'open') placeBelowZone(); });
-                        trigger.addEventListener('click', () => { pinnedByClick = true; openModal(); });
-                        modal.addEventListener('toggle', (ev) => { const nowOpen = ev.newState === 'open'; trigger.setAttribute('aria-expanded', String(nowOpen)); if (!nowOpen) pinnedByClick = false; });
-                        if (closeBtn) closeBtn.addEventListener('click', () => { pinnedByClick = false; hideModal(); trigger.focus(); });
-                    })();
-                </script>
-
-                <div class="contact-grid">
-                    <!-- Box 1 HE -->
-                    <div class="contact-box" style="overflow: hidden;">
-                        <picture>
-                            <source type="image/avif" srcset="assets/alan-pruitt-portrait-290w.avif 290w, assets/alan-pruitt-portrait-435w.avif 435w" sizes="115px" />
-                            <source type="image/webp" srcset="assets/alan-pruitt-portrait-290w.webp 290w, assets/alan-pruitt-portrait-435w.webp 435w" sizes="115px" />
-                            <img src="assets/alan-pruitt-portrait.jpg" alt="אלן פרואיט (Alan Pruitt, B.S.), מייסד ויועץ ראשי ב-Webcognita LLC" width="115" height="166" loading="lazy" decoding="async" style="float: left; width: 115px; height: auto; border-radius: 8px; border: 2px solid var(--accent-navy); margin: 0 16px 12px 0;" />
-                        </picture>
-                        <span class="contact-label">יועץ ראשי ומזהי רכש פדרליים בארה"ב</span>
-                        <h3 style="margin-top: 4px;" dir="ltr">Alan Pruitt, B.S.</h3>
-                        <p style="margin-bottom: 6px;"><strong>מייסד ומנהל יחיד:</strong> Webcognita LLC (חברה אמריקאית בבעלות 100% של יוצא צבא, VOSB &bull; שם רשמי ב-SAM.gov: <code>WEBCOGNITA LLC</code> &bull; סטטוס: <code>פעיל עד 2027-11-25</code>)</p>
-                        <p style="margin-bottom: 6px;"><strong>מטה ושעות פעילות:</strong> <span dir="ltr">1906 S 6th Ave, Yuma, AZ 85364, USA</span> &bull; <strong>שני&ndash;שישי, 8:00 &ndash; 17:00 שעון אריזונה (MST)</strong></p>
-                        <p style="margin-bottom: 6px;"><strong>מזהי רישום בארה"ב:</strong> <code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE/NCAGE: 4ZCN6</code> &bull; <code>AZ APP: IV0000112720</code> &bull; <code>EIN: 81-0809739</code> &bull; <code>AZ ACC: L17046120</code></p>
-                        <p style="margin-bottom: 6px;"><strong>שיוכים אקדמיים והסמכות (מחוץ לשעות הפעילות המסחריות):</strong> מרצה מן החוץ למדעי המאמץ ב-Arizona Western College (&lt;10 שעות/שבוע אסינכרוני) &bull; עמית קמפוס מתנדב (DCC, ללא שכר) ב-The University of Arizona &bull; Google Gemini Certified Faculty &bull; יוצא חיל הנחתים (USMC) והמודיעין המסכל של צבא ארה"ב</p>
-                        <p style="margin-bottom: 6px;"><strong>קודי NAICS (10):</strong> <span dir="ltr">541511 (Primary), 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710</span></p>
-                    </div>
-
-                    <!-- Box 2 HE -->
-                    <div class="contact-box">
-                        <span class="contact-label">ערוץ רשמי ראשי • פניות מוסדיות ושיתופי פעולה מחקריים</span>
-                        <h3 style="margin-top: 4px;">דואר אלקטרוני ישיר</h3>
-                        <p style="margin-bottom: 6px;"><strong>דוא"ל ראשי:</strong> <code>alan@webcognita.com</code></p>
-                        <p style="margin-bottom: 6px; font-size: 0.85rem;"><strong>תיבות ייעודיות:</strong> <code>contracts@webcognita.com</code> &bull; <code>accessibility@webcognita.com</code> &bull; <code>security@webcognita.com</code> &bull; <code>privacy@webcognita.com</code></p>
-                        <p style="margin-bottom: 8px; font-size: 0.88rem;">מומלץ לתיאום שיחות סביב GenML 2026, ארכיטקטורות Curriculum-as-Code, מערכות Hybrid RAG מקומיות וביקורות נגישות ISO 14289-1 (PDF/UA-1).</p>
-                        <div>
-                            <a href="mailto:alan@webcognita.com?subject=GenML%202026%20%2F%20Institutional%20Inquiry%20%E2%80%94%20Webcognita%20LLC" class="btn-primary">שליחת דוא"ל רשמי</a>
-                            <button type="button" class="btn-secondary" data-copy-email="he">העתקת כתובת דוא"ל</button>
-                            <a href="https://www.linkedin.com/in/alanpruitt/" target="_blank" rel="noopener noreferrer" class="btn-secondary">חיבור ב-LinkedIn</a>
-                        </div>
-                    </div>
-
-                    <!-- Box 2B HE -->
-                    <div class="contact-box">
-                        <span class="contact-label">תיאום ביומן Google Calendar &bull; בקרת אבטחה CMMC רמה 1</span>
-                        <h3 style="margin-top: 4px;">תיאום פגישת Google Meet</h3>
-                        <p style="margin-bottom: 8px; font-size: 0.88rem;">
-                            <strong>שעות פעילות:</strong> שני&ndash;שישי, 8:00 &ndash; 17:00 שעון אריזונה (MST) &bull; תאמו שיחת היכרות ותדרוך ארכיטקטוני בת 30 דקות ב-Google Meet ישירות עם אלן פרואיט. <strong>בקרות אבטחה פעילות:</strong> בוטים חיצוניים להקלטה אוטומטית (Otter, Fireflies, Read.ai) אינם מורשים להיכנס לשיחה; נא להימנע משיתוף מידע רגיש או מבוקר יצוא.
-                        </p>
-                        <div>
-                            <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" class="btn-primary">תיאום שיחת Google Meet</a>
-                            <a href="capabilities-statement.html" class="btn-secondary">צפייה בהצהרת יכולות (עמוד 1)</a>
-                        </div>
-                    </div>
-
-                    <!-- Box 3 HE -->
-                    <div class="contact-box">
-                        <span class="contact-label">קו אימות מוסדי ישיר • שיחות קוליות בלבד</span>
-                        <h3 style="margin-top: 4px;">קו טלפון מוסדי ישיר (ללא SMS / ללא WhatsApp)</h3>
-                        <p style="margin-bottom: 8px; font-size: 0.88rem;">
-                            <strong>שעות פעילות:</strong> שני&ndash;שישי, 8:00 &ndash; 17:00 שעון אריזונה (MST) לשיחות קוליות מוסדיות בלבד (ללא SMS או WhatsApp).
-                        </p>
-                        <div class="voice-display-vault" dir="ltr">
-                            <a href="tel:+19284211050" style="color: var(--accent-navy); text-decoration: underline;">+1 (928) 421-1050</a>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="https://www.webcognita.com/" class="back-link">&rarr; חזרה לדף הבית של Webcognita</a>
-            </div>
         </main>
 
                 <!-- Corporate Footer (3-Column Responsive Layout, WCAG 2.2 AA 9:1 Contrast) -->
@@ -916,30 +836,6 @@
                 </div>
             </div>
 
-            <div class="footer-container" lang="he" dir="rtl" hidden>
-                <div class="footer-copyright">
-                    <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (<span dir="ltr">UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739</span>). כל הזכויות שמורות.</p>
-                    <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;" dir="ltr">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; Zero-FOCI &bull; Open-Science Scope (15 CFR &sect; 734.7)</p>
-                </div>
-
-                <nav class="footer-nav" aria-label="ניווט תחתון תאגידי">
-                    <ul>
-                        <li><a href="https://www.webcognita.com/govcon-radar/" style="min-block-size: 44px; display: inline-flex; align-items: center;">רדאר GovCon</a></li>
-                        <li><a href="privacy/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">מדיניות פרטיות</a></li>
-                        <li><a href="terms/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">תנאי שימוש</a></li>
-                        <li><a href="https://alanpruitt.com/dpa/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">DPA</a></li>
-                        <li><a href="https://alanpruitt.com/ip-oer/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">קניין רוחני ו-OER</a></li>
-                        <li><a href="accessibility.html" style="min-height: 44px; display: inline-flex; align-items: center;">נגישות (PDF/UA-1)</a></li>
-                        <li><a href="accessibility.html#commercial-price-schedule" style="min-height: 44px; display: inline-flex; align-items: center;">מחירון רשמי</a></li>
-                        <li><a href="contact.html" aria-current="page" style="min-height: 44px; display: inline-flex; align-items: center;">צור קשר</a></li>
-                        <li><a href="sitemap.xml" style="min-height: 44px; display: inline-flex; align-items: center;">Sitemap</a></li>
-                    </ul>
-                </nav>
-
-                <div class="footer-tagline">
-                    <p>מופעל באמצעות Curriculum-as-Code &bull; ייעוץ בינה מלאכותית ריבונית וארכיטקטורה מוסדית.</p>
-                </div>
-            </div>
         </footer>
     </div>
 
@@ -947,21 +843,13 @@
         function setLanguage(lang) {
             const btnEn = document.getElementById('btn-en');
             const btnEs = document.getElementById('btn-es');
-            const btnHe = document.getElementById('btn-he');
-            const resolved = (lang === 'es' || lang === 'he') ? lang : 'en';
+            const resolved = (lang === 'es') ? 'es' : 'en';
             document.documentElement.lang = resolved;
-            document.documentElement.dir = (resolved === 'he') ? 'rtl' : 'ltr';
             if (btnEn) { btnEn.classList.toggle('active', resolved === 'en'); btnEn.setAttribute('aria-pressed', String(resolved === 'en')); }
             if (btnEs) { btnEs.classList.toggle('active', resolved === 'es'); btnEs.setAttribute('aria-pressed', String(resolved === 'es')); }
-            if (btnHe) { btnHe.classList.toggle('active', resolved === 'he'); btnHe.setAttribute('aria-pressed', String(resolved === 'he')); }
 
-            document.querySelectorAll('[lang="en"], [lang="es"], [lang="he"]').forEach((el) => {
-                if (
-                    el.classList.contains('lang-btn') ||
-                    el.classList.contains('en-scope-trigger') ||
-                    el.classList.contains('en-statutory-modal') ||
-                    el.closest('.en-statutory-modal')
-                ) {
+            document.querySelectorAll('[lang="en"], [lang="es"]').forEach((el) => {
+                if (el.classList.contains('lang-btn')) {
                     return;
                 }
                 el.hidden = (el.getAttribute('lang') !== resolved);
@@ -975,7 +863,7 @@
                 navigator.clipboard.writeText(addr);
             }
             const orig = btn.textContent;
-            btn.textContent = lang === 'es' ? '¡Correo Copiado!' : (lang === 'he' ? 'הדוא"ל הועתק!' : 'Email Copied!');
+            btn.textContent = lang === 'es' ? '¡Correo Copiado!' : 'Email Copied!';
             setTimeout(() => { btn.textContent = orig; }, 2400);
         }
 
@@ -991,14 +879,12 @@
 
             const vaultEn = document.getElementById('voice-vault-en');
             const vaultEs = document.getElementById('voice-vault-es');
-            const vaultHe = document.getElementById('voice-vault-he');
             const btnEn = document.getElementById('btn-reveal-en');
             const btnEs = document.getElementById('btn-reveal-es');
-            const btnHe = document.getElementById('btn-reveal-he');
 
             const buildHoneyDom = (suffixLabel) => {
                 return (
-                    '<span dir="ltr" aria-label="Direct institutional voice number: plus ' + p0 + ', ' + p1 + ', ' + p2 + ', ' + p3 + '. Voice calls only, no SMS or WhatsApp.">' +
+                    '<span aria-label="Direct institutional voice number: plus ' + p0 + ', ' + p1 + ', ' + p2 + ', ' + p3 + '. Voice calls only, no SMS or WhatsApp.">' +
                     '<span>+' + p0 + '</span>' +
                     '<span class="decoy-trap" aria-hidden="true" hidden>000-NO-SMS-BOT-</span>' +
                     '<span> &middot; (' + p1 + ') &middot; </span>' +
@@ -1013,7 +899,6 @@
 
             if (vaultEn) vaultEn.innerHTML = buildHoneyDom('Voice Only — No SMS / No WhatsApp');
             if (vaultEs) vaultEs.innerHTML = buildHoneyDom('Solo Voz — Sin SMS / Sin WhatsApp');
-            if (vaultHe) vaultHe.innerHTML = buildHoneyDom('Voice Only — No SMS / No WhatsApp');
             if (btnEn) {
                 btnEn.textContent = 'Voice Number Verified (Voice Calls Only)';
                 btnEn.setAttribute('aria-disabled', 'true');
@@ -1022,28 +907,31 @@
                 btnEs.textContent = 'Número Verificado (Solo Llamadas de Voz)';
                 btnEs.setAttribute('aria-disabled', 'true');
             }
-            if (btnHe) {
-                btnHe.textContent = 'המספר אומת (שיחות קוליות בלבד)';
-                btnHe.setAttribute('aria-disabled', 'true');
-            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             const btnEn = document.getElementById('btn-en');
             const btnEs = document.getElementById('btn-es');
-            const btnHe = document.getElementById('btn-he');
-            const btnRevealHe = document.getElementById('btn-reveal-he');
-            const copyHe = document.querySelector('[data-copy-email="he"]');
             if (btnEn) btnEn.addEventListener('click', () => setLanguage('en'));
             if (btnEs) btnEs.addEventListener('click', () => setLanguage('es'));
-            if (btnHe) btnHe.addEventListener('click', () => setLanguage('he'));
-            if (btnRevealHe) btnRevealHe.addEventListener('click', (e) => revealProtectedVoice(e, 'he'));
-            if (copyHe) copyHe.addEventListener('click', function() { copyEmailAddress(this, 'he'); });
             const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
-            const initialLang = (urlLang === 'en' || urlLang === 'es' || urlLang === 'he')
+            const initialLang = (urlLang === 'en' || urlLang === 'es')
                 ? urlLang
                 : (localStorage.getItem('webcognita_lang') || 'en');
             setLanguage(initialLang);
+
+            document.querySelectorAll('details.nav-dropdown').forEach((dd) => {
+                document.addEventListener('click', (e) => {
+                    if (dd.open && !dd.contains(e.target)) dd.open = false;
+                });
+                dd.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && dd.open) {
+                        dd.open = false;
+                        const s = dd.querySelector('summary');
+                        if (s) s.focus();
+                    }
+                });
+            });
         });
     </script>
 </body>

@@ -1865,31 +1865,12 @@
         }
 
         /* Language Visibility Logic (Scoping out .lang-btn so native script labels stay visible) */
-        html[lang="en"] :is([lang="es"], [lang="he"]):not(.lang-btn) {
+        html[lang="en"] [lang="es"]:not(.lang-btn) {
             display: none !important;
         }
 
-        html[lang="es"] :is([lang="en"], [lang="he"]):not(.lang-btn) {
+        html[lang="es"] [lang="en"]:not(.lang-btn) {
             display: none !important;
-        }
-
-        html[lang="he"] :is([lang="en"], [lang="es"]):not(.lang-btn, .en-scope-trigger, .en-statutory-modal, .en-statutory-modal *) {
-            display: none !important;
-        }
-
-        /* Logical RTL Overrides for Hebrew (he-IL) */
-        html[dir="rtl"] .summary-card {
-            border-left: 1px solid var(--border-color);
-            border-right: 6px solid var(--accent-navy);
-            border-radius: 8px 0 0 8px;
-        }
-        html[dir="rtl"] .capability-card {
-            border-left: 1px solid var(--border-color);
-            border-right: 4px solid var(--accent-blue);
-        }
-        html[dir="rtl"] :where(code, .product-price) {
-            direction: ltr;
-            unicode-bidi: isolate;
         }
 
         /* Screen Reader Only Utility Class for Accessibility & SEO */
@@ -1982,6 +1963,146 @@
             font-size: 0.95rem;
             margin-bottom: 18px;
             font-weight: 600;
+        }
+
+        /* Federal & SLED Hero Hierarchy (WCAG 2.2 AA / 9:1 Double-Contrast Guard) */
+        .hero-headline {
+            color: var(--accent-navy);
+            font-size: clamp(1.36rem, 3.2vw, 1.78rem);
+            font-weight: 800;
+            line-height: 1.24;
+            letter-spacing: -0.015em;
+            margin: 0 auto 12px auto;
+            max-width: 34ch;
+        }
+
+        .hero-subhead {
+            color: var(--text-sub);
+            font-size: 0.97rem;
+            font-weight: 600;
+            line-height: 1.55;
+            margin: 0 auto 12px auto;
+            max-width: 58ch;
+        }
+
+        .hero-authority {
+            display: inline-block;
+            background-color: var(--bg-primary);
+            color: var(--text-sub);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.79rem;
+            font-weight: 700;
+            letter-spacing: 0.015em;
+            line-height: 1.45;
+            margin: 0 auto 18px auto;
+        }
+
+        /* Two-Path Institutional Decision Fork */
+        .hero-fork {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            margin-block: 0 16px;
+            text-align: start;
+        }
+
+        @media (min-width: 560px) {
+            .hero-fork {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .hero-fork-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--accent-navy);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            min-inline-size: 0;
+        }
+
+        .hero-fork-kicker {
+            display: inline-block;
+            background-color: var(--bg-box);
+            color: var(--accent-navy);
+            border: 1px solid var(--accent-blue);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .hero-fork-title {
+            color: var(--accent-navy);
+            font-size: 1.02rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin: 0 0 6px 0;
+        }
+
+        .hero-fork-desc {
+            color: var(--text-sub);
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .hero-fork-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: 44px;
+            inline-size: 100%;
+            padding: 9px 14px;
+            border-radius: 6px;
+            background-color: var(--accent-navy);
+            color: #FFFFFF;
+            border: 2px solid var(--accent-navy);
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .hero-fork-primary:hover,
+        .hero-fork-primary:focus {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .hero-fork-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            margin-top: 2px;
+        }
+
+        .hero-fork-links a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            color: var(--accent-navy);
+            background-color: transparent;
+            font-size: 0.81rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .hero-fork-links a:hover {
+            color: #7A061D;
         }
 
         /* Above-the-Fold Featured Proof-of-Value CTA Signal (9:1+ Contrast) */
@@ -2856,6 +2977,7 @@
             }
             .lang-switch,
             .hero-proof-cta,
+            .hero-fork,
             .cta-grid,
             .cert-card,
             .cap-pdf-bar,
@@ -2918,12 +3040,12 @@
             padding: 8px 12px;
             margin-bottom: 14px;
         }
-        nav.primary-nav ul {
+        nav.primary-nav > ul {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 6px 12px;
+            gap: 6px 10px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -2931,7 +3053,8 @@
         nav.primary-nav li {
             margin: 0;
         }
-        nav.primary-nav a {
+        nav.primary-nav a,
+        nav.primary-nav details.nav-dropdown > summary {
             display: inline-flex;
             align-items: center;
             min-block-size: 44px;
@@ -2944,14 +3067,66 @@
             font-weight: 800;
             text-decoration: underline;
             text-underline-offset: 3px;
+            cursor: pointer;
+            list-style: none;
         }
-        nav.primary-nav a:hover {
+        nav.primary-nav details.nav-dropdown > summary::-webkit-details-marker {
+            display: none;
+        }
+        nav.primary-nav details.nav-dropdown > summary::after {
+            content: " \25BE";
+            display: inline-block;
+            margin-inline-start: 5px;
+            font-size: 0.78rem;
+            text-decoration: none;
+        }
+        nav.primary-nav details.nav-dropdown[open] > summary::after {
+            content: " \25B4";
+        }
+        nav.primary-nav a:hover,
+        nav.primary-nav details.nav-dropdown > summary:hover,
+        nav.primary-nav details.nav-dropdown[open] > summary {
             background-color: #E8EEF5;
         }
         nav.primary-nav a[aria-current="page"] {
             background-color: #0B1D3A;
             color: #FFFFFF;
             text-decoration: none;
+        }
+        nav.primary-nav li.nav-dropdown-item {
+            position: relative;
+        }
+        nav.primary-nav ul.nav-submenu {
+            list-style: none;
+            margin: 6px 0 0 0;
+            padding: 6px;
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(11, 29, 58, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-inline-size: 225px;
+            text-align: start;
+        }
+        nav.primary-nav ul.nav-submenu a {
+            display: flex;
+            inline-size: 100%;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            font-size: 0.84rem;
+            text-decoration: underline;
+        }
+        @media (min-width: 560px) {
+            nav.primary-nav ul.nav-submenu {
+                position: absolute;
+                inset-block-start: calc(100% + 6px);
+                inset-inline-end: 0;
+                z-index: 60;
+                margin-top: 0;
+            }
         }
         @media print {
             .skip-link, nav.primary-nav { display: none !important; }
@@ -2965,20 +3140,29 @@
 
     <div class="container">
         <!-- Language Switcher Bar -->
-        <div class="lang-switch" dir="ltr" role="group" aria-label="Language selection">
+        <div class="lang-switch" role="group" aria-label="Language selection">
             <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true" onclick="setLanguage('en')">English</button>
             <button type="button" class="lang-btn" id="btn-es" lang="es" aria-pressed="false" onclick="setLanguage('es')">Español</button>
-            <button type="button" class="lang-btn" id="btn-he" lang="he" dir="rtl" aria-pressed="false" onclick="setLanguage('he')">עברית</button>
         </div>
 
         <nav class="primary-nav" aria-label="Primary">
             <ul role="list">
-                <li><a href="/" aria-current="page">Home</a></li>
-                <li><a href="capabilities-statement.html">Capabilities Statement</a></li>
-                <li><a href="cac-readiness/">Workflow Estimator</a></li>
-                <li><a href="accessibility.html">Accessibility Statement</a></li>
-                <li><a href="support/">Help &amp; Support</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="/" aria-current="page"><span lang="en">Home</span><span lang="es" hidden>Inicio</span></a></li>
+                <li><a href="capabilities-statement.html"><span lang="en">Capabilities Statement</span><span lang="es" hidden>Declaraci&oacute;n de Capacidades</span></a></li>
+                <li><a href="cac-readiness/"><span lang="en">Workflow Estimator</span><span lang="es" hidden>Estimador de Flujo</span></a></li>
+                <li><a href="accessibility.html"><span lang="en">Accessibility Statement</span><span lang="es" hidden>Declaraci&oacute;n de Accesibilidad</span></a></li>
+                <li class="nav-dropdown-item">
+                    <details class="nav-dropdown">
+                        <summary><span lang="en">Briefings &amp; Research</span><span lang="es" hidden>Informes e Investigaci&oacute;n</span></summary>
+                        <ul class="nav-submenu" role="list">
+                            <li><a href="https://alanpruitt.com/curriculum-as-code/" target="_blank" rel="noopener noreferrer"><span lang="en">CaC Origin</span><span lang="es" hidden>Origen CaC</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/essays/" target="_blank" rel="noopener noreferrer"><span lang="en">Essays</span><span lang="es" hidden>Ensayos</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/research-log/" target="_blank" rel="noopener noreferrer"><span lang="en">Research Log</span><span lang="es" hidden>Bit&aacute;cora de Investigaci&oacute;n</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/" target="_blank" rel="noopener noreferrer"><span lang="en">Research Observatory (alanpruitt.com)</span><span lang="es" hidden>Observatorio (alanpruitt.com)</span></a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="contact.html"><span lang="en">Contact</span><span lang="es" hidden>Contacto</span></a></li>
             </ul>
         </nav>
 
@@ -3011,13 +3195,16 @@
                 </svg>
             </div>
 
-            <!-- Canonical H1 for Screen Readers & SEO -->
-            <h1 class="sr-only">Webcognita LLC — Technical Consulting, Curriculum-as-Code &amp; Sovereign AI Strategy</h1>
+            <!-- Canonical Visible H1 for Mission Outcomes & Institutional Compliance -->
+            <h1 class="hero-headline">
+                <span lang="en">Meet ADA Title II Deadlines and Deploy Born-Accessible Curriculum at Institutional Scale.</span>
+                <span lang="es" hidden>Cumpla los Plazos de ADA T&iacute;tulo II y Despliegue Curr&iacute;culo Accesible desde el Origen a Escala Institucional.</span>
+            </h1>
 
             <!-- English Header -->
             <div lang="en">
-                <span class="badge">100% Veteran-Owned Small Business (VOSB) • Google Gemini Certified Faculty</span>
-                <p class="tagline">Technical Consulting • Curriculum-as-Code (S-A-R) • Air-Gapped Sovereign AI Strategy</p>
+                <p class="hero-subhead">Webcognita LLC helps public colleges, universities, and state/local agencies automate WCAG 2.2 AA and PDF/UA-1 compliance, reclaim faculty hours, and ship zero-cost, AI-ready curriculum from Git&mdash;with zero student data leaving your environment.</p>
+                <p class="hero-authority">Arizona VOSB &middot; SAM.gov UEI: EZ34U9KNJA17 &middot; CAGE: 4ZCN6 &middot; NAICS 541511, 611710 &middot; U.S. DOL TEN 07-25</p>
                 <div class="hero-proof-cta">
                     <div>
                         <span class="hero-proof-kicker">Complimentary Proof-of-Value &bull; English, Spanish &amp; Bilingual (en-US / Norte&ntilde;o-Spanish es-MX) Eligible</span>
@@ -3026,14 +3213,40 @@
                     </div>
                     <a href="accessibility.html#free-pdfua-benchmark" class="btn-proof-cta">Claim 1 Free PDF / M365 Conversion &rarr;</a>
                 </div>
+                <div class="hero-fork" role="region" aria-label="Choose your review path">
+                    <div class="hero-fork-card">
+                        <div>
+                            <span class="hero-fork-kicker">Contracting Officers &amp; CORs</span>
+                            <p class="hero-fork-title">Federal &amp; SLED Procurement</p>
+                            <p class="hero-fork-desc">Verify Arizona VOSB standing, 10 NAICS / 10 PSC codes, CMMC L1 posture, and fixed-price Government Purchase Card (GPC) schedules.</p>
+                        </div>
+                        <div>
+                            <a href="capabilities-statement.html" class="hero-fork-primary">View Capabilities Statement &rarr;</a>
+                            <div class="hero-fork-links">
+                                <a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf">Download PDF/UA-1</a>
+                                <a href="#capabilities">Procurement Details</a>
+                                <a href="accessibility.html#commercial-price-schedule">Fee Schedule ($2,950&ndash;$8,950)</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-fork-card">
+                        <div>
+                            <span class="hero-fork-kicker">IT &amp; Accessibility Directors</span>
+                            <p class="hero-fork-title">Agency &amp; Campus Technical Review</p>
+                            <p class="hero-fork-desc">Inspect live WCAG 2.2 AA (9:1) course proof, calculate ADA Title II remediation ROI, and test 13 zero-egress production systems.</p>
+                        </div>
+                        <div>
+                            <a href="#past-performance" class="hero-fork-primary">Review Past Performance &amp; Live Proof &rarr;</a>
+                            <div class="hero-fork-links">
+                                <a href="#roi-calculator">ADA Title II ROI Calculator</a>
+                                <a href="#production-systems">13 Live Production Systems</a>
+                                <a href="cac-readiness/">Workflow Estimator</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="cta-grid">
-                    <a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="btn-action">
-                        Download Capabilities Statement (PDF/UA-1)
-                    </a>
-                    <a href="accessibility.html#commercial-price-schedule" class="btn-action">
-                        Commercial Fee Schedule ($2,950&ndash;$8,950 GPC)
-                    </a>
-                    <a href="https://www.webcognita.com/contact.html" class="btn-action">
+                    <a href="contact.html" class="btn-action">
                         Institutional Contact
                     </a>
                     <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" class="btn-action">
@@ -3049,24 +3262,50 @@
             </div>
             <!-- Spanish Header -->
             <div lang="es" hidden>
-                <span class="badge">Pequeña Empresa Propiedad de Veteranos (VOSB) • Google Gemini Certified Faculty</span>
-                <p class="tagline">Consultoría Técnica • Currículo-como-Código (S-A-R) • Estrategia de IA Local Aislada</p>
+                <p class="hero-subhead">Webcognita LLC ayuda a colegios p&uacute;blicos, universidades y agencias estatales y locales a automatizar el cumplimiento WCAG 2.2 AA y PDF/UA-1, recuperar horas docentes y publicar curr&iacute;culo sin costo y listo para IA desde Git, sin que ning&uacute;n dato estudiantil salga de su entorno.</p>
+                <p class="hero-authority">Arizona VOSB &middot; SAM.gov UEI: EZ34U9KNJA17 &middot; CAGE: 4ZCN6 &middot; NAICS 541511, 611710 &middot; U.S. DOL TEN 07-25</p>
                 <div class="hero-proof-cta">
                     <div>
-                        <span class="hero-proof-kicker">Prueba Ejecutiva Sin Costo &bull; Elegible en Inglés, Español o Bilingüe (en-US / Español Norteño es-MX)</span>
-                        <p class="hero-proof-title">¿Quiere Prueba en su Propio PDF o Archivo Microsoft 365? (1 Conversión ISO 14289-1 / Sección 508 Gratis por Institución)</p>
-                        <p class="hero-proof-sub">Envíe 1 enlace público (&le; 10 págs./diapositivas: <code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code> &mdash; en inglés, español o bilingüe) desde su dominio <code>.gob</code>, <code>.gov</code>, <code>.edu</code> o corporativo para recibir su Reporte Antes/Después <code>veraPDF</code> / <code>OpenXML</code> + archivo remediado con cambio automático de voz <code>WCAG 3.1.2</code> (<code>en-US</code> &harr; <code>es-MX</code>) en 1 día hábil.</p>
+                        <span class="hero-proof-kicker">Prueba Ejecutiva Sin Costo &bull; Elegible en Ingl&eacute;s, Espa&ntilde;ol o Biling&uuml;e (en-US / Espa&ntilde;ol Norte&ntilde;o es-MX)</span>
+                        <p class="hero-proof-title">&iquest;Quiere Prueba en su Propio PDF o Archivo Microsoft 365? (1 Conversi&oacute;n ISO 14289-1 / Secci&oacute;n 508 Gratis por Instituci&oacute;n)</p>
+                        <p class="hero-proof-sub">Env&iacute;e 1 enlace p&uacute;blico (&le; 10 p&aacute;gs./diapositivas: <code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> o <code>.xlsx</code> &mdash; en ingl&eacute;s, espa&ntilde;ol o biling&uuml;e) desde su dominio <code>.gob</code>, <code>.gov</code>, <code>.edu</code> o corporativo para recibir su Reporte Antes/Despu&eacute;s <code>veraPDF</code> / <code>OpenXML</code> + archivo remediado con cambio autom&aacute;tico de voz <code>WCAG 3.1.2</code> (<code>en-US</code> &harr; <code>es-MX</code>) en 1 d&iacute;a h&aacute;bil.</p>
                     </div>
-                    <a href="accessibility.html#free-pdfua-benchmark" class="btn-proof-cta">Solicitar 1 Conversión PDF / M365 Gratis &rarr;</a>
+                    <a href="accessibility.html#free-pdfua-benchmark" class="btn-proof-cta">Solicitar 1 Conversi&oacute;n PDF / M365 Gratis &rarr;</a>
+                </div>
+                <div class="hero-fork" role="region" aria-label="Seleccione su ruta de revisi&oacute;n">
+                    <div class="hero-fork-card">
+                        <div>
+                            <span class="hero-fork-kicker">Oficiales de Contrataci&oacute;n y COR</span>
+                            <p class="hero-fork-title">Adquisiciones Federales y SLED</p>
+                            <p class="hero-fork-desc">Verifique el registro VOSB de Arizona, 10 c&oacute;digos NAICS / 10 PSC, postura CMMC L1 y tarifas fijas para tarjeta gubernamental (GPC).</p>
+                        </div>
+                        <div>
+                            <a href="capabilities-statement.html" class="hero-fork-primary">Ver Declaraci&oacute;n de Capacidades &rarr;</a>
+                            <div class="hero-fork-links">
+                                <a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf">Descargar PDF/UA-1</a>
+                                <a href="#capabilities">Detalles de Compra</a>
+                                <a href="accessibility.html#commercial-price-schedule">Lista Comercial ($2,950&ndash;$8,950)</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-fork-card">
+                        <div>
+                            <span class="hero-fork-kicker">Directores de TI y Accesibilidad</span>
+                            <p class="hero-fork-title">Revisi&oacute;n T&eacute;cnica para Agencias y Campus</p>
+                            <p class="hero-fork-desc">Inspeccione pruebas en vivo WCAG 2.2 AA (9:1), calcule el ROI de ADA T&iacute;tulo II y eval&uacute;e 13 sistemas en producci&oacute;n sin fuga de datos.</p>
+                        </div>
+                        <div>
+                            <a href="#past-performance" class="hero-fork-primary">Ver Desempe&ntilde;o y Prueba en Vivo &rarr;</a>
+                            <div class="hero-fork-links">
+                                <a href="#roi-calculator">Calculadora ROI ADA T&iacute;tulo II</a>
+                                <a href="#production-systems">13 Sistemas en Producci&oacute;n</a>
+                                <a href="cac-readiness/">Estimador de Flujo</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="cta-grid">
-                    <a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="btn-action">
-                        Descargar Declaración de Capacidades (PDF/UA-1)
-                    </a>
-                    <a href="accessibility.html#commercial-price-schedule" class="btn-action">
-                        Lista Comercial ($2,950&ndash;$8,950 GPC)
-                    </a>
-                    <a href="https://www.webcognita.com/contact.html" class="btn-action">
+                    <a href="contact.html" class="btn-action">
                         Contacto Institucional
                     </a>
                     <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" class="btn-action">
@@ -3080,146 +3319,6 @@
                     </a>
                 </div>
             </div>
-            <!-- Hebrew Header (RTL + GenML 2026 & 15 CFR 734.7 Open-Science Scope Banner with Hover English Popover) -->
-            <div lang="he" dir="rtl" hidden>
-                <style>
-                    .he-scope-hover-zone { position: relative; cursor: pointer; transition: box-shadow 0.15s ease; }
-                    .he-scope-hover-zone:hover, .he-scope-hover-zone:focus-within { box-shadow: 0 0 0 2px #940925; }
-                    .en-scope-trigger { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 4px 10px; margin-inline-start: 6px; margin-block-start: 4px; border-radius: 6px; border: 1.5px solid #0B1D3A; background-color: #FFFFFF; color: #0B1D3A; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.75rem; font-weight: 800; cursor: pointer; text-decoration: underline; }
-                    .en-scope-trigger:hover, .en-scope-trigger:focus-visible { background-color: #0B1D3A; color: #FFFFFF; }
-                    .en-statutory-modal { position: fixed; inset: auto; margin: 0; width: min(38rem, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; background-color: #FFFFFF; color: #0B1D3A; border: 2.5px solid #0B1D3A; border-inline-start: 6px solid #940925; border-radius: 12px; padding: 18px 20px; box-shadow: 0 18px 42px rgba(11, 29, 58, 0.3); text-align: start; z-index: 9999; }
-                    .en-statutory-modal::backdrop { display: none !important; background: transparent !important; pointer-events: none !important; }
-                    @supports not selector(:popover-open) { .en-statutory-modal:not(.is-fallback-open) { display: none; } }
-                    .en-statutory-close { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 6px 14px; border-radius: 6px; border: 1.5px solid #0B1D3A; background-color: #0B1D3A; color: #FFFFFF; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-                    .en-statutory-close:hover, .en-statutory-close:focus-visible { background-color: #940925; border-color: #940925; color: #FFFFFF; }
-                </style>
-                <div id="wcg-he-banner" class="he-scope-hover-zone" style="background-color: var(--bg-box); color: var(--accent-navy); border: 1.5px solid var(--accent-navy); border-inline-start: 5px solid var(--accent-navy); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; text-align: start; font-size: 0.8rem; line-height: 1.5;">
-                    <strong>ברוכים הבאים לבאי כנס <a href="https://machinelearning.co.il/lp-events/genml-2026/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">GenML 2026 (15 בדצמבר)</a> — הבהרת תחולה רגולטורית (<span dir="ltr">15 CFR &sect; 734.7 &bull; Zero-FOCI</span>):</strong>
-                    Webcognita LLC היא חברה אמריקאית רשומה בבעלות 100% של יוצא צבא ארה"ב (<code>SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6</code>). הרצאות ושיתופי פעולה מחקריים/מסחריים בינלאומיים מוגבלים למדע פתוח שפורסם לציבור (<code>15 CFR &sect; 734.7</code>, <code>CC BY-NC-SA 4.0</code>) ולתוכנות מדף (<code>COTS / EAR99</code>: <code>Apache 2.0 Gemma 4</code>, <code>WCAG 2.2 AA</code> ו-<code>ISO 14289-1 PDF/UA-1</code>) — ללא מידע מבוקר יצוא (<code>ITAR/EAR</code>), ללא <code>FCI/CUI</code>, וללא בעלות זרה או קבלנות משנה זרה בחוזי ממשל אמריקאיים.
-                    <button type="button" id="wcg-en-notice-btn" class="en-scope-trigger" lang="en" dir="ltr" popovertarget="wcg-en-statutory-modal" popovertargetaction="show" aria-expanded="false">Hover / View in English (15 CFR &sect; 734.7)</button>
-                </div>
-                <div id="wcg-en-statutory-modal" role="region" class="en-statutory-modal" popover="auto" lang="en" dir="ltr" aria-labelledby="wcg-en-statutory-title">
-                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; border-bottom: 1.5px solid #D1D5DB; padding-bottom: 8px;">
-                        <p id="wcg-en-statutory-title" style="margin: 0; font-size: 0.96rem; font-weight: 800; color: #0B1D3A; background-color: #FFFFFF;">
-                            U.S. Statutory, FAR &amp; Export-Control Scope Notice (15 CFR &sect; 734.7 &bull; Zero-FOCI)
-                        </p>
-                        <button type="button" id="wcg-en-statutory-close" class="en-statutory-close" popovertarget="wcg-en-statutory-modal" popovertargetaction="hide">Close (Esc)</button>
-                    </div>
-                    <p style="margin: 0 0 8px 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
-                        <strong>1. 100% U.S.-Domiciled VOSB (Zero-FOCI):</strong> <strong>Webcognita LLC</strong> (<code>SAM.gov UEI: EZ34U9KNJA17</code> &bull; <code>CAGE: 4ZCN6</code> &bull; <code>EIN: 81-0809739</code> &bull; <code>1906 S 6th Ave, Yuma, AZ 85364, USA</code>) is wholly owned and controlled by a U.S. citizen and honorably discharged USMC &amp; U.S. Army Counterintelligence veteran, with zero foreign ownership, control, or influence and zero foreign subcontracting on U.S. federal or SLED contracts.
-                    </p>
-                    <p style="margin: 0 0 8px 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
-                        <strong>2. Published Open-Science &amp; COTS Boundary (GenML 2026 — Dec. 15):</strong> All international presentations, peer exchanges, and commercial accessibility services are strictly scoped to publicly available <strong>Open-Science research (<code>15 CFR &sect; 734.7</code>, <code>CC BY-NC-SA 4.0</code>)</strong> and <strong>commercial off-the-shelf (<code>COTS / EAR99</code>)</strong> standards (<code>Apache 2.0 Google Gemma 4</code>, <code>WCAG 2.2 AA</code>, and <code>ISO 14289-1 PDF/UA-1</code>).
-                    </p>
-                    <p style="margin: 0; font-size: 0.85rem; line-height: 1.55; color: #0B1D3A; background-color: #FFFFFF;">
-                        <strong>3. CMMC 2.0 Level 1 Enclave Separation:</strong> Zero <code>ITAR</code> technical data, zero non-public <code>EAR</code> technology, and zero <code>FCI/CUI</code> (<code>FAR 52.204-21</code>) exist on this public web property or transit international borders; primary U.S. engineering workstations remain physically inside our private Arizona facility.
-                    </p>
-                </div>
-                <script>
-                    (function() {
-                        const zone = document.getElementById('wcg-he-banner');
-                        const modal = document.getElementById('wcg-en-statutory-modal');
-                        const trigger = document.getElementById('wcg-en-notice-btn');
-                        const closeBtn = document.getElementById('wcg-en-statutory-close');
-                        if (!zone || !modal || !trigger) return;
-                        let openTimer = null, closeTimer = null, pinnedByClick = false, touchTs = 0;
-                        const isOpen = () => {
-                            try { if (modal.matches(':popover-open')) return true; } catch (e) {}
-                            return modal.classList.contains('is-fallback-open');
-                        };
-                        const placeBelowZone = () => {
-                            const r = zone.getBoundingClientRect();
-                            const w = Math.min(608, window.innerWidth - 24);
-                            const left = Math.max(12, Math.min(window.innerWidth - w - 12, Math.round(r.left + (r.width - w) / 2)));
-                            const top = Math.max(12, Math.min(window.innerHeight - 240, Math.round(r.bottom + 6)));
-                            modal.style.width = w + 'px';
-                            modal.style.left = left + 'px';
-                            modal.style.top = top + 'px';
-                        };
-                        const openModal = () => {
-                            clearTimeout(closeTimer);
-                            placeBelowZone();
-                            if (!isOpen()) {
-                                if (typeof modal.showPopover === 'function') modal.showPopover();
-                                else modal.classList.add('is-fallback-open');
-                                trigger.setAttribute('aria-expanded', 'true');
-                            }
-                        };
-                        const hideModal = () => {
-                            if (isOpen()) {
-                                if (typeof modal.hidePopover === 'function') modal.hidePopover();
-                                else modal.classList.remove('is-fallback-open');
-                                trigger.setAttribute('aria-expanded', 'false');
-                            }
-                        };
-                        const scheduleClose = () => {
-                            if (pinnedByClick) return;
-                            clearTimeout(openTimer);
-                            clearTimeout(closeTimer);
-                            closeTimer = setTimeout(() => { if (!pinnedByClick) hideModal(); }, 260);
-                        };
-                        zone.addEventListener('touchstart', () => { touchTs = Date.now(); }, { passive: true });
-                        zone.addEventListener('mouseenter', () => {
-                            if (Date.now() - touchTs < 600) return;
-                            clearTimeout(closeTimer);
-                            openTimer = setTimeout(openModal, 60);
-                        });
-                        zone.addEventListener('mouseleave', () => {
-                            if (Date.now() - touchTs < 600) return;
-                            scheduleClose();
-                        });
-                        modal.addEventListener('mouseenter', () => { clearTimeout(closeTimer); });
-                        modal.addEventListener('mouseleave', () => {
-                            if (Date.now() - touchTs < 600) return;
-                            scheduleClose();
-                        });
-                        modal.addEventListener('beforetoggle', (ev) => { if (ev.newState === 'open') placeBelowZone(); });
-                        trigger.addEventListener('click', () => { pinnedByClick = true; openModal(); });
-                        modal.addEventListener('toggle', (ev) => {
-                            const nowOpen = ev.newState === 'open';
-                            trigger.setAttribute('aria-expanded', String(nowOpen));
-                            if (!nowOpen) pinnedByClick = false;
-                        });
-                        if (closeBtn) {
-                            closeBtn.addEventListener('click', () => {
-                                pinnedByClick = false;
-                                hideModal();
-                                trigger.focus();
-                            });
-                        }
-                    })();
-                </script>
-                <span class="badge">חברה אמריקאית בבעלות יוצא צבא (VOSB) • Google Gemini Certified Faculty</span>
-                <p class="tagline">ייעוץ הנדסי • Curriculum-as-Code (S-A-R) • אסטרטגיית Edge AI ו-Hybrid RAG ריבונית</p>
-                <div class="hero-proof-cta">
-                    <div>
-                        <span class="hero-proof-kicker">בדיקת היתכנות ללא עלות &bull; אנגלית, ספרדית או דו-לשוני (<span dir="ltr">en-US / es-MX</span>) &bull; עד מסמך 1 לארגון</span>
-                        <p class="hero-proof-title">רוצים הוכחה על קובץ ה-PDF או Microsoft 365 שלכם? (המרת ISO 14289-1 / Section 508 אחת חינם לכל ארגון)</p>
-                        <p class="hero-proof-sub">שלחו קישור ציבורי אחד (&le; 10 עמודים/שקופיות: <code>.pdf</code>, <code>.docx</code>, <code>.pptx</code> או <code>.xlsx</code> &mdash; כולל תיוג קולי דו-לשוני אוטומטי <code>WCAG 3.1.2</code>) מהדומיין המוסדי או העסקי שלכם לקבלת דוח <code>veraPDF</code> / <code>OpenXML</code> לפני/אחרי וקובץ מונגש עם <code>0</code> שגיאות תוך יום עסקים.</p>
-                    </div>
-                    <a href="accessibility.html#free-pdfua-benchmark" class="btn-proof-cta">בקשת המרת PDF / M365 חינם &larr;</a>
-                </div>
-                <div class="cta-grid">
-                    <a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="btn-action">
-                        הורדת הצהרת יכולות (PDF/UA-1 &bull; 0 שגיאות)
-                    </a>
-                    <a href="accessibility.html#commercial-price-schedule" class="btn-action">
-                        מחירון מסחרי רשמי ($2,950&ndash;$8,950)
-                    </a>
-                    <a href="https://www.webcognita.com/contact.html" class="btn-action">
-                        מדריך יצירת קשר
-                    </a>
-                    <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        תיאום שיחת Google Meet
-                    </a>
-                    <a href="mailto:alan@webcognita.com?subject=GenML%202026%20%2F%20Webcognita%20Inquiry" class="btn-action">
-                        דוא"ל ישיר לאלן פרואיט
-                    </a>
-                    <a href="https://www.linkedin.com/in/alanpruitt/" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        חיבור ב-LinkedIn
-                    </a>
-                </div>
-            </div>
 
             <!-- Above-the-Fold Scannable QR Code for Mobile Access -->
             <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;">
@@ -3228,7 +3327,6 @@
                     <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-navy);">
                         <span lang="en">Mobile Procurement &amp; Workshop Access</span>
                         <span lang="es" hidden>Acceso Móvil Directo (Talleres y Consultoría)</span>
-                        <span lang="he" hidden>גישה מהירה בנייד (סדנאות וייעוץ ארכיטקטוני)</span>
                     </div>
                     <div dir="ltr" style="font-size: 0.85rem; font-weight: 700; color: var(--text-sub); margin-top: 2px;">
                         https://www.webcognita.com
@@ -3236,7 +3334,6 @@
                     <p style="font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; line-height: 1.35;">
                         <span lang="en">Scan with your mobile camera to view our NAICS capabilities, 13 live PWAs, and ADA Title II ROI calculator.</span>
                         <span lang="es" hidden>Escanee con la cámara de su teléfono para abrir nuestro portafolio de 13 aplicaciones PWA y calculadora de ROI.</span>
-                        <span lang="he" hidden>סרקו במצלמת הטלפון לצפייה בתיק 13 יישומי ה-PWA החיים, יומן הנגישות veraPDF ומחשבון ה-ROI.</span>
                     </p>
                 </div>
             </div>
@@ -3262,10 +3359,6 @@
                     <div lang="es" hidden>
                         <h2>Liderazgo Certificado en IA de Google</h2>
                         <p style="line-height: 1.9;">Todas las auditorías, talleres y estrategias de IA de Webcognita están diseñados por un instructor certificado como <strong>Google Gemini Certified Faculty</strong> (<a href="https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">Recibo Blockchain &rarr;</a>), titular del <strong>Google AI Professional Certificate</strong> (<a href="https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">TIASZGL7JPG0 &rarr;</a>), participante verificado en <strong>Google I/O (2010&ndash;2026)</strong> y graduado de <strong lang="en">Google Launchpad for Veterans (Gen AI Leader Edition)</strong> (<a href="docs/Google_Launchpad_for_Veterans_GenAI_Leader_Certificate.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">Certificado Google Cloud &rarr;</a>), garantizando rigor técnico, ética y resultados verificables. <a href="https://me.developers.google.com/u/alanpruitt" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">Verificar Google I/O y Credenciales en Google Developer Profile (g.dev/alanpruitt) &rarr;</a></p>
-                    </div>
-                    <div lang="he" dir="rtl" style="text-align: start;" hidden>
-                        <h2>מנהיגות מוסמכת ב-Google AI</h2>
-                        <p style="line-height: 1.9;">כל ביקורות הנגישות, הסדנאות והארכיטקטורות של Webcognita מתוכננות על ידי מרצה מוסמך <strong>Google Gemini Certified Faculty</strong> (<a href="https://edu.google.accredible.com/22b51965-eadb-4477-a9ac-1b1e2c4a45f2" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">אישור Blockchain &larr;</a>), מחזיק תעודת <strong>Google AI Professional Certificate</strong> (<a href="https://www.coursera.org/account/accomplishments/professional-cert/TIASZGL7JPG0" target="_blank" rel="noopener noreferrer" dir="ltr" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">TIASZGL7JPG0 &rarr;</a>), משתתף מאומת ב-<strong>Google I/O (2010&ndash;2026)</strong> ובוגר תוכנית <strong lang="en" dir="ltr">Google Launchpad for Veterans (Gen AI Leader Edition)</strong> (<a href="docs/Google_Launchpad_for_Veterans_GenAI_Leader_Certificate.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">תעודת <span lang="en" dir="ltr">Google Cloud</span> &larr;</a>), מה שמבטיח דיוק הנדסי, אתיקה ופרומפטים דטרמיניסטיים. <a href="https://me.developers.google.com/u/alanpruitt" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 3px 4px; color: #0B1D3A; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">אימות בפרופיל Google Developer (g.dev/alanpruitt) &larr;</a></p>
                     </div>
                 </div>
             </section>
@@ -3474,106 +3567,6 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl" hidden>
-                    <h2>הצהרת יכולות תאגידית (Capabilities Statement)</h2>
-                    <div class="cap-pdf-bar">
-                        <div class="cap-pdf-bar-text">
-                            <strong>נספח רשמי לבחינת רכש והתקשרויות (עמוד אחד):</strong> הצהרת יכולות מאומתת לתקן <code>ISO 14289-1 (PDF/UA-1 &bull; veraPDF 106/106 &bull; 0 Errors)</code>.
-                        </div>
-                        <div class="cap-pdf-btns">
-                            <a href="assets/Webcognita_LLC_Capabilities_Statement.pdf" download="Webcognita_LLC_Capabilities_Statement_PDFUA1.pdf" class="btn-cap-pdf">
-                                הורדת הצהרת יכולות (PDF/UA-1 &bull; 0 שגיאות)
-                            </a>
-                            <a href="capabilities-statement.html" target="_blank" rel="noopener" class="btn-cap-pdf-secondary">
-                                הדפסה / צפייה בגרסת HTML
-                            </a>
-                            <a href="docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.html" class="btn-cap-pdf-secondary">
-                                מסמך Cyber-Forward (HTML)
-                            </a>
-                            <a href="docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.pdf" download="Webcognita_LLC_Cyber_Forward_Assurance_Brief_PDFUA1.pdf" class="btn-cap-pdf-secondary">
-                                מסמך Cyber-Forward (PDF/UA-1)
-                            </a>
-                            <a href="docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" download="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR_PDFUA1.pdf" class="btn-cap-pdf-secondary">
-                                תזכיר סייבר CMMC L1 (PDF/UA-1)
-                            </a>
-                            <a href="accessibility.html#commercial-price-schedule" class="btn-cap-pdf-secondary">
-                                מחירון מסחרי רשמי ($2,950&ndash;$8,950) &larr;
-                            </a>
-                            <a href="accessibility.html#free-pdfua-benchmark" class="btn-cap-pdf-secondary">
-                                בקשת המרת PDF / M365 חינם &larr;
-                            </a>
-                        </div>
-                    </div>
-                    <div class="gov-data-grid">
-                        <div><strong>מזהה <span dir="ltr">SAM.gov UEI</span>:</strong> <span dir="ltr">EZ34U9KNJA17</span> (פעיל)</div>
-                        <div><strong>קוד <span dir="ltr">CAGE / E-Verify</span>:</strong> <span dir="ltr">4ZCN6</span> (תוקף: <code>2027-11-25</code>) &bull; <span dir="ltr">DHS E-Verify</span> <code>#3119395</code></div>
-                        <div><strong>מספר ספק פדרלי (<span dir="ltr">EIN</span>):</strong> <span dir="ltr">81-0809739</span> (<a href="docs/Webcognita_LLC_IRS_EIN_Letter_147C.pdf" target="_blank" rel="noopener" style="color: var(--accent-navy); text-decoration: underline;">אישור IRS 147C PDF</a> &bull; <a href="docs/Webcognita_LLC_IRS_Form_W9_Verification.pdf" target="_blank" rel="noopener" style="color: var(--accent-navy); text-decoration: underline;">טופס IRS W-9 PDF</a>)</div>
-                        <div><strong>10 קודי <span dir="ltr">PSC</span> פדרליים:</strong> <span dir="ltr">AN12, DA01, DJ01, R408, R425, R612, U008, U009, U012, 7A21</span></div>
-                        <div><strong>סיווגי עדיפות אמריקאיים:</strong> חברה בבעלות 100% של יוצא צבא ארה"ב (<span dir="ltr">VOSB</span>) &bull; <strong>אזור עודף כוח אדם יומה</strong> (<code>FAR 52.219-2</code>) &bull; <strong>מרשם חירום FEMA</strong> (<code>FAR 26.205</code> &mdash; AZ &amp; CA)</div>
-                        <div><strong>מטה החברה ושעות פעילות:</strong> <span dir="ltr">1906 S 6th Ave, Yuma, AZ 85364, USA</span> &bull; ב'&ndash;ו', <span dir="ltr">08:00&ndash;17:00 MST (Arizona)</span> &bull; שם משפטי: <code>WEBCOGNITA LLC</code></div>
-                        <div><strong>רישוי מוניציפלי:</strong> <a href="docs/Webcognita_LLC_City_of_Yuma_Business_License.pdf" target="_blank" rel="noopener" style="color: var(--accent-navy); text-decoration: underline;">רישיון עיריית יומה #SERV-053311-12-2026 (PDF)</a> &bull; ספק עיריית מסה <code>#VS0000020834</code></div>
-                        <div><strong>מעמד תאגידי במדינת אריזונה:</strong> <a href="docs/Webcognita_LLC_AZ_Certificate_of_Good_Standing.pdf" target="_blank" rel="noopener" style="color: var(--accent-navy); text-decoration: underline;">תעודת תקינות AZ ACC #L17046120</a> &bull; <a href="docs/Webcognita_LLC_AZ_Trade_Name_Certification.pdf" target="_blank" rel="noopener" style="color: var(--accent-navy); text-decoration: underline;">רישום שם מסחרי AZ SOS #9260023</a> &bull; <code>#IV0000112720</code> &bull; <a href="https://utracs.azdot.gov/FirmProfile?bidderId=23545" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;"><span dir="ltr">ADOT UTRACS SBC #23545</span></a></div>
-                        <div><strong>אבטחת סייבר ותשלומים מוסדיים:</strong> <a href="docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.html" style="color: var(--accent-navy); text-decoration: underline;">מסמך Cyber-Forward (עמוד 1)</a> (<a href="docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.pdf" download="Webcognita_LLC_Cyber_Forward_Assurance_Brief_PDFUA1.pdf" style="color: var(--accent-navy); text-decoration: underline;"><span dir="ltr">PDF/UA-1</span></a>) &bull; <a href="docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" download="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR_PDFUA1.pdf" style="color: var(--accent-navy); text-decoration: underline;">תזכיר סייבר CMMC L1 (PDF/UA-1)</a> (<code>15/15 FAR 52.204-21</code> &bull; <code>Sec. 889</code> &bull; כרטיסי רכש ו-ACH)</div>
-                        <div><strong>נגישות כפולת-שערים (<span dir="ltr">Section 508 &amp; PDF/UA-1 CI</span>):</strong> <a href="accessibility.html#pdfua-ledger" style="color: var(--accent-navy); text-decoration: underline;">יומן אימות נגישות חי</a> (<code>WCAG 2.2 AA 9:1</code> + <code>ISO 14289-1 PDF/UA-1</code> &bull; <code>veraPDF 106/106, 0 Errors</code>)</div>
-                        <div style="grid-column: 1 / -1;"><strong>מחירון מסחרי רשמי (<span dir="ltr">FAR 12 / 13.2 &bull; v2026.11</span>):</strong> <strong>PDF/UA-1:</strong> <code>WCG-PDFUA-T1</code> <strong><span dir="ltr">$2,950</span></strong> &bull; <code>WCG-PDFUA-T2</code> <strong><span dir="ltr">$8,950</span></strong> &bull; <code>WCG-PDFUA-T3</code> <strong><span dir="ltr">$1,500/qtr</span></strong> &nbsp;|&nbsp; <strong>WCAG 2.2 AA:</strong> <code>WCG-WCAG-LMS-T1</code> <strong><span dir="ltr">$4,950</span></strong> (Canvas <code>.imscc</code>) &bull; <code>WCG-WCAG-WEB-T2</code> <strong><span dir="ltr">$6,950</span></strong> (250 URLs) (<a href="accessibility.html#commercial-price-schedule" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">למחירון המלא ולהזמנת עבודה &larr;</a>)</div>
-                        <div style="grid-column: 1 / -1;"><strong>איש קשר ותיק אימות פומבי (<span dir="ltr">/docs/</span>):</strong> <a href="https://www.webcognita.com/contact.html" style="color: var(--accent-navy); text-decoration: underline;">אלן פרואיט (יצירת קשר מוסדית)</a> &bull; <a href="docs/Webcognita_LLC_Principal_Qualifications_CV.pdf" download="Webcognita_LLC_Principal_Qualifications_CV_PDFUA1.pdf" style="color: var(--accent-navy); text-decoration: underline;">קורות חיים מקצועיים (2 עמ' PDF/UA-1)</a> &bull; <a href="docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" download="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR_PDFUA1.pdf" style="color: var(--accent-navy); text-decoration: underline;">תזכיר CMMC L1 (PDF/UA-1)</a> &bull; <a href="https://alanpruitt.com/he/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">פורטפוליו מחקר בעברית (alanpruitt.com/he)</a> &bull; <a href="https://alanpruitt.com/curriculum-as-code/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">מאמר המקור ל-CaC</a> &bull; <a href="https://me.developers.google.com/u/alanpruitt" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">Google Developer Profile</a> &bull; <a href="https://github.com/alanpruitt" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">GitHub (@alanpruitt)</a></div>
-                    </div>
-
-                    <p id="naics-table-heading-he" style="font-size: 0.9rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">10 קודי התמחות <span dir="ltr">NAICS</span> ו-10 קודי שירות <span dir="ltr">PSC</span> (מאומתים ב-<span dir="ltr">SAM.gov</span>):</p>
-                    <div tabindex="0" role="region" aria-labelledby="naics-table-heading-he" class="table-wrapper">
-                        <table class="naics-table" aria-labelledby="naics-table-heading-he" style="--label-2: 'תחום התמחות הנדסי';">
-                            <caption class=\"sr-only\">קודי התמחות פדרליים NAICS ו-PSC מאומתים ב-SAM.gov</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">NAICS / PSC</th>
-                                    <th scope="col">תחום התמחות הנדסי</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">541511</span> (ראשי)<br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: DA01, U008</span></th>
-                                    <td><strong>פיתוח תוכנה מותאם אישית:</strong> ארכיטקטורת <a href="https://alanpruitt.com/curriculum-as-code/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">Curriculum-as-Code</a> ו-Compliance-as-Code בתקן <code>S-A-R v2.2</code> (<a href="https://doi.org/10.5281/zenodo.24170270" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;"><span dir="ltr">DOI: 10.5281/zenodo.24170270</span></a>), גרף פדגוגי <code>DOM GraphRAG</code> (<span dir="ltr">3,265</span> צמתים), קבלות מקור <code>W3C PROV-O</code>, אונטולוגיות <code>W3C SKOS</code>, מהדרי <a href="#iirds" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">iiRDS 1.3</a> מאומתים (<a href="https://faraim.webcognita.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">faraim.webcognita.com</a> &bull; <a href="https://drr.webcognita.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">drr.webcognita.com</a>) ואינטגרציית Canvas GraphQL (<code>/api/graphql</code>) ו-REST.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">541512</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: DJ01, R612</span></th>
-                                    <td><strong>תכנון מערכות מחשוב ו-Edge AI:</strong> מערכות <strong>Sovereign Hybrid RAG</strong> על חומרת מדף קיימת (<code>COTS / EAR99</code>) ב-<strong>$0 השקעת חומרה חדשה ו-$0 דמי מנוי SaaS</strong> (<code>SQLite FTS5 BM25</code> + וקטורים מקומיים <code>768-dim</code> + <code>Reciprocal Rank Fusion</code> בקוד פתוח <code>Apache 2.0 Ollama</code> / <strong>Google Gemma 4</strong>) תוך שמירה מוחלטת על פרטיות המידע.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">541519</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: 7A21, DJ01</span></th>
-                                    <td><strong>שירותי מחשוב משלימים:</strong> פריסת יישומי <code>PWA</code> ללא דליפת מידע לענן (<code>hybrid-rag.dev</code>, <code>mdtodocs.app</code>, <code>webcognita.com/govcon-radar</code>, <code>webcognita.com/cac-readiness</code>) ואימות תוכנה אוטומטי לנגישות ואבטחה.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">541611</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: R408</span></th>
-                                    <td><strong>ייעוץ ניהולי ותפעולי:</strong> ניהול תוכניות במגזר הציבורי ובהשכלה גבוהה, מוכנות מוסדית לבינה מלאכותית ומודרניזציה של תהליכי עבודה.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">541690</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: R425, DJ01</span></th>
-                                    <td><strong>ייעוץ מדעי וטכני:</strong> ממשל בינה מלאכותית אחראית (<code>NIST AI RMF 1.0</code>), הסמכת IV&amp;V ומבדק Red Team לכלי AI, ייעוץ באינפורמטיקה של מזון (<code>Food Informatics</code>), שערי אכיפה אוטומטיים ב-CI/CD לנגישות (<code>WCAG 2.2 AA</code> / <code>ADA Title II</code>), ומודלים של AgTech לחקלאות מדברית.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">541715</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: AN12, R425</span></th>
-                                    <td><strong>מחקר ופיתוח בהנדסה ומדעי החיים:</strong> פרוטוקול המסגור הקליני (<code>Pattern / Rule / Solve</code>), מו"פ באינפורמטיקה של מזון (<code>flavorarchitect.dev</code>), ושילוב מעבדות מחקר.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">561410</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: R612</span></th>
-                                    <td><strong>הנדסת מסמכים נגישים, <span dir="ltr">M365</span> ותקני <span dir="ltr">iiRDS / eOMSI</span>:</strong> הידור והנגשה אוטומטית למסמכי <code>ISO 14289-1 (PDF/UA-1 • 106/106 veraPDF)</code>, קובצי <code>Microsoft 365 (.docx/.pptx/.xlsx)</code>, <code>XHTML5</code> סמנטי וחבילות תיעוד הנדסי בתקן <code>iiRDS v1.3 (W3C RDF/SKOS)</code> לסוכני <code>MCP</code> ו-RAG היברידי.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">611420</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: U012</span></th>
-                                    <td><strong>הדרכת מחשוב והנדסת AI:</strong> מעבדות מעשיות ב-Generative AI, מערכות <code>Local Hybrid RAG</code>, הנדסת פרומפטים דטרמיניסטית ו-Compliance-as-Code לצוותי פיתוח וסגל אקדמי.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">611430</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: U009, R408</span></th>
-                                    <td><strong>פיתוח מנהלים והכשרה מקצועית:</strong> הרצאות מליאה, סדנאות הנהלה וסמינרים לאוריינות בינה מלאכותית בכוח העבודה (<code>U.S. DOL ETA TEN No. 07-25</code>).</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">611710</span><br><span style="font-weight: 600; font-size: 0.8rem;" dir="ltr">PSC: U008, U009</span></th>
-                                    <td><strong>שירותי תמיכה והנדסה חינוכית:</strong> ארכיטקטורת ציי קורסים ב-Canvas LMS, משאבי חינוך פתוחים בעלות <code>$0 ZTC</code> (<code>CC BY-NC-SA 4.0</code>), ונגישות קוגניטיבית וחזותית בניגודיות <code>9:1</code>.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
             </section>
 
             <!-- PROACTIVE CYBER-FORWARD DEFENSE-IN-DEPTH & ZERO-DATA-EGRESS ASSURANCE CALLOUT -->
@@ -3630,35 +3623,10 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl" hidden>
-                    <h2>תפיסת הגנת סייבר יזמית (<span dir="ltr">Cyber-Forward</span>) ואפס דליפת נתונים</h2>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.65; margin-bottom: 12px;">
-                        בעידן של מתקפות סייבר מונחות-AI ופריצות שרשרת אספקה, <strong>Webcognita LLC</strong> מבטלת את סיכוני חשיפת המידע ברמה הארכיטקטונית (ולא כתגובה בדיעבד): <strong>נתונים של לקוחות שאינם נשמרים מלכתחילה במסדי נתונים בענן מרובה-דיירים — אינם ניתנים לפריצה או לגירוד אוטומטי.</strong> כך אנו מגינים על לקוחות פדרליים, מוסדות אקדמיים וארגונים עסקיים.
-                    </p>
-                    <div class="gov-data-grid" style="margin-bottom: 14px;">
-                        <div><strong>1. אפס שמירת מידע בשרת (<span lang="en" dir="ltr">0 Server PII/CUI</span>):</strong> תשתית קצה סטטית תחת TLS 1.3 עם <code>0</code> מסדי נתונים בענן, <code>0</code> עוגיות מעקב ו-<code>0</code> סקריפטים חיצוניים של צד שלישי.</div>
-                        <div><strong>2. עיבוד AI ריבוני ומבודד:</strong> קובצי PDF, מסמכי M365, חבילות <code>.imscc</code> ומאגרי RAG מעובדים מקומית על חומרת Apple Silicon מבודדת (<code>127.0.0.1</code>) ללא שליחת מידע למודלי ענן חיצוניים.</div>
-                        <div><strong>3. מידור מלא בין לקוחות ומגזרים:</strong> סביבות עבודה מבודדות לכל פרויקט מונעות ערבוב מידע בין התקשרויות ממשלתיות, אקדמיות ומסחריות, בליווי חתימות אימות <code>SHA-256</code>.</div>
-                        <div><strong>4. חסינות פוסט-קוונטית (<span lang="en" dir="ltr">OMB M-23-02 / CNSA 2.0</span>):</strong> רשומות רגישות (<code lang="en" dir="ltr">FERPA / HIPAA / FCI</code>) נשמרות מקומית בהצפנת <code lang="en" dir="ltr">NIST AES-256-GCM</code> עם מנהרות <code lang="en" dir="ltr">FIPS 203 ML-KEM-768</code> ואפס זליגה לענן, כך שאין תעבורת ענן ציבורית הניתנת לאיסוף כיום ולפענוח עתידי (<span lang="en" dir="ltr">HNDL</span>).</div>
-                        <div><strong>5. שרשרת אספקה נקייה (<span lang="en" dir="ltr">NDAA Sec. 889 / Zero-FOCI</span>):</strong> חברה אמריקאית בבעלות מלאה של אזרח ארה"ב וללא בעלות זרה או קבלנות משנה זרה.</div>
-                        <div><strong>6. הובלת סיכול מודיעיני, מניעת התחזות (<span lang="en" dir="ltr">Anti-BEC</span>) ותאימות <span lang="en" dir="ltr">CMMC L1</span>:</strong> מנוהל אישית על ידי <strong><span lang="en" dir="ltr">Alan Pruitt, B.S.</span></strong> (יוצא סיכול מודיעיני ו-<code lang="en" dir="ltr">TSCM</code> במארינס ובצבא ארה"ב) בהתאם ל-<code lang="en" dir="ltr">15/15 FAR 52.204-21</code>, <code lang="en" dir="ltr">CISA BOD 18-01</code> (<code lang="en" dir="ltr">DMARC p=reject; adkim=s</code>, <code lang="en" dir="ltr">2048-bit DKIM</code>, <code lang="en" dir="ltr">DNSSEC</code>, <code lang="en" dir="ltr">RFC 8460 TLS-RPT</code>) ו-<code lang="en" dir="ltr">CISA BOD 20-01</code> (<code lang="en" dir="ltr">/.well-known/security.txt</code>).</div>
-                    </div>
-                    <div class="cap-pdf-btns">
-                        <a href="docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.html" class="btn-cap-pdf">
-                            צפייה במסמך Cyber-Forward (עמוד 1 HTML)
-                        </a>
-                        <a href="docs/Webcognita_LLC_Cyber_Forward_Assurance_Brief.pdf" download="Webcognita_LLC_Cyber_Forward_Assurance_Brief_PDFUA1.pdf" class="btn-cap-pdf-secondary">
-                            הורדת מסמך 1 עמ' (<span dir="ltr">106/106 PDF/UA-1</span>)
-                        </a>
-                        <a href="docs/Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR.pdf" download="Webcognita_LLC_CMMC_L1_AC_3_1_1_Cyber_Compliance_MFR_PDFUA1.pdf" class="btn-cap-pdf-secondary">
-                            הורדת תזכיר CMMC L1 (2 עמ' <span dir="ltr">PDF/UA-1</span>)
-                        </a>
-                    </div>
-                </div>
             </section>
 
             <!-- LIVE INSTITUTIONAL PROOF: EXW-DEMO (COURSE 42051) & AIR-GAPPED CARBON 4 -->
-            <section class="capability-statement-card" aria-labelledby="live-proof-heading">
+            <section id="past-performance" class="capability-statement-card" aria-labelledby="live-proof-heading">
                 <div lang="en">
                     <h2 id="live-proof-heading">Live Institutional Proof: EXW-Demo (Course ID: 42051), DOM GraphRAG &amp; Air-Gapped Carbon 4</h2>
                     <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
@@ -3755,54 +3723,6 @@
                         Abrir EXW-Demo en Canvas (Acceso Público Sin Login) &rarr;
                     </a>
                 </div>
-                <div lang="he" dir="rtl" hidden>
-                    <h2>הוכחה מוסדית חיה: <span dir="ltr">EXW-Demo (Course ID: 42051)</span>, גרף <span dir="ltr">DOM GraphRAG</span> ומנוע <span dir="ltr">Carbon 4</span> מקומי</h2>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
-                        בחנו את סביבת ההדגמה הציבורית שלנו ב-Canvas (ללא צורך בהתחברות) הממחישה כיצד צי אקדמי בן 5 קורסים (<strong><span dir="ltr">EXW 101, 150, 210, 245, 265</span></strong>) פועל כמערכת מאוחדת בניהול גרסאות Git של <strong>Curriculum-as-Code ו-Compliance-as-Code</strong> בשלושה שלבים דטרמיניסטיים (<code dir="ltr">Mandate &rarr; System &rarr; Proof</code>).
-                    </p>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 14px;">
-                        במקום להסתמך על מנויי צ'אטבוטים בענן, התהליכים מופעלים מקומית באמצעות מודל משקלים פתוחים <strong>Google Gemma 4 (<span dir="ltr">Carbon 4 &amp; Argon 4</span>, רישיון <span dir="ltr">Apache 2.0</span>)</strong> על חומרת <strong>Apple Silicon</strong> מעל גרף ידע פדגוגי בן <strong><span dir="ltr">3,265</span> צמתי <span dir="ltr">DOM GraphRAG</span></strong> עם קבלות מקור קריפטוגרפיות <strong>W3C PROV-O</strong> — תוך השגת עמידה של <strong>100% ב-WCAG 2.2 AA (ניגודיות 9:1)</strong>, <strong>עלות $0 לספרי לימוד (ZTC)</strong>, ופרטיות מידע מוחלטת (<strong>FERPA</strong>).
-                    </p>
-                    <div style="background-color: #FFFFFF; color: #0B1D3A; border-right: 6px solid #0D5156; border-top: 1.5px solid #0B1D3A; border-left: 1.5px solid #0B1D3A; border-bottom: 1.5px solid #0B1D3A; border-radius: 8px 0 0 8px; padding: 16px 18px; margin-bottom: 16px;">
-                        <h3 style="margin: 0 0 8px 0; font-size: 1.02rem; color: #940925; background-color: #FFFFFF;">בשפה פשוטה: איך פועלת מחסנית ה-AI הדו-מסלולית שלנו (למה &larr; איך &larr; מה)</h3>
-                        <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.6;">
-                            בקצרה: <strong style="color: #0B1D3A; background-color: #FFFFFF;">Webcognita לעולם אינה שולחת ציוני סטודנטים, נתונים קליניים או רשומות ארגוניות לצ'אטבוט ציבורי בענן.</strong> אנו מפרידים בין מסלול מחקר ופיתוח תוכנה נקייה לבין מסלול עיבוד מקומי מנותק מהרשת, בעלות $0 לטוקן.
-                        </p>
-                        <ul style="margin: 0 18px 12px 0; padding: 0; font-size: 0.88rem; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.6;">
-                            <li style="margin-bottom: 6px;"><strong style="color: #940925; background-color: #FFFFFF;">למה (אפס דליפת מידע ו-$0 נעילת רישוי):</strong> כלי AI חינמיים בענן עלולים לתעד שאילתות משתמשים — סיכון משפטי ותפעולי לפרטיות סטודנטים (FERPA), רשומות בריאות (HIPAA) ואבטחת מידע מוסדית.</li>
-                            <li style="margin-bottom: 6px;"><strong style="color: #0D5156; background-color: #FFFFFF;">איך (מערכת דו-מסלולית על Apple Silicon):</strong> מחקר תקנים ציבוריים ופיתוח ממשקי COTS/PWA נקיים פועלים בדפדפן וב-Google Antigravity IDE (אפס נתונים פרטיים), בעוד שכל בקרה פרטית רצה 100% אופליין ב-Unified Memory עם <strong>Google Gemma 4</strong> דרך Ollama על <code>127.0.0.1</code>.</li>
-                            <li><strong style="color: #0B1D3A; background-color: #FFFFFF;">מה (ארבעת היסודות במחסנית המחזורית — <span dir="ltr">#1 &rarr; #6 &rarr; #10 &rarr; #18</span>):</strong> פתחו כל לשונית להשוואה:</li>
-                        </ul>
-                        <section aria-label="מחסנית בינה מלאכותית בת ארבעה יסודות" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
-                            <details style="background-color: #FFFFFF; color: #0B1D3A; border: 1.5px solid #0B1D3A; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem;">
-                                <summary style="cursor: pointer; font-weight: 700; color: #0D5156; background-color: #FFFFFF;">Hydrogen 4 (סייר תקנים ציבוריים &bull; #1)</summary>
-                                <p style="margin: 6px 0 0 0; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.5;">פועל בדפדפן עם Google Gemini למחקר רשת חי וסינתזת תקנים פומביים בלבד — ללא כל מידע אישי או מוסדי וצריכת 0 GB זיכרון מקומי.</p>
-                            </details>
-                            <details style="background-color: #FFFFFF; color: #0B1D3A; border: 1.5px solid #0B1D3A; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem;">
-                                <summary style="cursor: pointer; font-weight: 700; color: #0D5156; background-color: #FFFFFF;">Carbon 4 (בונה מקומי Gemma 4 &bull; #6)</summary>
-                                <p style="margin: 6px 0 0 0; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.5;">מודל פתוח Apache 2.0 Google Gemma 4 (9.5 GB) על Apple Silicon (<code>127.0.0.1:11434</code>) מוגן בתוחמי <code>###</code> ומקורות אמת מבוקרים; מפיק תכנים ובקרות 100% אופליין.</p>
-                            </details>
-                            <details style="background-color: #FFFFFF; color: #0B1D3A; border: 1.5px solid #0B1D3A; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem;">
-                                <summary style="cursor: pointer; font-weight: 700; color: #0D5156; background-color: #FFFFFF;">Gemini 4 Neon (ארכיטקט AGY בחדר נקי &bull; #10)</summary>
-                                <p style="margin: 6px 0 0 0; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.5;">פועל ב-Google Antigravity IDE עם חלון הקשר של <code>1M</code> טוקנים — מוגבל אך ורק לקוד תוכנת מדף COTS/PWA נקייה ללא חשיפה לנתונים רגישים.</p>
-                            </details>
-                            <details style="background-color: #FFFFFF; color: #0B1D3A; border: 1.5px solid #0B1D3A; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem;">
-                                <summary style="cursor: pointer; font-weight: 700; color: #0D5156; background-color: #FFFFFF;">Argon 4 (זקיף בקרה אדיש &bull; #18)</summary>
-                                <p style="margin: 6px 0 0 0; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.5;">נקרא על שם הגז האציל שאינו מגיב; מריץ שערי בדיקה דטרמיניסטיים אופליין לניגודיות 9:1, מניעת דליפת PII ואימות 3,265 צמתי DOM GraphRAG ללא סטייה יצירתית.</p>
-                            </details>
-                        </section>
-                    </div>
-                    <p style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 12px; font-weight: 600;">
-                        פרסומי מחקר פתוחים וטלמטריה רציפה:
-                        <a href="https://alanpruitt.com/curriculum-as-code/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">מאמר המקור ל-CaC (S-A-R-v2.2-ORIGIN)</a> &bull;
-                        <a href="https://alanpruitt.com/research-log/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">יומן מחקר ראשי (92 רשומות)</a> &bull;
-                        <a href="https://alanpruitt.com/he/accessibility/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">יומן אימות PDF/UA-1 בעברית</a> &bull;
-                        <a href="https://alanpruitt.com/essays/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">סדרת מאמרי CaC (01&ndash;42)</a>
-                    </p>
-                    <a href="https://azwestern.instructure.com/courses/42051" target="_blank" rel="noopener noreferrer" class="btn-stripe">
-                        פתיחת מעטפת ההדגמה החיה EXW-Demo ב-Canvas (ללא צורך בהתחברות) &larr;
-                    </a>
-                </div>
             </section>
 
             <!-- TURNKEY $0 ZTC OER & DUAL-ENROLLMENT DELIVERABLES (4-TIER EDUCATIONALALIGNMENT FLEET) -->
@@ -3897,48 +3817,6 @@
                         </table>
                     </div>
                 </div>
-                <div lang="he" dir="rtl" hidden>
-                    <h2 id="oer-deliverables-heading-he">ערכות קורסים פתוחות בעלות $0 ZTC (<span dir="ltr">CC BY-NC-SA 4.0</span>) ומהדר תקנים 4-שכבתי</h2>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
-                        <strong>שותף מיישם לא-מתחרה ב-50 מדינות ארה"ב (<a href="https://www.nsf.gov/funding/initiatives/ai-ready" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">NSF TechAccess: AI-Ready America</a>):</strong> Webcognita LLC ואלן פרואיט אינם מתחרים במכללות או באוניברסיטאות על מענקי ליבה, אלא משמשים כארכיטקטורת ייחוס פתוחה של Curriculum-as-Code וכשותף יישום טכני המעביר ארגונים ממצב <code>AI-AWARE</code> ל-<code>AI-READY</code> באמצעות הסקה מקומית באפס עקבות ענן (<strong>Google Gemma E2B/E4B</strong>, <strong>LiteRT-LM</strong>, <strong>Apple Silicon Ollama Carbon 4</strong> ותוחמי <code>###</code>).
-                    </p>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
-                        אנו מהדרים ומפיצים חמש ערכות קורס אקדמיות מלאות ברישיון פתוח <strong>CC BY-NC-SA 4.0</strong> (עלות <code>$0 ZTC</code> לסטודנטים, מאומתות בחתימת <code>SHA-256</code> על פני <strong>419 קובצי HTML עם 0 הפרות WCAG 2.2 AA בניגודיות 9:1</strong>) עם מטא-דאטה מובנה של <code>Schema.org/Dataset</code> ו-<code>LRMI educationalAlignment</code> בארבע שכבות.
-                    </p>
-                    <div tabindex="0" role="region" aria-labelledby="oer-deliverables-heading-he" class="table-wrapper">
-                        <table class="naics-table" style="--label-2: 'יישור תקנים והורדה ישירה';">
-                            <caption class=\"sr-only\">מאגרי קורסי OER פתוחים להורדה ויישור תקנים בארבע שכבות</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">מאגר קורס OER פתוח</th>
-                                    <th scope="col">יישור תקנים והורדה ישירה</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">KIN-101 (EXW 101)</span><br><span style="font-weight: 500;">יסודות הקינסיולוגיה</span></th>
-                                    <td><strong>שכבה 1:</strong> PAGA 2018 &bull; <strong>שכבה 2:</strong> U.S. DOL TEN 07-25 &amp; NSF AI-Ready &bull; <a href="https://alanpruitt.com/export/kin-101_full_course_oer_package.zip" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">חבילת ZIP מלאה</a> | <a href="https://alanpruitt.com/export/kin-101/metadata.json" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">מניפסט JSON-LD</a></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">HLTH-150 (EXW 150)</span><br><span style="font-weight: 500;">תזונה לפעילות גופנית וספורט</span></th>
-                                    <td><strong>שכבה 1:</strong> DGA 2025&ndash;2030 &bull; <strong>שכבה 2:</strong> U.S. DOL TEN 07-25 &amp; NSF AI-Ready &bull; <a href="https://alanpruitt.com/export/hlth-150_full_course_oer_package.zip" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">חבילת ZIP מלאה</a> | <a href="https://alanpruitt.com/export/hlth-150/metadata.json" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">מניפסט JSON-LD</a></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">KIN-265 (EXW 265)</span><br><span style="font-weight: 500;">פעילות גופנית לאוכלוסיות מיוחדות</span></th>
-                                    <td><strong>שכבה 1:</strong> PAGA 2018 (פרק 6) &bull; <strong>שכבה 2:</strong> U.S. DOL TEN 07-25 &amp; NSF AI-Ready &bull; <a href="https://alanpruitt.com/export/kin-265_full_course_oer_package.zip" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">חבילת ZIP מלאה</a> | <a href="https://alanpruitt.com/export/kin-265/metadata.json" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">מניפסט JSON-LD</a></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">KIN-210 (EXW 210)</span><br><span style="font-weight: 500;">יסודות האימון האישי</span></th>
-                                    <td><strong>שכבה 1:</strong> PAGA 2018 + ACSM 12th Ed. + NASM OPT &bull; <strong>שכבה 2:</strong> U.S. DOL TEN 07-25 &amp; NSF AI-Ready &bull; <a href="https://alanpruitt.com/export/kin-210_full_course_oer_package.zip" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">חבילת ZIP מלאה</a> | <a href="https://alanpruitt.com/export/kin-210/metadata.json" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">מניפסט JSON-LD</a></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><span dir="ltr">KIN-245 (EXW 245)</span><br><span style="font-weight: 500;">בדיקות מאמץ ומרשם אימון</span></th>
-                                    <td><strong>שכבה 1:</strong> ACSM 12th Ed. (2025) &bull; <strong>שכבה 2:</strong> U.S. DOL TEN 07-25 &amp; NSF AI-Ready &bull; <a href="https://alanpruitt.com/export/kin-245_full_course_oer_package.zip" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">חבילת ZIP מלאה</a> | <a href="https://alanpruitt.com/export/kin-245/metadata.json" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">מניפסט JSON-LD</a></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
             </section>
 
             <!-- WORKFORCE AI CREDENTIALING & TERMINOLOGY-AGILITY ENGINE (LIVE NSF AI-READY & DOL TEN 07-25 CASE STUDY) -->
@@ -3971,21 +3849,6 @@
                     </p>
                     <a href="https://gail2026.dev" target="_blank" rel="noopener noreferrer" class="btn-stripe">
                         Abrir PWA en Vivo de Certificación IA (gail2026.dev) &rarr;
-                    </a>
-                </div>
-                <div lang="he" dir="rtl" hidden>
-                    <h2>מנוע הכשרת כוח אדם ב-AI וגמישות טרמינולוגית (מקרה בוחן חי: <span dir="ltr">GAIL 2026 &amp; DOL TEN 07-25</span>)</h2>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
-                        <strong>פתרון להתיישנות תוכניות הכשרה בבינה מלאכותית (<a href="https://www.dol.gov/agencies/eta/advisories/ten-07-25" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); text-decoration: underline;">U.S. DOL TEN No. 07-25</a>):</strong> צוואר הבקבוק המרכזי של מוסדות השכלה והכשרה מקצועית הוא שפלטפורמות AI מעדכנות ומשנות שמות של ארכיטקטורות וכלי קצה מהר יותר משניתן לשכתב ספרי לימוד או קורסים ידניים.
-                    </p>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
-                        כהוכחה תפעולית חיה, בחנו את סביבת העבודה הפתוחה <strong>GAIL 2026 Frontier AI Leader (<a href="https://gail2026.dev" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">gail2026.dev</a>)</strong> המסונכרנת ממקור האמת הקנוני שלנו (<a href="https://alanpruitt.com/gail2026/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/gail2026/</a>), שפותחה במהלך תוכנית <strong>Google Cloud Launchpad for Veterans</strong>. המערכת מתהדרת בפחות מ-<code>350 ms</code> מקובץ JSON יחיד, משלבת 7 מצבי למידה נגישים, אונטולוגיית <code>W3C SKOS</code> וקבלות <code>W3C PROV-O</code> בעלות <strong>$0</strong> ובניגודיות <strong>9:1</strong>.
-                    </p>
-                    <p style="font-size: 0.82rem; color: var(--text-sub); line-height: 1.55; margin-bottom: 14px;">
-                        <em>הבהרת קניין רוחני: ארכיטקטורת ייחוס פתוחה ועצמאית מאת אלן פרואיט ו-Webcognita LLC. החברות Alphabet Inc., Google LLC ו-ROI Training, Inc. אינן נותנות חסות לכלי זה; ללא הפצת שאלות בחינה קנייניות.</em>
-                    </p>
-                    <a href="https://gail2026.dev" target="_blank" rel="noopener noreferrer" class="btn-stripe">
-                        פתיחת סביבת ההכשרה החיה GAIL 2026 (gail2026.dev) &larr;
                     </a>
                 </div>
             </section>
@@ -4080,36 +3943,6 @@
                     </a>
                 </div>
 
-                <div lang="he" dir="rtl" hidden>
-                    <h2>מקרה בוחן ב-Edge AI: מערכת <span dir="ltr">Sovereign Hybrid RAG</span> באפס השקעת חומרה חדשה ($0 CAPEX)</h2>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
-                        <strong>הצורך הממשי במרפאות, משרדי עורכי דין, אוניברסיטאות וארגונים (<span dir="ltr">NAICS 541512, 541511</span>):</strong> ארגונים רבים מבקשים את אותה יכולת בדיוק — אחזור מידע מיידי, מבוסס ציטוטים מדויקים וללא הזיות על פני אלפי מסמכי PDF פנימיים, חוזים ונהלים — מבלי להזרים מסמכים רגישים לשירותי SaaS חיצוניים בענן או לרכוש שרתי GPU יקרים.
-                    </p>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 14px;">
-                        <strong>ארכיטקטורת הייחוס של Webcognita על חומרת מדף קיימת (<code>COTS / EAR99</code>):</strong> המערכת המוצגת ביישום ה-PWA החי <a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">hybrid-rag.dev</a> (מקור קנוני: <a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>) מספקת <strong>אחזור היברידי ארגוני ב-$0 השקעת חומרה חדשה ו-$0 דמי מנוי חודשיים</strong> על בסיס מחשבי עבודה קיימים, סמארטפונים וסורקים משרדיים תקניים.
-                    </p>
-                    <div role="region" aria-label="בשפה פשוטה: כיצד פועל אחזור היברידי מקומי באפס השקעת חומרה חדשה" style="background-color: #FFFFFF; color: #0B1D3A; border-right: 6px solid #940925; border-top: 1.5px solid #0B1D3A; border-left: 1.5px solid #0B1D3A; border-bottom: 1.5px solid #0B1D3A; border-radius: 8px 0 0 8px; padding: 16px 18px; margin-bottom: 16px;">
-                        <h3 style="margin: 0 0 8px 0; font-size: 1.02rem; color: #940925; background-color: #FFFFFF;">בשפה פשוטה: חיפוש ארגוני מדויק על הציוד שכבר קיים בארגון וללא דליפת ענן</h3>
-                        <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.6;">
-                            <strong style="color: #0B1D3A; background-color: #FFFFFF;">Local Hybrid RAG משלב חיפוש מילות מפתח מדויק עם חיפוש משמעות וקטורי מקומי ישירות על המחשבים הקיימים בארגון.</strong> מקבלים תשובות מצוטטות מתוך המסמכים שלכם בפחות משנייה, ללא רכישת שרתים חדשים וללא תשלום חודשי לספקי ענן.
-                        </p>
-                        <ul style="margin: 0 18px 0 0; padding: 0; font-size: 0.88rem; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.6;">
-                            <li style="margin-bottom: 6px;"><strong style="color: #0D5156; background-color: #FFFFFF;">אחזור היברידי דו-אינדקסי (<code>SQLite FTS5 BM25</code> + וקטורים מקומיים + <code>RRF</code>):</strong> מיזוג דירוג מילוני עם וקטורים של <code>768</code> ממדים באמצעות <strong>Reciprocal Rank Fusion (<code>RRF</code>)</strong> בקוד פתוח (<code>Apache 2.0 Ollama</code> על <code>127.0.0.1</code>, זמן אחזור <code>~90 ms</code>).</li>
-                            <li style="margin-bottom: 6px;"><strong style="color: #940925; background-color: #FFFFFF;">כספת קריפטוגרפית פוסט-קוונטית (<code lang="en" dir="ltr">NIST AES-256-GCM</code> &bull; <span lang="en" dir="ltr">OMB M-23-02 / CNSA 2.0</span>):</strong> מסמכים רגישים מוצפנים מקומית ב-<code lang="en" dir="ltr">AES-256-GCM</code> (<code lang="en" dir="ltr">PBKDF2 600K</code>) ומנהרות <code lang="en" dir="ltr">FIPS 203 ML-KEM-768</code> ללא מעבר בענני SaaS חיצוניים, מה שמנטרל איומי איסוף מידע לפענוח עתידי (<span lang="en" dir="ltr">HNDL</span>).</li>
-                            <li style="margin-bottom: 6px;"><strong style="color: #0B1D3A; background-color: #FFFFFF;">יישום PWA ב-4 מישורים (<a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: #0D5156; background-color: #FFFFFF; font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a>):</strong> מאפשר בחינה פומבית בדפדפן של <code>980</code> צמתי <code>DOM GraphRAG</code> פתוחים עם קבלות מקור <code>W3C PROV-O</code> <code>SHA-256</code> וממשקי דפדפן סטנדרטיים (WebCrypto API).</li>
-                            <li><strong style="color: #0B1D3A; background-color: #FFFFFF;">לכידת מסמכים ללא דרייברים קנייניים:</strong> סריקה ישירה מסורקי רשת משרדיים בתקן פתוח <code>HTTPS eSCL</code> ישירות לזיכרון הפעיל.</li>
-                        </ul>
-                    </div>
-                    <a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" class="btn-stripe" style="background-color: #940925; color: #FFFFFF; border-color: #940925;">
-                        פתיחת יישום ה-PWA של Sovereign Hybrid RAG (hybrid-rag.dev) &larr;
-                    </a>
-                    <a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" class="btn-stripe">
-                        בחינת סביבת המקור הקנונית (alanpruitt.com/hybrid-rag) &larr;
-                    </a>
-                    <a href="https://www.webcognita.com/contact.html" class="btn-stripe">
-                        תיאום שיחת ייעוץ לארכיטקטורת Hybrid RAG מקומית ($0 חומרה חדשה) &larr;
-                    </a>
-                </div>
             </section>
 
             <section id="iirds" class="capability-statement-card" aria-labelledby="iirds-heading">
@@ -4153,29 +3986,10 @@
                     </a>
                 </div>
 
-                <div lang="he" dir="rtl" hidden>
-                    <h2><span dir="ltr">Compliance-as-Code</span>: אספקת מידע חכמה בתקן <span dir="ltr">iiRDS 1.3</span> ומנוע <span dir="ltr">Edge RAG</span> מנותק-רשת (2 הדגמות חיות)</h2>
-                    <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 12px;">
-                        <strong>הנדסת מידע טכני מבוססת תקנים (<span dir="ltr">NAICS 541511, 541512, 561410, 541690 &bull; S-A-R v2.2 &bull; iiRDS 1.3</span>):</strong> חברת Webcognita LLC (<code dir="ltr">UEI: EZ34U9KNJA17</code> | <code dir="ltr">CAGE: 4ZCN6</code>) מהדרת רגולציה פדרלית ונהלי חירום למכלי <strong><span dir="ltr">iiRDS 1.3</span></strong> תקניים (<code dir="ltr">application/iirds+zip</code> עם רשומת <code dir="ltr">mimetype</code> לא דחוסה <code dir="ltr">ZIP_STORED</code> ואימות נתיבים <code dir="ltr">&le;260</code> תווים). המהדר ממפה יחידות <code dir="ltr">Pattern / Rule / Solve</code> ל<strong>גרף מכוון חסר-מעגלים (<code dir="ltr">DAG</code>) נורמטיבי בתקן <span dir="ltr">iiRDS 1.3</span></strong> של צומתי <strong><span dir="ltr">XHTML5</span></strong> תקיני-XML (<code dir="ltr">iirds:Concept</code>, <code dir="ltr">iirds:Reference</code>, <code dir="ltr">iirds:Task</code>) ו-<strong><span dir="ltr">ISO 14289-1 (PDF/UA-1 &bull; 106/106 veraPDF)</span></strong> המקושרים דרך <code dir="ltr">iirds:is-part-of</code>, <code dir="ltr">dcterms:requires</code> ואונטולוגיות <strong><span dir="ltr">W3C SKOS</span></strong> דו-לשוניות (<code dir="ltr">en</code> / <code dir="ltr">es-MX</code>). כל חבילת <code dir="ltr">.iirds</code> משלבת <code dir="ltr">META-INF/metadata.rdf</code>, <code dir="ltr">metadata.jsonld</code> ומניפסט <code dir="ltr">iiRDS/H 1.3 SHA-256</code> (<code dir="ltr">W3C PROV-O</code>) עם מודלי <strong>Gemma</strong> מקומיים, ממשק <strong><span dir="ltr">HTTP REST API</span></strong> אחוד ושרת <strong>Model Context Protocol (<code dir="ltr">MCP</code>)</strong> ללא תלות בענן.
-                    </p>
-                    <div role="region" aria-labelledby="iirds-demos-heading-he" style="background-color: #FFFFFF; color: #0B1D3A; border-right: 6px solid #0D5156; border-top: 1.5px solid #0B1D3A; border-left: 1.5px solid #0B1D3A; border-bottom: 1.5px solid #0B1D3A; border-radius: 8px 0 0 8px; padding: 16px 18px; margin-bottom: 16px;">
-                        <h3 id="iirds-demos-heading-he" style="margin: 0 0 8px 0; font-size: 1.02rem; color: #0D5156; background-color: #FFFFFF;">שתי הדגמות חיות עם גרף <span dir="ltr">iiRDS 1.3 DAG</span> נורמטיבי הזמינות לבחינה בדפדפן</h3>
-                        <ul style="margin: 0 18px 0 0; padding: 0; font-size: 0.88rem; color: #0B1D3A; background-color: #FFFFFF; line-height: 1.6;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #940925; background-color: #FFFFFF;">1. מנוע רגולציה לתעופה, כטב"מים ובקרה אווירית (<a href="https://faraim.webcognita.com/" dir="ltr" target="_blank" rel="noopener noreferrer" style="color: #0D5156; background-color: #FFFFFF; font-weight: 800; text-decoration: underline;">faraim.webcognita.com</a>):</strong> מאגד <code dir="ltr">796</code> יחידות <code dir="ltr">XHTML5</code> מאומתות ב-<code dir="ltr">14</code> מודולי <code dir="ltr">iirds:Document</code> מתוך <strong><span dir="ltr">14 CFR Parts 1&ndash;107</span></strong> (כולל <strong><span dir="ltr">Part 65</span></strong> ו-<strong><span dir="ltr">Part 107</span></strong>), <strong><span dir="ltr">49 CFR 830</span></strong>, <strong><span dir="ltr">FAA AIM</span></strong> ו-<strong><span dir="ltr">FAA ACS</span></strong> לגרף <strong><span dir="ltr">DAG</span> נורמטיבי בן <code dir="ltr">2,183</code> קשתות</strong> (<code dir="ltr">1.22 MB</code>) עם <code dir="ltr">8</code> מושגי <strong><span dir="ltr">W3C SKOS</span></strong> דו-לשוניים (<code dir="ltr">en</code>/<code dir="ltr">es-MX</code>), מצב תא-טייס בניגודיות <code dir="ltr">&ge;10.09:1</code> ובודק חי בעל 3 לשוניות <strong><span dir="ltr">RDF/XML / JSON-LD / iiRDS/H SHA-256</span></strong>.</li>
-                            <li><strong style="color: #0B1D3A; background-color: #FFFFFF;">2. מרשם תגובת חירום של FEMA (<span dir="ltr">DRR</span>) וניהול חמ"ל (<a href="https://drr.webcognita.com/" dir="ltr" target="_blank" rel="noopener noreferrer" style="color: #0D5156; background-color: #FFFFFF; font-weight: 800; text-decoration: underline;">drr.webcognita.com</a>):</strong> מארגן <code dir="ltr">208</code> יחידות מאומתות ב-<code dir="ltr">6</code> מודולי <code dir="ltr">iirds:Document</code> מתוך <strong><span dir="ltr">Title 44 CFR Parts 201&ndash;208</span></strong>, הגדרות <strong><span dir="ltr">FEMA NIMS RTLT</span></strong> ורשימות <strong><span dir="ltr">ICS-211</span></strong> לגרף <strong><span dir="ltr">DAG</span> נורמטיבי בן <code dir="ltr">583</code> קשתות</strong> (<code dir="ltr">188.8 KB</code>) עם <code dir="ltr">7</code> מושגי <strong><span dir="ltr">W3C SKOS</span></strong> דו-לשוניים (<code dir="ltr">en</code>/<code dir="ltr">es-MX</code>), מצב לילה לחמ"ל בניגודיות <code dir="ltr">&ge;10.32:1</code> ובודק חי <strong><span dir="ltr">RDF/XML / JSON-LD / iiRDS/H SHA-256</span></strong>.</li>
-                        </ul>
-                    </div>
-                    <a href="https://faraim.webcognita.com/" target="_blank" rel="noopener noreferrer" class="btn-stripe" style="background-color: #0D5156; color: #FFFFFF; border-color: #0D5156;">
-                        פתיחת הדגמת התעופה והכטב"מים החיה (faraim.webcognita.com) &larr;
-                    </a>
-                    <a href="https://drr.webcognita.com/" target="_blank" rel="noopener noreferrer" class="btn-stripe" style="background-color: #940925; color: #FFFFFF; border-color: #940925;">
-                        פתיחת הדגמת החירום FEMA DRR החיה (drr.webcognita.com) &larr;
-                    </a>
-                </div>
             </section>
 
             <!-- PRODUCTION SOFTWARE & R&D PORTFOLIO (11 LIVE PWAs, WORKBENCHES & COMPILERS) -->
-            <section class="capability-statement-card" aria-labelledby="pwa-portfolio-heading">
+            <section id="production-systems" class="capability-statement-card" aria-labelledby="pwa-portfolio-heading">
                 <div lang="en">
                     <h2 id="pwa-portfolio-heading">Production Software &amp; R&amp;D Portfolio (13 Live PWAs, Workbenches &amp; Compilers)</h2>
                     <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">
@@ -4320,77 +4134,6 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl" hidden>
-                    <h2 id="pwa-portfolio-heading-he">פורטפוליו תוכנה בייצור ומו"פ (13 יישומי PWA, סביבות עבודה ומהדרים חיים)</h2>
-                    <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">
-                        יישומי רשת מתקדמים (PWA) ומהדרי מסמכים פעילים שפותחו במימון פרטי תחת כל 10 קודי <span dir="ltr">NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430 &amp; 611710</span>:
-                    </p>
-                    <div tabindex="0" role="region" aria-labelledby="pwa-portfolio-heading-he" class="table-wrapper">
-                        <table class="naics-table" style="--label-2: 'ארכיטקטורה טכנית ותחום יישום';">
-                            <caption class=\"sr-only\">פורטפוליו יישומי ווב פרוגרסיביים חיים בייצור וארכיטקטורה טכנית</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">יישום חי בייצור</th>
-                                    <th scope="col">ארכיטקטורה טכנית ותחום יישום</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <th scope="row"><a href="https://exwdemo.dev" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">exwdemo.dev</a></th>
-                                    <td><strong>Webcognita Accessible LMS Reference Shell (<span dir="ltr">FAR 12.212 COTS</span>):</strong> סביבת הדגמה מסחרית ללא התחברות המציגה 56 עמודי Canvas מונגשים בניגודיות 9:1 (WCAG 2.2 AA).</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://exwtoolkit.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">exwtoolkit.com</a></th>
-                                    <td><strong>Webcognita Heat-Stress &amp; Field Biometrics Toolkit (<span dir="ltr">FAR 12.212 COTS</span>):</strong> ערכת 9 מודולים דו-לשונית לבטיחות חום מדברי ואסימוני אימות קריפטוגרפיים (W3C PROV-O).</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://flavorarchitect.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">flavorarchitect.dev</a></th>
-                                    <td><strong>Flavor Architect &amp; Food Informatics (<span dir="ltr">FAR 12.212 COTS &bull; Webcognita LLC</span>):</strong> מנוע מסחרי (White-Label) להנדסת תפריטים מדויקת בגרמים וייעוץ <a href="https://flavorarchitect.dev/food-informatics" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">Food Informatics</a> מבוסס נתוני USDA FDC.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://arquitectodelsabor.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">arquitectodelsabor.dev</a></th>
-                                    <td><strong>Arquitecto del Sabor (<span dir="ltr">FAR 12.212 COTS &bull; AZ&ndash;Sonora</span>):</strong> מנוע תזונה ותמחור דו-לאומי ביחידות מטריות/אימפריאליות שפותח ב-100% מימון פרטי.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://gail2026.dev" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">gail2026.dev</a></th>
-                                    <td><strong>GAIL 2026 Workforce AI Readiness Engine (<span dir="ltr">FAR 12.212 COTS</span>):</strong> מנוע הכשרת כוח אדם ב-7 מצבי למידה נגישים, אונטולוגיית W3C SKOS וקבלות W3C PROV-O SHA-256.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://paga2018.dev" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">paga2018.dev</a></th>
-                                    <td><strong>Physical Activity Readiness Reference PWA:</strong> כלי ייחוס פתוח המבוסס על הנחיות PAGA 2018 הציבוריות עם מבדקי Pattern / Rule / Solve.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://mdtodocs.app" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">mdtodocs.app</a></th>
-                                    <td><strong>Markdown to Documents Compiler (<span dir="ltr">FAR 12.212 COTS</span>):</strong> מהדר הממיר טקסט Markdown למסמכי PDF, Word (.docx) ו-HTML סמנטי נגישים מלידה.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://prompt-mile-hero.lovable.app" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">prompt-mile-hero</a></th>
-                                    <td><strong>Prompt-per-Mile Offset Calculator:</strong> כלי טלמטריה סביבתית הממיר קילומטרים של תחבורה פעילה לחיסכון ב-CO2 וקיזוז חישובי AI.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://agflow-roi-dash.lovable.app" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">agflow-roi-dash</a></th>
-                                    <td><strong>AgFlow 5G Smart Irrigation ROI:</strong> מחשבון AgTech לחקלאות מדברית המדמה החזר השקעה תפעולי וחיסכון במים בהשקיית 5G מרחוק.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">hybrid-rag.dev</a></th>
-                                    <td><strong>DOM GraphRAG &amp; Sovereign Local Hybrid RAG PWA:</strong> יישום PWA ב-4 מישורים המשלב 980 צמתי W3C PROV-O ואחזור BM25 + וקטורים מקומיים ללא דליפת מידע לענן.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://www.webcognita.com/govcon-radar/" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">webcognita.com/govcon-radar</a></th>
-                                    <td><strong>GovCon &amp; Arizona SLED Hybrid RAG Reference Benchmark:</strong> מנוע חיפוש צד-לקוח (Okapi BM25 + RRF) על פני 25 צומתי ייחוס פומביים של הממשל הפדרלי ומדינת אריזונה.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://www.webcognita.com/cac-readiness/" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">webcognita.com/cac-readiness</a></th>
-                                    <td><strong>Institutional C-a-C &amp; ADA Title II Readiness Estimator:</strong> אומדן היקף מוסדי (4&ndash;100+ קורסים) ומחולל תכולת עבודה (SOW) בלחיצה אחת.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><a href="https://alanpruitt.com/cac-studio/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">alanpruitt.com/cac-studio</a></th>
-                                    <td><strong>$0 ZTC Faculty Adoption Studio:</strong> סביבת הדגמה פתוחה (CC BY-NC-SA 4.0) המאפשרת למרצים לבדוק מטלה אחת ב-30 שניות ולייצא HTML נגיש בניגודיות 9:1.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
             </section>
 
             <!-- STRIPE SERVICES & DIRECT CHECKOUT SECTION -->
@@ -4401,9 +4144,6 @@
                 <div lang="es" hidden>
                     <h2 class="section-title">Servicios de Consultoría y Despliegue</h2>
                 </div>
-                <div lang="he" dir="rtl" hidden>
-                    <h2 class="section-title">שירותי ייעוץ הנדסי ופריסה מוסדית</h2>
-                </div>
 
                 <div class="products-grid">
                     <!-- Product 1: 1-on-1 Executive AI & ADA Readiness Briefing -->
@@ -4412,28 +4152,23 @@
                             <h3 id="audit-card-title" class="product-title">
                                 <span lang="en">1-on-1 Executive AI &amp; ADA Title II Diagnostic</span>
                                 <span lang="es" hidden>Diagnóstico Ejecutivo 1 a 1 en IA y ADA Título II</span>
-                                <span lang="he" hidden>אבחון מנהלים 1-על-1 ב-AI ובנגישות דיגיטלית (WCAG 2.2 AA / PDF/UA-1)</span>
                             </h3>
                             <span class="product-price">
                                 <span lang="en">NAICS 541611 / 541690 &bull; GPC &amp; Invoice</span>
                                 <span lang="es" hidden>NAICS 541611 / 541690 &bull; GPC y Factura</span>
-                                <span lang="he" hidden>NAICS 541611 / 541690 &bull; חשבונית מוסדית</span>
                             </span>
                         </div>
                         <p class="product-desc">
                             <span lang="en">Personalized operational diagnostic and Statement of Work (SOW) scoping session for public agencies, higher-education divisions, healthcare practices, and business leaders—mapping workflow bottlenecks, ADA Title II / Section 508 remediation, and sovereign AI architectures with itemized Stripe Invoicing (GSA SmartPay 3 GPC, State P-Card, or ACH).</span>
                             <span lang="es" hidden>Sesión ejecutiva de diagnóstico operativo y alcance técnico (SOW) para agencias públicas, divisiones académicas, clínicas y empresas—evaluando cuellos de botella, remediación ADA Título II / Sección 508 y arquitecturas soberanas de IA con facturación desglosada vía Stripe Invoicing (P-Card, GPC o ACH).</span>
-                            <span lang="he" hidden>פגישת אבחון תפעולי וגיבוש תכולת עבודה (SOW) לאוניברסיטאות, גופים ציבוריים, מרפאות והנהלות טכנולוגיות — מיפוי צווארי בקבוק, אוטומציית נגישות ISO 14289-1 (PDF/UA-1) ו-WCAG 2.2 AA, וארכיטקטורות Edge AI פתוחות.</span>
                         </p>
                         <a href="accessibility.html#commercial-price-schedule" class="btn-stripe" style="margin-bottom: 6px;">
                             <span lang="en">View Fixed-Price PDF/UA-1 &amp; WCAG Schedule ($2,950&ndash;$8,950 GPC) &rarr;</span>
                             <span lang="es" hidden>Ver Precios Fijos PDF/UA-1 y WCAG ($2,950&ndash;$8,950 P-Card) &rarr;</span>
-                            <span lang="he" hidden>למחירון חבילות PDF/UA-1 ו-WCAG במחיר קבוע ($2,950&ndash;$8,950) &larr;</span>
                         </a>
                         <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" aria-describedby="audit-card-title" class="btn-stripe">
                             <span lang="en">Schedule Google Meet Briefing</span>
                             <span lang="es" hidden>Agendar Videollamada en Google Meet</span>
-                            <span lang="he" hidden>תיאום שיחת תדרוך ב-Google Meet</span>
                         </a>
                     </div>
 
@@ -4443,28 +4178,23 @@
                             <h3 class="product-title">
                                 <span lang="en">Food Informatics Consulting ("Measure Twice, Cut Once")</span>
                                 <span lang="es" hidden>Consultoría en Informática de Alimentos ("Medir Dos Veces, Cortar Una")</span>
-                                <span lang="he" hidden>ייעוץ באינפורמטיקה של מזון (Food Informatics — "מדוד פעמיים, חתוך פעם אחת")</span>
                             </h3>
                             <span class="product-price">
                                 <span lang="en">NAICS 541715 / 541690</span>
                                 <span lang="es" hidden>NAICS 541715 / 541690</span>
-                                <span lang="he" hidden>NAICS 541715 / 541690</span>
                             </span>
                         </div>
                         <p class="product-desc">
                             <span lang="en">Applying artificial intelligence and on-device machine vision to the retail and consumer-health food domain (grounded in Krupitzer &amp; Stein, 2021, <em>Foods</em>, 10(11), 2889). We transcribe existing restaurant menus into structured Markdown data and generate research-grade, gram-level dish reformulation proposals aligned with published targets (T2DM, GLP-1 Supportive, DASH, Prenatal, and Celiac / Gluten-Free exclusions), complete with transparent nutrient estimates, kitchen-team before/after reports, and strict professional-scope safeguards (informatics and formulation analysis, not medical nutrition therapy).</span>
                             <span lang="es" hidden>Aplicación de inteligencia artificial y visión artificial en el dispositivo al sector gastronómico y de salud del consumidor (basado en Krupitzer y Stein, 2021, <em>Foods</em>, 10(11), 2889). Transcribimos menús de restaurantes en datos estructurados en Markdown y generamos propuestas de reformulación por platillo a nivel de gramos (contextos DM2, apoyo GLP-1, DASH, nutrición prenatal y libre de gluten/celiaquía), con estimaciones transparentes, reportes comparativos para el equipo de cocina y límites éticos claros (análisis informático y de formulación, no terapia médica nutricional).</span>
-                            <span lang="he" hidden>יישום בינה מלאכותית וראייה ממוחשבת מקומית על המכשיר בתחום המזון ובריאות הצרכן (מבוסס על Krupitzer &amp; Stein, 2021). אנו מתמללים תפריטי מסעדות קיימים לנתוני Markdown מובנים ומפיקים הצעות רפורמולציה ברמת הגרם (בהקשרי T2DM, תמיכת GLP-1, DASH, תזונה טרום-לידתית וללא גלוטן), כולל השוואות לפני/אחרי לצוותי מטבח וגבולות אתיים ברורים (ניתוח אינפורמטיקה ופורמולציה, לא טיפול תזונתי רפואי).</span>
                         </p>
                         <a href="https://flavorarchitect.dev/food-informatics" target="_blank" rel="noopener noreferrer" class="btn-stripe">
                             <span lang="en">Explore Food Informatics Consulting &amp; Menu Intake &rarr;</span>
                             <span lang="es" hidden>Explorar Consultoría en Informática de Alimentos &rarr;</span>
-                            <span lang="he" hidden>למידע נוסף על ייעוץ Food Informatics &larr;</span>
                         </a>
                         <a href="docs/Webcognita_LLC_Food_Informatics_Reformulation_Specimen.html" class="btn-specimen-secondary">
                             <span lang="en">View 1-Page Specimen Dish Reformulation Sheet (HTML &amp; PDF/UA-1)</span>
                             <span lang="es" hidden>Ver Propuesta Muestra de Reformulación de 1 Página (HTML y PDF/UA-1)</span>
-                            <span lang="he" hidden>צפייה בדוגמת גיליון רפורמולציית מנה בן עמוד אחד (HTML ו-PDF/UA-1)</span>
                         </a>
                     </div>
 
@@ -4474,28 +4204,23 @@
                             <h3 id="rag-card-title" class="product-title">
                                 <span lang="en">Sovereign Hybrid RAG &amp; Zero-Residue Edge Deployment</span>
                                 <span lang="es" hidden>Despliegue de RAG Híbrido Soberano y Seguridad Cero Residuo</span>
-                                <span lang="he" hidden>פריסת Sovereign Hybrid RAG מקומית על חומרת מדף קיימת</span>
                             </h3>
                             <span class="product-price">
                                 <span lang="en">NAICS 541512 &bull; $0 New CAPEX</span>
                                 <span lang="es" hidden>NAICS 541512 &bull; $0 Nuevo CAPEX</span>
-                                <span lang="he" hidden>NAICS 541512 &bull; $0 חומרה חדשה</span>
                             </span>
                         </div>
                         <p class="product-desc">
                             <span lang="en">Turnkey private document intelligence, zero-knowledge archival, and zero-laptop mobile cross-border field retrieval engineered directly onto your organization&rsquo;s existing off-the-shelf Apple Silicon workstations, smartphones, and multifunction office scanners—achieving enterprise-grade hybrid retrieval (<code>SQLite FTS5 BM25</code> + local vectors + <code>Reciprocal Rank Fusion</code>, inspectable live via <a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> and <a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>), Airplane-Mode <code>WCGVLT01</code> <code>AES-256-GCM</code> Travel Vaults with 1-tap <code>Border Lock</code>, and zero-residue security without spending a single dollar in new hardware CAPEX or monthly SaaS subscriptions.</span>
                             <span lang="es" hidden>Inteligencia documental privada, bóveda de conocimiento cero y consulta móvil transfronteriza sin cargar laptop desplegada directamente sobre las computadoras Apple Silicon, teléfonos y escáneres multifuncionales que su organización ya posee—logrando búsqueda híbrida empresarial (<code>SQLite FTS5 BM25</code> + vectores locales + <code>Reciprocal Rank Fusion</code>, inspeccionable en vivo en <a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> y <a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>), paquetes cifrados <code>WCGVLT01</code> <code>AES-256-GCM</code> en Modo Avión con <code>Bloqueo Fronterizo</code> en 1 toque y cero residuo sin gastar un solo dólar en hardware nuevo (CAPEX) ni en rentas mensuales SaaS.</span>
-                            <span lang="he" hidden>מודיעין מסמכים פרטי ואחזור היברידי מבוסס ציטוטים המותקן ישירות על תחנות העבודה, הסמארטפונים והסורקים הקיימים של הארגון — שילוב <code>SQLite FTS5 BM25</code> + וקטורים מקומיים + <code>Reciprocal Rank Fusion</code> בקוד פתוח (להדגמה חיה ב-<a href="https://hybrid-rag.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">hybrid-rag.dev</a> וב-<a href="https://alanpruitt.com/hybrid-rag/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">alanpruitt.com/hybrid-rag/</a>) ללא הוצאה על שרתים חדשים או מנויי SaaS חודשיים.</span>
                         </p>
                         <a href="https://calendar.app.google/kDGRE4gAG5b8TRHv7" target="_blank" rel="noopener noreferrer" aria-describedby="rag-card-title" class="btn-stripe">
                             <span lang="en">Schedule Google Meet Briefing</span>
                             <span lang="es" hidden>Agendar Videollamada en Google Meet</span>
-                            <span lang="he" hidden>תיאום שיחת תדרוך ב-Google Meet</span>
                         </a>
                         <a href="docs/Webcognita_LLC_Sovereign_Hybrid_RAG_Acceptance_Specimen.html" class="btn-specimen-secondary">
                             <span lang="en">View 1-Page Specimen Zero-Egress Acceptance MFR (HTML &amp; PDF/UA-1)</span>
                             <span lang="es" hidden>Ver MFR Muestra de Aceptación Cero-Egreso de 1 Página (HTML y PDF/UA-1)</span>
-                            <span lang="he" hidden>צפייה בדוגמת תעודת קבלת מערכת Zero-Egress בת עמוד אחד (HTML ו-PDF/UA-1)</span>
                         </a>
                     </article>
                 </div>
@@ -4510,10 +4235,6 @@
                 <div lang="es" hidden>
                     <h2>Resumen Ejecutivo</h2>
                     <p>Webcognita LLC (EIN: 81-0809739) ofrece consultoría técnica especializada, arquitectura de Currículo-como-Código y estrategias de Inteligencia Artificial Generativa. Nos enfocamos en resolver cuellos de botella operativos e implementar de forma proactiva el marco federal voluntario <strong>U.S. DOL ETA Advisory TEN No. 07-25</strong> (5 Áreas de Contenido Fundamental y 7 Principios de Diseño para Colegios Comunitarios), combinando tecnología local segura con estándares internacionales de accesibilidad (WCAG 2.2 AA 9:1).</p>
-                </div>
-                <div lang="he" dir="rtl" hidden>
-                    <h2>תקציר מנהלים (TL;DR)</h2>
-                    <p>Webcognita LLC (<span dir="ltr">EIN: 81-0809739</span>) מספקת ייעוץ הנדסי, ארכיטקטורת Curriculum-as-Code ואסטרטגיות הטמעה של בינה מלאכותית יוצרת ו-Edge AI. החברה מתמחה בגישור בין מערכות תוכנה דטרמיניסטיות להנדסת למידה, תקני נגישות בינלאומיים (<code>WCAG 2.2 AA 9:1</code> ו-<code>ISO 14289-1 PDF/UA-1</code>), ויישום מעשי של מסגרת אוריינות ה-AI הפדרלית <strong>U.S. DOL ETA Advisory TEN No. 07-25</strong>.</p>
                 </div>
             </section>
 
@@ -4551,20 +4272,6 @@
                     </p>
                     <p class="about-text">
                         <strong>Aviso de Independencia Corporativa, Sede Privada y Propiedad Intelectual Soberana:</strong> Webcognita LLC opera con independencia total desde su sede privada en <strong>1906 S 6th Ave, Yuma, AZ 85364</strong> (<strong>Horario Estándar de Operación: Lunes a Viernes, 8:00 AM &ndash; 5:00 PM MST / Arizona</strong>) con infraestructura propia Apple Silicon, sin instalaciones compartidas ni control institucional por parte de Arizona Western College ni de The University of Arizona (<a href="https://alanpruitt.com/es/ip-oer/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">Anexo de Propiedad Intelectual y OER</a>).
-                    </p>
-                </div>
-                <div lang="he" dir="rtl" hidden>
-                    <h2 class="section-title">אודות Webcognita LLC וציר ההתפתחות ההנדסי שלנו (2010&ndash;2026)</h2>
-                    <p class="about-text" style="margin-bottom: 10px;">
-                        החברה נוסדה במדינת אריזונה ב-<strong>23 באוגוסט 2011</strong> (<code>AZ ACC #L17046120</code>) ונמצאת בבעלות ובניהול מלאים של <strong>אלן לי פרואיט (Alan Lee Pruitt, B.S.)</strong>, יוצא חיל הנחתים (USMC) ומודיעין הצבא האמריקאי (<span dir="ltr">SAM.gov UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6</span>, בוגר תוכנית המנהלים של <strong>Thunderbird School of Global Management</strong>). <strong>Webcognita LLC (<code>VOSB</code>)</strong> משלבת למעלה מ-15 שנות ניסיון בניהול מענקים ותקינה ציבורית עם הנדסת מערכות בינה מלאכותית בייצור — החל מהופעת הבכורה בכנס <strong>Google I/O 2010</strong>, דרך <strong>פרס ההשפעה הלאומי NADO 2021</strong> (תכנון אזורי בסיוע מודל קוד פתוח מוקדם ב-GitHub), ועד לזכייה בתואר <strong>אלוף העסקים הקטנים של יוצאי צבא באריזונה לשנת 2025 מטעם ה-U.S. SBA</strong> והשתתפות בכנס <strong>Google I/O 2026</strong>.
-                    </p>
-                    <p style="margin-bottom: 14px;">
-                        <a href="origin-story.html" class="btn-action" style="display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 10px 18px;">
-                            לקריאת סיפור המקור המלא וציר האימות (2010&ndash;2026) &larr;
-                        </a>
-                    </p>
-                    <p class="about-text">
-                        <strong>הודעת עצמאות תאגידית וקניין רוחני ריבוני:</strong> Webcognita LLC פועלת באופן עצמאי ב-100% מהמטה הפרטי שלה בכתובת <span dir="ltr">1906 S 6th Ave, Yuma, AZ 85364, USA</span> על חומרת מחשוב פרטית, ללא בעלות משותפת או שליטה תפעולית של מוסד אקדמי כלשהו (Arizona Western College או The University of Arizona) וללא כל בעלות או שליטה זרה (<code>Zero-FOCI</code>).
                     </p>
                 </div>
             </section>
@@ -4623,31 +4330,6 @@
                     </div>
                 </div>
 
-                <div lang="he" dir="rtl" hidden>
-                    <h2 class="section-title">יכולות ליבה ותחומי מומחיות</h2>
-                    <div class="capabilities-list">
-                        <div class="capability-card">
-                            <h3>אסטרטגיית Generative AI ויישום מסגרת <span dir="ltr">U.S. DOL TEN 07-25</span></h3>
-                            <p>ייעוץ להטמעת בינה מלאכותית ארגונית והכשרת כוח אדם לפי מסגרת <strong>U.S. Department of Labor (DOL) ETA Advisory TEN No. 07-25</strong> (5 תחומי תוכן יסודיים ו-7 עקרונות תכנון למכללות) בתוך ארכיטקטורת שלושת השלבים (<code dir="ltr">Mandate &rarr; System &rarr; Proof</code>) ופרוטוקול המסגור הקליני (<code>Pattern / Rule / Solve</code>). (<a href="https://alanpruitt.com/cac-studio/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">ניסוי מטלה אחת חינם בסטודיו OER</a> &bull; <a href="https://www.webcognita.com/cac-readiness/" style="color: var(--accent-navy); font-weight: 800; text-decoration: underline;">אומדן היקף מוסדי ו-SOW &larr;</a>)</p>
-                        </div>
-                        <div class="capability-card">
-                            <h3>ארכיטקטורת תוכניות לימודים והנדסה פדגוגית</h3>
-                            <p>תכנון תוכני למידה נגישים ומדידים המבוססים על "מקור אמת יחיד" (SSoT), ניהול גרסאות דטרמיניסטי ומודלים פדגוגיים מבוססי ראיות.</p>
-                        </div>
-                        <div class="capability-card">
-                            <h3>תשתית-כקוד ומשאבי חינוך פתוחים ($0 ZTC OER)</h3>
-                            <p>בניית תהליכי עבודה מבוססי Markdown ו-Git בתקן S-A-R (סקיילבילי / בר-ביקורת / הדיר) לפריסת תכנים נגישים ומותאמים לנייד באפס עלות רישוי.</p>
-                        </div>
-                        <div class="capability-card">
-                            <h3>הנדסת נגישות דיגיטלית ואימות כפול-שערים</h3>
-                            <p>תכנון ובקרה אוטומטית לעמידה מלאה בתקני WCAG 2.2 AA (ניגודיות מינימלית 9:1), נגישות קוגניטיבית WCAG 3.0 ותקן המסמכים הבינלאומי ISO 14289-1 (PDF/UA-1) עבור קוראי מסך.</p>
-                        </div>
-                        <div class="capability-card">
-                            <h3>ייעוץ באינפורמטיקה של מזון (Food Informatics)</h3>
-                            <p>הפיכת תפריטי מסעדות לנתונים מובנים באמצעות ראייה ממוחשבת על המכשיר והפקת הצעות רפורמולציה מדויקות בגרמים (<a href="https://flavorarchitect.dev/food-informatics" target="_blank" rel="noopener noreferrer" style="color: var(--accent-navy); font-weight: 700; text-decoration: underline;">flavorarchitect.dev/food-informatics</a>) בהשראת Krupitzer &amp; Stein (2021).</p>
-                        </div>
-                    </div>
-                </div>
             </section>
 
             <!-- Differentiator Section -->
@@ -4670,15 +4352,6 @@
                         <strong>Pedigrí de Seguridad Habilitada y Confianza Técnica:</strong> El Director Principal es Veterano de Contrainteligencia del USMC y del Ejército de EE. UU., con trayectoria documentada manteniendo habilitación Top Secret / SCI (SI/TK) y dirigiendo operaciones de élite de Contramedidas de Vigilancia Técnica (TSCM). Esta base garantiza alineación absoluta con la soberanía federal de datos, estricta seguridad operativa (OPSEC) y rápida habilitación corporativa para órdenes de trabajo sensibles o clasificadas.
                     </p>
                 </div>
-                <div lang="he" dir="rtl" hidden>
-                    <h2>מה מייחד את Webcognita</h2>
-                    <p style="margin-bottom: 10px;">
-                        Webcognita פועלת במפגש שבין דיוק הנדסי לעיצוב ממוקד-אדם. במקום תבניות גנריות או מנויי SaaS יקרים, אנו בונים תהליכי עבודה בניהול גרסאות המבטיחים סקיילביליות ארוכת טווח, עמידה רגולטורית דטרמיניסטית ותוצאות מדידות למוסדות אקדמיים, ארגוני בריאות וחברות טכנולוגיה.
-                    </p>
-                    <p>
-                        <strong>משמעת אבטחת מידע ואמון הנדסי:</strong> המייסד והמנהל הראשי שירת בכבוד בחיל הנחתים האמריקאי (USMC, 1980&ndash;1992) ובמערך מודיעין השדה של צבא ארה"ב (1992&ndash;2001). ניסיון יסוד זה מבטיח הקפדה מוחלטת על ריבונות נתונים, ביטחון מידע תפעולי (OPSEC) והפרדה ארכיטקטונית נקייה בין מדע פתוח פומבי לבין סביבות ארגוניות מוגנות.
-                    </p>
-                </div>
             </section>
 
             <!-- Interactive ROI Calculator Widget -->
@@ -4687,17 +4360,14 @@
                 <div class="badge">
                     <span lang="en">Institutional Impact Modeling</span>
                     <span lang="es" hidden>Modelo de Impacto Institucional</span>
-                    <span lang="he" hidden>מודל השפעה וחיסכון מוסדי</span>
                 </div>
                 <h2 id="calculator-heading" class="widget-title">
                     <span lang="en">ADA Title II Compliance & ROI Calculator</span>
                     <span lang="es" hidden>Calculadora de ROI y Mitigación ADA Título II</span>
-                    <span lang="he" hidden>מחשבון ROI להנגשה אוטומטית (WCAG 2.2 AA / ADA Title II)</span>
                 </h2>
                 <p class="widget-subtitle">
                     <span lang="en">Estimate traditional manual remediation liabilities versus budget and hours recaptured through Curriculum-as-Code automated pipelines.</span>
                     <span lang="es" hidden>Estime el costo laboral de la remediación manual frente a la recuperación de presupuesto mediante pipelines automatizados de Curriculum-as-Code.</span>
-                    <span lang="he" hidden>העריכו את עלות ההנגשה הידנית המסורתית לעומת שעות העבודה והתקציב הנחסכים באמצעות צינורות אוטומטיים של Curriculum-as-Code.</span>
                 </p>
 
                 <!-- Calculator Card -->
@@ -4709,7 +4379,6 @@
                             <label for="course-count" class="field-label">
                                 <span lang="en">Fleet Course Shells</span>
                                 <span lang="es" hidden>Cursos en la Flota</span>
-                                <span lang="he" hidden>מספר קורסים בצי</span>
                             </label>
                             <input type="number" id="course-count" name="course-count" value="120" min="1" max="5000" step="1" class="field-input">
                         </div>
@@ -4719,7 +4388,6 @@
                             <label for="hours-per-shell" class="field-label">
                                 <span lang="en">Manual Hours / Shell</span>
                                 <span lang="es" hidden>Horas Manuales / Curso</span>
-                                <span lang="he" hidden>שעות ידניות לקורס</span>
                             </label>
                             <input type="number" id="hours-per-shell" name="hours-per-shell" value="12" min="1" max="100" step="1" class="field-input">
                         </div>
@@ -4729,7 +4397,6 @@
                             <label for="hourly-rate" class="field-label">
                                 <span lang="en">Blended Labor ($/Hr)</span>
                                 <span lang="es" hidden>Costo Laboral ($/Hora)</span>
-                                <span lang="he" hidden>עלות שעת עבודה ($/שעה)</span>
                             </label>
                             <input type="number" id="hourly-rate" name="hourly-rate" value="45" min="10" max="250" step="5" class="field-input">
                         </div>
@@ -4746,13 +4413,11 @@
                             <p class="result-label">
                                 <span lang="en">Manual Remediation Cost</span>
                                 <span lang="es" hidden>Responsabilidad Manual Total</span>
-                                <span lang="he" hidden>עלות הנגשה ידנית כוללת</span>
                             </p>
                             <p id="stat-manual-cost" class="result-val" dir="ltr">$64,800</p>
                             <p class="result-sub">
                                 <span id="stat-manual-hours" lang="en">1,440 total staff hours</span>
                                 <span id="stat-manual-hours-es" lang="es" hidden>1,440 horas de personal</span>
-                                <span id="stat-manual-hours-he" lang="he" hidden>1,440 שעות צוות בסה"כ</span>
                             </p>
                         </div>
 
@@ -4761,13 +4426,11 @@
                             <p class="result-label">
                                 <span lang="en">Staff Hours Reclaimed</span>
                                 <span lang="es" hidden>Horas Docentes Reclamadas</span>
-                                <span lang="he" hidden>שעות צוות שנחסכו</span>
                             </p>
                             <p id="stat-hours-reclaimed" class="result-val" dir="ltr" style="color: #065f46;">1,224 hrs</p>
                             <p class="result-sub">
                                 <span lang="en">85% automated pipeline reduction</span>
                                 <span lang="es" hidden>85% de reducción por automatización</span>
-                                <span lang="he" hidden>85% הפחתה באמצעות אוטומציית CI/CD</span>
                             </p>
                         </div>
 
@@ -4776,13 +4439,11 @@
                             <p class="result-label">
                                 <span lang="en">Net Budget Recaptured</span>
                                 <span lang="es" hidden>Presupuesto Recuperado</span>
-                                <span lang="he" hidden>תקציב נטו שנחסך</span>
                             </p>
                             <p id="stat-budget-recaptured" class="result-val" dir="ltr" style="color: #065f46;">$55,080</p>
                             <p class="result-sub">
                                 <span lang="en">Capital redeployable to core mission</span>
                                 <span lang="es" hidden>Capital reasignable a la misión principal</span>
-                                <span lang="he" hidden>תקציב הפנוי להשקעה בליבת ההוראה והמחקר</span>
                             </p>
                         </div>
                     </div>
@@ -4793,18 +4454,15 @@
                             <p class="banner-text-title">
                                 <span lang="en">Ready to audit your fleet using these baseline parameters?</span>
                                 <span lang="es" hidden>¿Listo para auditar su flota con estos parámetros?</span>
-                                <span lang="he" hidden>מוכנים לבחון את צי הקורסים שלכם לפי נתוני הבסיס הללו?</span>
                             </p>
                             <p class="banner-text-sub">
                                 <span lang="en">Initiate an executive advisory consultation with Webcognita LLC.</span>
                                 <span lang="es" hidden>Inicie una consulta ejecutiva con Webcognita LLC.</span>
-                                <span lang="he" hidden>תאמו שיחת ייעוץ מנהלים עם Webcognita LLC.</span>
                             </p>
                         </div>
                         <a id="roi-consult-btn" href="#" class="btn-widget">
                             <span lang="en">Request Fleet Audit</span>
                             <span lang="es" hidden>Solicitar Auditoría de Flota</span>
-                            <span lang="he" hidden>בקשת אבחון צי קורסים</span>
                         </a>
                     </div>
                 </div>
@@ -4816,17 +4474,14 @@
                 <div class="badge">
                     <span lang="en">Institutional Self-Assessment</span>
                     <span lang="es" hidden>Diagnóstico Institucional</span>
-                    <span lang="he" hidden>אבחון עצמי מוסדי</span>
                 </div>
                 <h2 id="pour-heading" class="widget-title">
                     <span lang="en">12-Point POUR-Audit Diagnostic Matrix</span>
                     <span lang="es" hidden>Matriz de Diagnóstico POUR: ADA Título II</span>
-                    <span lang="he" hidden>מטריצת אבחון 12 נקודות (POUR-Audit: WCAG 2.2 AA)</span>
                 </h2>
                 <p class="widget-subtitle">
                     <span lang="en">Evaluate the technical accessibility maturity and ADA Title II readiness of your institutional Canvas course fleet.</span>
                     <span lang="es" hidden>Evalúe el nivel de madurez técnica y accesibilidad de su flota de cursos Canvas antes del límite federal de cumplimiento.</span>
-                    <span lang="he" hidden>בחנו את רמת הבשלות הטכנית והנגישות הדיגיטלית של צי הקורסים והמסמכים המוסדיים שלכם.</span>
                 </p>
 
                 <div>
@@ -4841,7 +4496,6 @@
                                 <h3 class="category-title">
                                     <span lang="en">1. Perceivable</span>
                                     <span lang="es" hidden>1. Perceptible (Perceivable)</span>
-                                    <span lang="he" hidden>1. נתפס (Perceivable)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4850,7 +4504,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Strict H2-H4 hierarchy (no skipped heading levels)</span>
                                         <span lang="es" hidden>Jerarquía estricta H2-H4 sin saltos de nivel</span>
-                                        <span lang="he" hidden>היררכיית כותרות H2-H4 רציפה ללא דילוגי רמות</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4858,7 +4511,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Minimum 4.5:1 text & UI contrast ratio</span>
                                         <span lang="es" hidden>Contraste mínimo 4.5:1 en texto normal</span>
-                                        <span lang="he" hidden>יחס ניגודיות מינימלי של 4.5:1 בטקסט ובממשק</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4866,7 +4518,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Semantic DOM transcripts for complex visual assets</span>
                                         <span lang="es" hidden>Transcripciones DOM para diagramas complejos</span>
-                                        <span lang="he" hidden>תיאורי DOM סמנטיים לתרשימים ונכסים חזותיים</span>
                                     </span>
                                 </label>
                             </div>
@@ -4879,7 +4530,6 @@
                                 <h3 class="category-title">
                                     <span lang="en">2. Operable</span>
                                     <span lang="es" hidden>2. Operable (Operable)</span>
-                                    <span lang="he" hidden>2. ניתן לתפעול (Operable)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4888,7 +4538,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">100% keyboard navigable (zero focus traps)</span>
                                         <span lang="es" hidden>Navegación completa por teclado (sin trampas)</span>
-                                        <span lang="he" hidden>ניווט מקלדת מלא של 100% ללא מלכודות פוקוס</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4896,7 +4545,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Minimum 44 × 44px touch & target size perimeters</span>
                                         <span lang="es" hidden>Áreas de contacto táctil mínimas de 44x44px</span>
-                                        <span lang="he" hidden>אזורי לחיצה ומגע בגודל מינימלי של 44x44 פיקסלים</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4904,7 +4552,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">High-contrast 2px :focus-visible outlines</span>
                                         <span lang="es" hidden>Anillos visibles :focus-visible de 2px</span>
-                                        <span lang="he" hidden>מסגרת מיקוד בולטת (:focus-visible) בעובי 2px</span>
                                     </span>
                                 </label>
                             </div>
@@ -4917,7 +4564,6 @@
                                 <h3 class="category-title">
                                     <span lang="en">3. Understandable</span>
                                     <span lang="es" hidden>3. Comprensible (Understandable)</span>
-                                    <span lang="he" hidden>3. מובן (Understandable)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4926,7 +4572,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Consistent navigation & layout across course modules</span>
                                         <span lang="es" hidden>Estructura uniforme entre módulos de cursos</span>
-                                        <span lang="he" hidden>ניווט ומבנה עקביים לאורך כל יחידות הלמידה</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4934,7 +4579,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Clinical Framing Protocol scaffolding (Pattern/Rule/Solve)</span>
                                         <span lang="es" hidden>Instrucciones de evaluación con Patrón/Regla/Solución</span>
-                                        <span lang="he" hidden>הנחיה מובנית בפרוטוקול Pattern / Rule / Solve</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4942,7 +4586,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Explicit document & sub-element lang attributes</span>
                                         <span lang="es" hidden>Atributos lang declarados en el HTML raíz</span>
-                                        <span lang="he" hidden>הגדרת תכונות שפה (lang) וכיווניות (dir) תקניות</span>
                                     </span>
                                 </label>
                             </div>
@@ -4955,7 +4598,6 @@
                                 <h3 class="category-title">
                                     <span lang="en">4. Robust</span>
                                     <span lang="es" hidden>4. Robusto (Robust)</span>
-                                    <span lang="he" hidden>4. עמיד ותקני (Robust)</span>
                                 </h3>
                             </div>
                             <div class="checklist-items">
@@ -4964,7 +4606,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Automated Axe-core / Playwright CI/CD test gates</span>
                                         <span lang="es" hidden>Pruebas automatizadas Axe-core en Git CI/CD</span>
-                                        <span lang="he" hidden>שערי בדיקה אוטומטיים של Axe-core / veraPDF ב-CI/CD</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4972,7 +4613,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">aria-live="polite" regions on interactive tools</span>
                                         <span lang="es" hidden>Regiones aria-live en herramientas dinámicas</span>
-                                        <span lang="he" hidden>אזורי aria-live="polite" ברכיבים אינטראקטיביים</span>
                                     </span>
                                 </label>
                                 <label class="checklist-card">
@@ -4980,7 +4620,6 @@
                                     <span class="checklist-text">
                                         <span lang="en">Git SSoT deploying direct to Canvas REST API</span>
                                         <span lang="es" hidden>Despliegue directo a Canvas REST API (Cero Drift)</span>
-                                        <span lang="he" hidden>מקור אמת ב-Git הנפרס ישירות ל-Canvas API ללא סטייה</span>
                                     </span>
                                 </label>
                             </div>
@@ -4997,19 +4636,16 @@
                                     <p id="pour-status-label" class="banner-text-title" style="font-size: 0.95rem;">
                                         <span lang="en">Assessment Pending</span>
                                         <span lang="es" hidden>Auditoría No Iniciada</span>
-                                        <span lang="he" hidden>ממתין לאבחון</span>
                                     </p>
                                     <p id="pour-risk-label" class="banner-text-sub">
                                         <span lang="en">Select current active criteria in your course fleet.</span>
                                         <span lang="es" hidden>Marque los criterios activos en su campus.</span>
-                                        <span lang="he" hidden>סמנו את הקריטריונים הפעילים כיום בארגון שלכם.</span>
                                     </p>
                                 </div>
                             </div>
                             <a id="pour-intake-btn" href="#" class="btn-widget">
                                 <span lang="en">Submit Audit for Review</span>
                                 <span lang="es" hidden>Enviar Resultados para Consulta</span>
-                                <span lang="he" hidden>שליחת תוצאות לבדיקה</span>
                             </a>
                         </div>
                     </div>
@@ -5027,7 +4663,6 @@
                     const statManualCost = document.getElementById('stat-manual-cost');
                     const statManualHours = document.getElementById('stat-manual-hours');
                     const statManualHoursEs = document.getElementById('stat-manual-hours-es');
-                    const statManualHoursHe = document.getElementById('stat-manual-hours-he');
                     const statHoursReclaimed = document.getElementById('stat-hours-reclaimed');
                     const statBudgetRecaptured = document.getElementById('stat-budget-recaptured');
                     const consultBtn = document.getElementById('roi-consult-btn');
@@ -5051,10 +4686,8 @@
                         
                         const hoursStrEn = totalManualHours.toLocaleString() + ' total staff hours';
                         const hoursStrEs = totalManualHours.toLocaleString() + ' horas de personal';
-                        const hoursStrHe = totalManualHours.toLocaleString() + ' שעות צוות בסה"כ';
                         if (statManualHours) statManualHours.textContent = hoursStrEn;
                         if (statManualHoursEs) statManualHoursEs.textContent = hoursStrEs;
-                        if (statManualHoursHe) statManualHoursHe.textContent = hoursStrHe;
                         
                         statHoursReclaimed.textContent = hoursReclaimed.toLocaleString() + ' hrs';
                         statBudgetRecaptured.textContent = '$' + budgetRecaptured.toLocaleString();
@@ -5074,8 +4707,6 @@
                                 const docLang = document.documentElement.lang;
                                 if (docLang === 'es') {
                                     roiAnnouncer.textContent = 'Cálculos actualizados. Costo manual: $' + totalManualCost.toLocaleString() + '. Presupuesto recuperado: $' + budgetRecaptured.toLocaleString() + '.';
-                                } else if (docLang === 'he') {
-                                    roiAnnouncer.textContent = 'החישוב עודכן. עלות ידנית: $' + totalManualCost.toLocaleString() + '. תקציב שנחסך: $' + budgetRecaptured.toLocaleString() + '.';
                                 } else {
                                     roiAnnouncer.textContent = 'Calculations updated. Total manual cost: $' + totalManualCost.toLocaleString() + '. Budget recaptured: $' + budgetRecaptured.toLocaleString() + '.';
                                 }
@@ -5107,43 +4738,36 @@
 
                         scoreBadge.textContent = score + ' / 12';
 
-                        let statusEn = '', statusEs = '', statusHe = '';
-                        let riskEn = '', riskEs = '', riskHe = '';
+                        let statusEn = '', statusEs = '';
+                        let riskEn = '', riskEs = '';
 
                         if (score === 12) {
                             statusEn = 'Full Maturity: Curriculum-as-Code Sovereign';
                             statusEs = 'Madurez Total: Soberanía CaC';
-                            statusHe = 'בשלות מלאה: ריבונות Curriculum-as-Code';
                             riskEn = 'ADA Title II compliance deterministically locked in CI/CD.';
                             riskEs = 'Cumplimiento ADA Título II blindado en CI/CD.';
-                            riskHe = 'עמידה מלאה בנגישות נעולה אוטומטית בצינור CI/CD.';
                         } else if (score >= 8) {
                             statusEn = 'Partial Conformance: Moderate Exposure';
                             statusEs = 'Conformidad Parcial: Riesgo Medio';
-                            statusHe = 'תאימות חלקית: חשיפה בינונית';
                             riskEn = 'Requires REST API automation and headless CI/CD gates.';
                             riskEs = 'Requiere automatización REST API y pruebas headless.';
-                            riskHe = 'נדרשת אוטומציית API ושערי בדיקה אוטומטיים ב-CI/CD.';
                         } else if (score >= 4) {
                             statusEn = 'Vulnerable Posture: High Regulatory Risk';
                             statusEs = 'Cumplimiento Vulnerable: Alto Riesgo';
-                            statusHe = 'מצב פגיע: סיכון רגולטורי גבוה';
                             riskEn = 'Vulnerable to screen reader barriers and contrast violations.';
                             riskEs = 'Propenso a fallas en lectores de pantalla y contraste.';
-                            riskHe = 'חשוף לכשלי קוראי מסך והפרות ניגודיות צבעים.';
                         } else {
                             statusEn = 'Critical Exposure: Non-Conforming Fleet';
                             statusEs = 'Exposición Crítica: No Conforme';
-                            statusHe = 'חשיפה קריטית: צי לא תואם';
                             riskEn = 'Requires full Single Source of Truth architecture refactor.';
                             riskEs = 'Requiere refactorización completa de la Fuente Única.';
-                            riskHe = 'נדרש מעבר מלא לארכיטקטורת מקור אמת יחיד (SSoT).';
                         }
 
-                        statusLabel.innerHTML = '<span lang="en">' + statusEn + '</span><span lang="es" hidden>' + statusEs + '</span><span lang="he" hidden>' + statusHe + '</span>';
-                        riskLabel.innerHTML = '<span lang="en">' + riskEn + '</span><span lang="es" hidden>' + riskEs + '</span><span lang="he" hidden>' + riskHe + '</span>';
+                        const isEs = (docLang === 'es');
+                        statusLabel.innerHTML = '<span lang="en"' + (isEs ? ' hidden' : '') + '>' + statusEn + '</span><span lang="es"' + (isEs ? '' : ' hidden') + '>' + statusEs + '</span>';
+                        riskLabel.innerHTML = '<span lang="en"' + (isEs ? ' hidden' : '') + '>' + riskEn + '</span><span lang="es"' + (isEs ? '' : ' hidden') + '>' + riskEs + '</span>';
 
-                        const activeStatus = docLang === 'es' ? statusEs : (docLang === 'he' ? statusHe : statusEn);
+                        const activeStatus = docLang === 'es' ? statusEs : statusEn;
                         const checkedList = checkedBoxes.map(cb => cb.value).join(', ') || 'None';
                         const mailBody = encodeURIComponent(
                             'POUR-Audit Self-Diagnostic Results:\n' +
@@ -5160,8 +4784,6 @@
                             if (pourAnnouncer) {
                                 if (docLang === 'es') {
                                     pourAnnouncer.textContent = 'Puntaje POUR actualizado a ' + score + ' de 12. Estado: ' + activeStatus;
-                                } else if (docLang === 'he') {
-                                    pourAnnouncer.textContent = 'ציון POUR עודכן ל-' + score + ' מתוך 12. סטטוס: ' + activeStatus;
                                 } else {
                                     pourAnnouncer.textContent = 'POUR score updated to ' + score + ' out of 12. Assessment status: ' + activeStatus;
                                 }
@@ -5356,67 +4978,17 @@
                 </div>
             </div>
 
-            <div class="footer-container" lang="he" dir="rtl" hidden>
-                <div class="footer-copyright">
-                    <p style="font-weight: 600;">&copy; <span class="js-year">2026</span> Webcognita LLC (<span dir="ltr">UEI: EZ34U9KNJA17 &bull; CAGE: 4ZCN6 &bull; EIN: 81-0809739</span>). כל הזכויות שמורות.</p>
-                    <p style="margin-top: 0.25rem; font-size: 0.75rem; color: #0C2340;" dir="ltr">10 NAICS: 541511, 541512, 541519, 541611, 541690, 541715, 561410, 611420, 611430, 611710 &bull; Yuma City LSA (FAR 52.219-2) &bull; Zero-FOCI</p>
-                </div>
-
-                <nav class="footer-nav" aria-label="ניווט תחתון של החברה">
-                    <ul>
-                        <li>
-                            <a href="https://www.webcognita.com/govcon-radar/" style="min-block-size: 44px; display: inline-flex; align-items: center;">GovCon Radar</a>
-                        </li>
-                        <li>
-                            <a href="https://www.webcognita.com/cac-readiness/" style="min-block-size: 44px; display: inline-flex; align-items: center;">אומדן CaC</a>
-                        </li>
-                        <li>
-                            <a href="origin-story.html" style="min-height: 44px; display: inline-flex; align-items: center;">סיפור המקור</a>
-                        </li>
-                        <li>
-                            <a href="privacy/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">מדיניות פרטיות</a>
-                        </li>
-                        <li>
-                            <a href="terms/index.html" style="min-height: 44px; display: inline-flex; align-items: center;">תנאי שימוש</a>
-                        </li>
-                        <li>
-                            <a href="https://alanpruitt.com/dpa/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">DPA</a>
-                        </li>
-                        <li>
-                            <a href="https://alanpruitt.com/ip-oer/" target="_blank" rel="noopener noreferrer" style="min-height: 44px; display: inline-flex; align-items: center;">IP &amp; OER</a>
-                        </li>
-                        <li>
-                            <a href="accessibility.html" style="min-height: 44px; display: inline-flex; align-items: center;">נגישות (PDF/UA-1)</a>
-                        </li>
-                        <li>
-                            <a href="accessibility.html#commercial-price-schedule" style="min-height: 44px; display: inline-flex; align-items: center;">מחירון רשמי</a>
-                        </li>
-                        <li>
-                            <a href="contact.html" style="min-height: 44px; display: inline-flex; align-items: center;">יצירת קשר</a>
-                        </li>
-                        <li>
-                            <a href="sitemap.xml" style="min-height: 44px; display: inline-flex; align-items: center;">מפת אתר</a>
-                        </li>
-                    </ul>
-                </nav>
-
-                <div class="footer-tagline">
-                    <p>מופעל באמצעות Curriculum-as-Code &bull; ייעוץ בינה מלאכותית וארכיטקטורת EdTech מוסדית.</p>
-                </div>
-            </div>
         </footer>
     </div>
 
     <!-- Client-side Language Toggle Script -->
     <script>
         function setLanguage(lang) {
-            const resolved = (lang === 'es' || lang === 'he') ? lang : 'en';
+            const resolved = (lang === 'es') ? 'es' : 'en';
             const btnEn = document.getElementById('btn-en');
             const btnEs = document.getElementById('btn-es');
-            const btnHe = document.getElementById('btn-he');
 
             document.documentElement.lang = resolved;
-            document.documentElement.dir = (resolved === 'he') ? 'rtl' : 'ltr';
 
             if (btnEn) {
                 btnEn.classList.toggle('active', resolved === 'en');
@@ -5426,18 +4998,9 @@
                 btnEs.classList.toggle('active', resolved === 'es');
                 btnEs.setAttribute('aria-pressed', resolved === 'es' ? 'true' : 'false');
             }
-            if (btnHe) {
-                btnHe.classList.toggle('active', resolved === 'he');
-                btnHe.setAttribute('aria-pressed', resolved === 'he' ? 'true' : 'false');
-            }
 
-            document.querySelectorAll('[lang="en"], [lang="es"], [lang="he"]').forEach((el) => {
-                if (
-                    el.classList.contains('lang-btn') ||
-                    el.classList.contains('en-scope-trigger') ||
-                    el.classList.contains('en-statutory-modal') ||
-                    el.closest('.en-statutory-modal')
-                ) {
+            document.querySelectorAll('[lang="en"], [lang="es"]').forEach((el) => {
+                if (el.classList.contains('lang-btn')) {
                     return;
                 }
                 el.hidden = (el.getAttribute('lang') !== resolved);
@@ -5446,13 +5009,26 @@
             window.dispatchEvent(new CustomEvent('webcognita:langchange', { detail: { lang: resolved } }));
         }
 
-        // Auto-detect URL ?lang=he|es|en or restore preferred language on page load
+        // Auto-detect URL ?lang=es|en or restore preferred language on page load
         document.addEventListener('DOMContentLoaded', () => {
             const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
-            const initialLang = (urlLang === 'en' || urlLang === 'es' || urlLang === 'he')
+            const initialLang = (urlLang === 'en' || urlLang === 'es')
                 ? urlLang
                 : (localStorage.getItem('webcognita_lang') || 'en');
             setLanguage(initialLang);
+
+            document.querySelectorAll('details.nav-dropdown').forEach((dd) => {
+                document.addEventListener('click', (e) => {
+                    if (dd.open && !dd.contains(e.target)) dd.open = false;
+                });
+                dd.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && dd.open) {
+                        dd.open = false;
+                        const s = dd.querySelector('summary');
+                        if (s) s.focus();
+                    }
+                });
+            });
         });
 
         // Private zero-egress fragment route (`/#bcm/`) — lazy-loaded only when invoked

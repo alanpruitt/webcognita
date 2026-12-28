@@ -111,8 +111,8 @@
             margin: 0 auto;
         }
 
-        html[lang="en"] [lang="es"] { display: none !important; }
-        html[lang="es"] [lang="en"] { display: none !important; }
+        html[lang="en"] [lang="es"]:not(.lang-btn) { display: none !important; }
+        html[lang="es"] [lang="en"]:not(.lang-btn) { display: none !important; }
 
         .sr-only {
             position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
@@ -452,12 +452,12 @@
             padding: 8px 12px;
             margin-bottom: 14px;
         }
-        nav.primary-nav ul {
+        nav.primary-nav > ul {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 6px 12px;
+            gap: 6px 10px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -465,7 +465,8 @@
         nav.primary-nav li {
             margin: 0;
         }
-        nav.primary-nav a {
+        nav.primary-nav a,
+        nav.primary-nav details.nav-dropdown > summary {
             display: inline-flex;
             align-items: center;
             min-block-size: 44px;
@@ -478,14 +479,66 @@
             font-weight: 800;
             text-decoration: underline;
             text-underline-offset: 3px;
+            cursor: pointer;
+            list-style: none;
         }
-        nav.primary-nav a:hover {
+        nav.primary-nav details.nav-dropdown > summary::-webkit-details-marker {
+            display: none;
+        }
+        nav.primary-nav details.nav-dropdown > summary::after {
+            content: " \25BE";
+            display: inline-block;
+            margin-inline-start: 5px;
+            font-size: 0.78rem;
+            text-decoration: none;
+        }
+        nav.primary-nav details.nav-dropdown[open] > summary::after {
+            content: " \25B4";
+        }
+        nav.primary-nav a:hover,
+        nav.primary-nav details.nav-dropdown > summary:hover,
+        nav.primary-nav details.nav-dropdown[open] > summary {
             background-color: #E8EEF5;
         }
         nav.primary-nav a[aria-current="page"] {
             background-color: #0B1D3A;
             color: #FFFFFF;
             text-decoration: none;
+        }
+        nav.primary-nav li.nav-dropdown-item {
+            position: relative;
+        }
+        nav.primary-nav ul.nav-submenu {
+            list-style: none;
+            margin: 6px 0 0 0;
+            padding: 6px;
+            background-color: #FFFFFF;
+            border: 2px solid #0B1D3A;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(11, 29, 58, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-inline-size: 225px;
+            text-align: start;
+        }
+        nav.primary-nav ul.nav-submenu a {
+            display: flex;
+            inline-size: 100%;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            font-size: 0.84rem;
+            text-decoration: underline;
+        }
+        @media (min-width: 560px) {
+            nav.primary-nav ul.nav-submenu {
+                position: absolute;
+                inset-block-start: calc(100% + 6px);
+                inset-inline-end: 0;
+                z-index: 60;
+                margin-top: 0;
+            }
         }
         @media print {
             .skip-link, nav.primary-nav { display: none !important; }
@@ -503,12 +556,22 @@
 
         <nav class="primary-nav" aria-label="Primary">
             <ul role="list">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../capabilities-statement.html">Capabilities Statement</a></li>
-                <li><a href="../cac-readiness/">Workflow Estimator</a></li>
-                <li><a href="../accessibility.html">Accessibility Statement</a></li>
-                <li><a href="../support/" aria-current="page">Help &amp; Support</a></li>
-                <li><a href="../contact.html">Contact</a></li>
+                <li><a href="../index.html"><span lang="en">Home</span><span lang="es" hidden>Inicio</span></a></li>
+                <li><a href="../capabilities-statement.html"><span lang="en">Capabilities Statement</span><span lang="es" hidden>Declaraci&oacute;n de Capacidades</span></a></li>
+                <li><a href="../cac-readiness/"><span lang="en">Workflow Estimator</span><span lang="es" hidden>Estimador de Flujo</span></a></li>
+                <li><a href="../accessibility.html"><span lang="en">Accessibility Statement</span><span lang="es" hidden>Declaraci&oacute;n de Accesibilidad</span></a></li>
+                <li class="nav-dropdown-item">
+                    <details class="nav-dropdown">
+                        <summary><span lang="en">Briefings &amp; Research</span><span lang="es" hidden>Informes e Investigaci&oacute;n</span></summary>
+                        <ul class="nav-submenu" role="list">
+                            <li><a href="https://alanpruitt.com/curriculum-as-code/" target="_blank" rel="noopener noreferrer"><span lang="en">CaC Origin</span><span lang="es" hidden>Origen CaC</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/essays/" target="_blank" rel="noopener noreferrer"><span lang="en">Essays</span><span lang="es" hidden>Ensayos</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/research-log/" target="_blank" rel="noopener noreferrer"><span lang="en">Research Log</span><span lang="es" hidden>Bit&aacute;cora de Investigaci&oacute;n</span><span class="sr-only"> (alanpruitt.com)</span></a></li>
+                            <li><a href="https://alanpruitt.com/" target="_blank" rel="noopener noreferrer"><span lang="en">Research Observatory (alanpruitt.com)</span><span lang="es" hidden>Observatorio (alanpruitt.com)</span></a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="../contact.html"><span lang="en">Contact</span><span lang="es" hidden>Contacto</span></a></li>
             </ul>
         </nav>
 
@@ -784,6 +847,19 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             setLanguage(localStorage.getItem('webcognita_lang') || 'en');
+
+            document.querySelectorAll('details.nav-dropdown').forEach((dd) => {
+                document.addEventListener('click', (e) => {
+                    if (dd.open && !dd.contains(e.target)) dd.open = false;
+                });
+                dd.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && dd.open) {
+                        dd.open = false;
+                        const s = dd.querySelector('summary');
+                        if (s) s.focus();
+                    }
+                });
+            });
         });
     </script>
 </body>
