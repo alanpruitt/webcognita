@@ -1023,7 +1023,9 @@
         "541511",
         "541512",
         "561410",
-        "611710"
+        "611710",
+        "automated-testing",
+        "github-actions"
       ],
       "summary": "Production-verified automated Compliance-as-Code & CI/CD verification lane (commits d303307 / c0e6ef7): continuous integration gates combining Playwright + axe-core WCAG 2.2 AA (9:1 contrast), veraPDF 1.30.4 ISO 14289-1 PDF/UA-1 (106/106 rules, 0 errors), machine-readable OpenACR / VCR artifacts, and cryptographic SHA-256 provenance parity linking static-site iiRDS 1.3 JSON-LD knowledge graphs to validated PDF deliverables with zero vendor lock-in, DDIL / air-gapped field operation, and zero-hallucination audit trails. Live proof engines: https://alanpruitt.com/research-log/iirds.jsonld, https://faraim.webcognita.com, and https://drr.webcognita.com.",
       "isPortal": false
@@ -1192,7 +1194,9 @@
         "no vendor lock-in",
         "DDIL",
         "air-gapped",
-        "zero-hallucination"
+        "zero-hallucination",
+        "automated testing",
+        "GitHub Actions"
       ],
       "exclude_terms": [
         "Ring 6",
@@ -1200,7 +1204,8 @@
         "Cal eProcure",
         "DGS",
         "California"
-      ]
+      ],
+      "sam_app_boolean": "(\"PDF/UA\" OR \"ISO 14289\" OR \"WCAG 2.2\" OR \"Section 508\" OR \"ADA Title II\" OR \"OpenACR\" OR \"veraPDF\") AND (\"CI/CD\" OR \"continuous integration\" OR \"automated testing\" OR \"GitHub Actions\" OR \"machine-readable\" OR \"JSON-LD\" OR \"iiRDS\" OR \"knowledge graph\" OR \"SHA-256\" OR \"provenance\") NOT (\"California\" OR \"Cal eProcure\" OR \"CA-PB-03\")"
     }
   ]
 }
