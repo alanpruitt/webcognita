@@ -1357,6 +1357,23 @@
               <button type="button" class="btn-secondary preset-q" data-q="SBIR STTR AZ FAST 541715">SBIR / STTR &amp; R&amp;D</button>
             </div>
 
+            <div class="copy-boolean-wrap" style="margin-top: 0.75rem; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+              <button
+                type="button"
+                id="copy-sam-boolean-btn"
+                aria-describedby="copy-sam-boolean-status"
+                style="min-height: 44px; padding: 0.5rem 0.875rem; font-weight: 600; border: 2px solid #0b3d91; background: #0b3d91; color: #ffffff; border-radius: 0.375rem; cursor: pointer;"
+              >
+                Copy SAM.gov / AZ APP Boolean
+              </button>
+              <span
+                id="copy-sam-boolean-status"
+                role="status"
+                aria-live="polite"
+                style="font-size: 0.9rem; font-weight: 600; color: #1f2937;"
+              ></span>
+            </div>
+
             <div class="chip-row" role="group" aria-label="Filter by Jurisdiction Category">
               <span style="font-size: 0.84rem; font-weight: 800; color: #0B1D3A;">Scope Filter:</span>
               <button type="button" class="btn-secondary cat-btn" data-cat="ALL" aria-pressed="true">All Benchmark Portals (15)</button>
@@ -2008,6 +2025,45 @@
           renderCrosswalk(ALL_CROSSWALK);
           renderGates(data.readinessGates || []);
         });
+
+      (() => {
+        const btn = document.getElementById('copy-sam-boolean-btn');
+        const status = document.getElementById('copy-sam-boolean-status');
+        if (!btn || !status) return;
+
+        btn.addEventListener('click', async () => {
+          try {
+            const res = await fetch('./govcon-corpus.json', { cache: 'no-cache' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const corpus = await res.json();
+            const query = corpus?.captureLanes?.[0]?.sam_app_boolean;
+            if (!query) throw new Error('sam_app_boolean missing in captureLanes[0]');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(query);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = query;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+
+            btn.textContent = 'Copied SAM.gov / AZ APP Boolean';
+            status.textContent = 'Boolean query copied to clipboard.';
+            setTimeout(() => {
+              btn.textContent = 'Copy SAM.gov / AZ APP Boolean';
+              status.textContent = '';
+            }, 3000);
+          } catch (err) {
+            status.textContent = `Copy failed: ${err.message}`;
+          }
+        });
+      })();
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'webcognita-govcon-radar-v2.8.3-cac-ci-boolean';
+const CACHE_NAME = 'webcognita-govcon-radar-v2.8.4-copy-boolean-btn';
 const ASSETS = [
   '/govcon-radar/',
   '/govcon-radar/index.html',
