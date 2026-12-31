@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.2.0-public",
-  "generatedOn": "2026-12-04",
+  "generatedOn": "2026-12-30",
   "title": "Webcognita Federal, Defense & Arizona SLED Public OSINT Benchmark",
   "cleanRoomNotice": "100% public-domain federal (.gov/.mil) and Arizona SLED procurement metadata synthesized independently by Webcognita LLC. Not affiliated with or endorsed by the U.S. Department of War/Defense, U.S. SBA, or Arizona APEX Accelerator.",
   "nodes": [
@@ -978,6 +978,55 @@
         "561410"
       ],
       "summary": "Translates U.S. Federal, DoD, and SLED RFP requirements into Webcognita LLC's deterministic Compliance-as-Code (iiRDS 1.3) architecture: (1) 'DDIL / Offline Field Delivery' -> zero-Wi-Fi edge PWAs and local Gemma runtimes (https://faraim.webcognita.com/ & https://drr.webcognita.com/); (2) 'Zero-Hallucination / Grounded RAG' -> pre-retrieval role/variant gating + iiRDS/H SHA-256 cryptographic provenance manifests; (3) 'No Vendor Lock-In / Open Standards' -> W3C RDF/XML + JSON-LD + SKOS portable .iirds ZIP containers with HTTP REST and MCP endpoints; (4) 'S1000D / DITA / XML Technical Manuals' -> automated transformation into validated iiRDS 1.3 + WCAG 2.2 AA / PDF/UA-1 Digital Twin packages."
+    },
+    {
+      "id": "CAC-CI-PARITY-2027",
+      "category": "Compliance-as-Code Capture Play",
+      "title": "Automated Compliance-as-Code, CI/CD Verification & Provenance Parity (CAC-CI-PARITY-2027)",
+      "jurisdiction": "Federal, Defense & Arizona SLED (28 CFR Part 35 • Revised Section 508 • FAR Part 11 • ISO 14289-1)",
+      "platform": "GitHub Actions CI/CD • Playwright + Axe-Core • veraPDF 1.30.4 (106/106) • iiRDS 1.3 JSON-LD + SHA-256 Provenance Parity",
+      "thresholds": "Micro-Purchase <=$15K • SAP <=$350K • AZ SLED <=$100K (Pure Non-Taxable Professional Services: NAICS 541511, 541512, 561410, 611710)",
+      "url": "https://alanpruitt.com/research-log/iirds.jsonld",
+      "proof_commit": "d303307 / c0e6ef7",
+      "live_proof_urls": [
+        "https://alanpruitt.com/research-log/iirds.jsonld",
+        "https://faraim.webcognita.com",
+        "https://drr.webcognita.com"
+      ],
+      "tags": [
+        "CAC-CI-PARITY-2027",
+        "continuous-integration",
+        "automated-accessibility-testing",
+        "ci-cd",
+        "axe-core",
+        "verapdf",
+        "pdf-ua",
+        "iso-14289",
+        "wcag-2.2",
+        "section-508",
+        "ada-title-ii",
+        "openacr",
+        "vcr",
+        "sha-256",
+        "cryptographic-hash",
+        "provenance",
+        "audit-trail",
+        "iirds",
+        "json-ld",
+        "knowledge-graph",
+        "machine-readable",
+        "static-site",
+        "no-vendor-lock-in",
+        "ddil",
+        "air-gapped",
+        "zero-hallucination",
+        "541511",
+        "541512",
+        "561410",
+        "611710"
+      ],
+      "summary": "Production-verified automated Compliance-as-Code & CI/CD verification lane (commits d303307 / c0e6ef7): continuous integration gates combining Playwright + axe-core WCAG 2.2 AA (9:1 contrast), veraPDF 1.30.4 ISO 14289-1 PDF/UA-1 (106/106 rules, 0 errors), machine-readable OpenACR / VCR artifacts, and cryptographic SHA-256 provenance parity linking static-site iiRDS 1.3 JSON-LD knowledge graphs to validated PDF deliverables with zero vendor lock-in, DDIL / air-gapped field operation, and zero-hallucination audit trails. Live proof engines: https://alanpruitt.com/research-log/iirds.jsonld, https://faraim.webcognita.com, and https://drr.webcognita.com.",
+      "isPortal": false
     }
   ],
   "crosswalk": [
@@ -1106,6 +1155,52 @@
       "id": "G14",
       "pillar": "Cyber & Supply Chain",
       "label": "Post-Quantum & CNSA 2.0 Cryptographic Agility (NSA PP-26-4956 / OMB M-23-02): Pinned FIPS 203 ML-KEM-768 SSH/TLS, WCGVLT02 AES-256-GCM + PBKDF2-SHA-512 + SHA-384, & Zero-HNDL 127.0.0.1 Local AI"
+    }
+  ],
+  "captureLanes": [
+    {
+      "lane_id": "CAC-CI-PARITY-2027",
+      "label": "Automated Compliance-as-Code, CI/CD Verification & Provenance Parity",
+      "proof_commit": "d303307 / c0e6ef7",
+      "live_proof_urls": [
+        "https://alanpruitt.com/research-log/iirds.jsonld",
+        "https://faraim.webcognita.com",
+        "https://drr.webcognita.com"
+      ],
+      "positive_triggers": [
+        "continuous integration",
+        "automated accessibility testing",
+        "CI/CD",
+        "axe-core",
+        "veraPDF",
+        "PDF/UA",
+        "ISO 14289",
+        "WCAG 2.2",
+        "Section 508",
+        "ADA Title II",
+        "OpenACR",
+        "VCR",
+        "SHA-256",
+        "cryptographic hash",
+        "provenance",
+        "audit trail",
+        "iiRDS",
+        "JSON-LD",
+        "knowledge graph",
+        "machine-readable",
+        "static site",
+        "no vendor lock-in",
+        "DDIL",
+        "air-gapped",
+        "zero-hallucination"
+      ],
+      "exclude_terms": [
+        "Ring 6",
+        "CA-PB-03",
+        "Cal eProcure",
+        "DGS",
+        "California"
+      ]
     }
   ]
 }

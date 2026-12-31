@@ -1,4 +1,4 @@
-const CACHE_NAME = 'webcognita-govcon-radar-v2.8.1-rfp-trigger-iirds';
+const CACHE_NAME = 'webcognita-govcon-radar-v2.8.2-cac-ci-parity-2027';
 const ASSETS = [
   '/govcon-radar/',
   '/govcon-radar/index.html',
