@@ -1,0 +1,10 @@
+## Remote Co-Facilitation & Hardened Google Meet Protocol
+
+Webcognita LLC conducts remote stakeholder meetings, weekly staff coaching, and project governance check-ins via a **hardened Google Meet environment** configured within Google Workspace. Because third-party reviewers may not be familiar with Google Meet's underlying security architecture, Webcognita enforces four verifiable layers of protection:
+
+1. **Encryption & Browser-Based Delivery:** All meeting media is encrypted in transit using Internet Engineering Task Force (IETF) standards (DTLS and SRTP), and any authorized artifacts saved in Google Drive are encrypted at rest. Sessions run directly in standard web browsers (Chrome, Safari, Firefox, Edge), avoiding third-party desktop client installs for consumers.
+2. **Host & Access Controls:** Host Management is enabled by default, requiring calendar-gated entry and explicit host approval for external guests. Out-of-domain join warnings are active so facilitators immediately recognize external participants.
+3. **Account Hardening & Bot Blocking:** Host accounts enforce 2-Step Verification (2SV) / multi-factor authentication. Third-party OAuth controls block unauthorized external AI note-taking bots from automatically joining or recording sessions.
+4. **Strict AI Capture & Privacy Boundary:** For *internal* Webcognita LLC–client staff planning and stakeholder meetings, Google Meet’s built-in **Gemini-assisted note capture** is used to synthesize dialogue into structured action items. For *participant-facing* group sessions and 1:1 clinics, Gemini note-taking, recording, and transcription remain **off by default**. No participant personal, health, or identifying information (PII/PHI) is ever entered into Gemini or any AI tool without prior written individual consent and explicit client approval.
+
+*Accessibility Note:* Google Meet includes built-in live captioning, full keyboard and screen-reader navigation, and direct support for dedicated ASL interpreters and CART captioning feeds.

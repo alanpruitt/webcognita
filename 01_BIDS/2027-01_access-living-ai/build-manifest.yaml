@@ -1,0 +1,19 @@
+bid_id: "2027-01_access-living-ai"
+client: "Access Living of Metropolitan Chicago"
+rfp_title: "AI for Independence Pilot Program Consultant"
+submission_deadline: "2027-01-19T17:00:00-06:00"
+recipient: "kblank@accessliving.org"
+subject: "AI for Independence RFP"
+max_core_pages: 10
+total_budget_usd: 78500
+core_sections:
+  - "01_cover-and-soi.md"
+  - "02_relevant-experience.md"
+  - "03_approach-workplan.md"
+  - "04_privacy-ethics-terms.md"
+  - "05_timeline-risks.md"
+attachments_excluded_from_limit:
+  - "attachments/budget-itemized.md"
+  - "attachments/resume-alan-pruitt.md"
+  - "attachments/references.md"
+  - "attachments/work-sample-exw265-excerpt.pdf"
