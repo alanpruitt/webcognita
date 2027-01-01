@@ -85,6 +85,9 @@ Webcognita LLC treats digital accessibility as a deterministic engineering const
 * **Document Accessibility:** Portable Document Format deliverables are tagged and validated against **PDF/UA-1 (ISO 14289-1)** using `veraPDF` (`1.30.4` or current release) to verify screen-reader reading order, language tags, and structural metadata.
 * **Plain Language & Hyper-Localized Alternate Formats:** Curricula are drafted in plain language with parallel **English and hyper-localized Spanish** adaptation—tailoring vocabulary, tone, and idiomatic phrasing to the specific dialect of the community being served rather than relying on generic machine translation. Webcognita LLC’s active production pipeline already supports **Norteño Spanish (Southwest Borderlands dialect)** and can rapidly adapt to regional variants (such as **Mexican/Midwest Chicago Spanish**) as identified during Phase 1 needs assessment. Deliverables include large-print layouts, screen-reader-ready HTML/Markdown sources, and captioned/ASL-ready video scripts.
 
+
+As a forward-looking readability enhancement, Webcognita LLC also applies the early **WCAG 3.0 "In Plain English" bilingual design model**—field-tested across Arizona Western College's Fall 2026 and Spring 2027 EXW course fleet—so English and Spanish materials prioritize genuine comprehension, low cognitive load, and practical usability over technical jargon.
+
 ## Remote Co-Facilitation & Hardened Google Meet Protocol
 
 Webcognita LLC conducts remote stakeholder meetings, weekly staff coaching, and project governance check-ins via a **hardened Google Meet environment** configured within Google Workspace. Because third-party reviewers may not be familiar with Google Meet's underlying security architecture, Webcognita enforces four verifiable layers of protection:
